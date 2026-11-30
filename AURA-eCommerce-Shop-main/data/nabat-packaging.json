@@ -6,16 +6,31 @@
     "subtitle": "HANDMADE BOTANICAL OIL",
     "bengaliSubtitle": "প্রাকৃতিক ভেষজ তেলের মিশ্রণ",
     "volume": "15 mL · 0.50 fl oz",
-    "vesselSpec": "15 mL UV Amber Euro-Dropper Glass Bottle · Matte Black Pipette Collar",
-    "labelFinishSpec": "Oil-Resistant Matte Textured BOPP or Matte Varnished Cotton-Touch Stock (100% essential-oil & grease resistant)",
-    "dielineMm": {
-      "totalWidth": 88,
-      "totalHeight": 38,
-      "bleed": 2,
-      "leftWingWidth": 26,
-      "frontFaceWidth": 36,
-      "rightWingWidth": 26,
-      "cornerRadius": 1.5
+    "vesselSpec": "4.0 in Tall (~101.6 mm) Amber Dropper Bottle · ~3.0 in (76.2 mm) Body · 15 mL",
+    "labelFinishSpec": "Oil-Resistant Matte White BOPP + Matte Anti-Oil Protective Lamination (Digital Print Ready)",
+    "dielineSpec": {
+      "unit": "in",
+      "bottleTotalHeightIn": 4.0,
+      "bottleBodyHeightIn": 3.0,
+      "trimWidthIn": 2.0,
+      "trimHeightIn": 2.65,
+      "trimWidthMm": 50.8,
+      "trimHeightMm": 67.3,
+      "glueOverlapIn": 0.2,
+      "glueOverlapMm": 5.1,
+      "liveWidthIn": 1.8,
+      "liveWidthMm": 45.7,
+      "frontWidthMm": 26.0,
+      "backWidthMm": 19.7,
+      "bleedMm": 2.0,
+      "cornerRadiusMm": 1.5,
+      "heightPresetsIn": [2.5, 2.65, 2.75, 3.0]
+    },
+    "runDefaults": {
+      "batchNo": "Batch: NB-01",
+      "mfgExp": "Mfg 11/26 · Exp 11/28",
+      "mrpBdt": "MRP ৳ ____",
+      "originLine": "OPAR · Dhaka · opar.shop"
     }
   },
   "taglines": [
@@ -90,28 +105,28 @@
       "role": "Brand Lockup & Product Name (OPAR / NABAT)",
       "font": "Cormorant Garamond",
       "weight": "400 Regular / 600 SemiBold",
-      "labelSizePt": "OPAR 6.5 pt (+0.18em tracking) · NABAT 14.5 pt",
+      "labelSizePt": "OPAR 6.5 pt (+0.26em tracking) · NABAT 15.5 pt",
       "leafletSizePt": "Title 18 pt · Section Headings 12.5 pt"
     },
     {
       "role": "Arabic Product Script (نبات)",
       "font": "Amiri / Noto Naskh Arabic",
       "weight": "400 Regular",
-      "labelSizePt": "10.5 pt centered directly beneath NABAT",
+      "labelSizePt": "11 pt centered directly beneath NABAT",
       "leafletSizePt": "12 pt paired beside NABAT cover mark"
     },
     {
       "role": "English Labels, Tagline & Tabular Metrics",
       "font": "Manrope",
       "weight": "500 Medium / 600 SemiBold",
-      "labelSizePt": "5.2 pt – 6 pt (tabular-nums for percentages & 15 mL)",
+      "labelSizePt": "4.8 pt – 6 pt (tabular-nums for percentages & 15 mL)",
       "leafletSizePt": "8.5 pt body / 7.5 pt captions & safety notes"
     },
     {
       "role": "Bengali Ingredient & Leaflet Body",
       "font": "Noto Serif Bengali + Hind Siliguri",
       "weight": "400 Regular / 600 SemiBold",
-      "labelSizePt": "5 pt – 5.5 pt crisp sans (Hind Siliguri) on wing",
+      "labelSizePt": "4.8 pt – 5.2 pt crisp sans (Hind Siliguri) on back/lower panel",
       "leafletSizePt": "9.5 pt headings / 8.2 pt dosage tables & usage prose"
     }
   ],
@@ -211,8 +226,8 @@
   "prompts": [
     {
       "id": "print-dieline",
-      "title": "Print Shop & Illustrator / Affinity Die-Line Brief (88 × 38 mm)",
-      "text": "Create a wrap-around bottle label artwork at 88 mm × 38 mm trim size (+2 mm full bleed all around = 92 mm × 42 mm; 1.5 mm rounded corners) for a 15 mL dark amber Euro-dropper glass serum bottle. Material: oil-resistant matte textured BOPP/PP with matte protective varnish (and optional hot-foil gold stamp for Moss Nocturne edition). Set 3 clean column zones separated by 0.5 pt rules: Left Wing 26 mm = Bilingual 13-ingredient percentage table totaling 100% (Cardamom/এলাচ 10%, Clove Oil/লবঙ্গ তেল 15%, Cinnamon/দারচিনি 10%, Olive/জাইতুন 5%, Neem/নিম 10%, Ginger/আদা 2%, Pomegranate/ডালিম 5%, Black Seed/কালোজিরা 3%, Mint Leaves/পুদিনা পাতা 5%, Vasaka/বাসক 8%, Holy Basil Leaves/তুলসি পাতা 6%, Flaxseed/তিশি 6%, Black Pepper/গোল মরিচ 15%); Center Face 36 mm = OPAR Seed-and-Orbit vector emblem + 'OPAR' (Cormorant Garamond, tracked capitals), 'NABAT' + 'نبات' (Amiri/Noto Naskh Arabic), hairline rule, 'HANDMADE BOTANICAL OIL', defining line 'Thirteen botanicals, steeped slowly for body, breath, and daily ritual.', and '15 mL · 0.50 fl oz'; Right Wing 26 mm = Batch/Exp box, storage instructions, enclosed-leaflet direction, and opar.shop URL. Palette 1 (Moss Nocturne): Background #2F332B, Main Ink #F4F2EE, Gold Accent #C5AD70, Mist #D0D3C4, Hairline #4F524A. Palette 2 (Warm Paper): Background #F4F2EE, Main Ink #2F332B, Olive Accent #55632A, Body Ink #43463F, Hairline #CDCCC7."
+      "title": "Print Shop & Digital BOPP Die-Line Brief (2.00\" × 2.65\" Portrait)",
+      "text": "Create a portrait wrap-around bottle label at 2.00 in × 2.65 in (50.8 mm × 67.3 mm) trim size (+2 mm full bleed all around; 1.5 mm rounded corners) engineered for a 4.00 in tall bottle with a ~3.00 in straight cylindrical body (leaving top shoulder and bottom heel clearance against peeling). Reserve the rightmost 0.20 in (5.1 mm) of the 2.00 in width as a dedicated Glue Overlap Margin free of vital typography. Print stock: oil-resistant matte white BOPP with anti-oil matte lamination for digital print (600 DPI PNG/JPEG or vector SVG). Live 1.80 in (45.7 mm) width splits into Front Hero Face (26.0 mm: OPAR Seed-and-Orbit emblem, 'OPAR', 'NABAT', 'نبات', hairline rule, 'HANDMADE BOTANICAL OIL', defining tagline, '15 mL · 0.50 fl oz') and Back Formula Panel (19.7 mm: Bilingual 13-ingredient formula totaling 100%, storage note, enclosed leaflet direction, Batch No., Mfg/Exp, MRP ৳, and OPAR · Dhaka · opar.shop). Flagship Palette: Background #2F332B Moss Green, Crisp Copy #F4F2EE Warm White, Mist #D0D3C4, Focal Accents #C5AD70 Antique Gold."
     },
     {
       "id": "leaflet-brief",
@@ -222,7 +237,7 @@
     {
       "id": "ai-mockup",
       "title": "Product Photography / 3D Packaging Render Prompt",
-      "text": "Minimalist luxury apothecary studio photograph of a 15 mL dark amber glass serum bottle with a matte black dropper pipette and textured olive-moss green (#2F332B) matte paper wrap label embossed with muted antique gold (#C5AD70) fine-line botanical seed emblem and ivory (#F4F2EE) serif lettering 'OPAR · NABAT · نبات · HANDMADE BOTANICAL OIL · 15 mL'. Positioned upright on dark basalt stone beside whole dried cloves and green cardamom pods, soft diffused window light, shallow depth of field, calm heirloom craft aesthetic."
+      "text": "Minimalist luxury apothecary studio photograph of a slender 4-inch tall 15 mL dark amber glass dropper bottle with a matte black dropper pipette and a tall portrait olive-moss green (#2F332B) matte BOPP wrap label featuring muted antique gold (#C5AD70) botanical seed emblem and Arabic script نبات with warm ivory (#F4F2EE) serif lettering 'OPAR · NABAT · HANDMADE BOTANICAL OIL · 15 mL'. Positioned upright on dark basalt stone beside whole dried cloves and green cardamom pods, soft diffused window light, shallow depth of field, calm heirloom craft aesthetic."
     }
   ]
 }

@@ -1930,30 +1930,70 @@ test('validateJournalEntry enforces Botanical Cluster Blueprint SEO, formatting,
   assert.throws(() => validateJournalEntry(missingQuickAnswer), /quickAnswer/);
 });
 
-test('NABAT 15 mL packaging studio sums 13 botanicals to 100%, renders Moss & Paper die-lines, mockups, and bilingual leaflet', async () => {
+test('NABAT 15 mL portrait packaging studio sums 13 botanicals to 100%, validates 2.00" × 2.65" geometry, and exposes PNG/JPEG/SVG export controls', async () => {
+  await import('../public/assets/nabat-dieline-engine.js');
+  const engine = globalThis.NabatDielineEngine;
+
   const nabatData = JSON.parse(await readFile(new URL('../data/nabat-packaging.json', import.meta.url), 'utf8'));
   assert.equal(nabatData.ingredients.length, 13);
   const pctSum = nabatData.ingredients.reduce((acc, item) => acc + parseFloat(item.pct), 0);
   assert.equal(pctSum, 100, 'NABAT botanical ratios must total 100%');
   assert.equal(nabatData.leafletSections.length, 6);
+  assert.equal(nabatData.product.dielineSpec.trimWidthIn, 2.0);
+  assert.equal(nabatData.product.dielineSpec.bottleTotalHeightIn, 4.0);
+  assert.equal(nabatData.product.dielineSpec.bottleBodyHeightIn, 3.0);
+
+  // Verify 600 DPI pixel math for 2.00" × 2.65" + 2mm bleed
+  const metrics = engine.computeMetrics({ heightIn: 2.65, dpi: 600, includeBleed: true });
+  assert.equal(metrics.trimMmW, 50.8);
+  assert.equal(metrics.trimMmH, 67.3);
+  assert.equal(metrics.pxW, 1294);
+  assert.equal(metrics.pxH, 1684);
+
+  const frontStackSvg = engine.buildSvg({
+    variant: 'moss',
+    layoutMode: 'front-stack',
+    heightIn: 3.0,
+    ingredients: nabatData.ingredients,
+    forExport: true
+  });
+  assert.match(frontStackSvg, /height="80\.2mm"/);
+  assert.match(frontStackSvg, /NABAT/);
+  assert.match(frontStackSvg, /লবঙ্গ তেল · Clove Oil/);
+  assert.match(frontStackSvg, /গোল মরিচ · Black Pepper/);
+
+  assert.ok(engine.BOTTLE_CALIBRATION?.moss && engine.BOTTLE_CALIBRATION?.paper, 'Bottle calibration profiles exist');
+  assert.ok(engine.BOTTLE_CALIBRATION.moss.bodyX1 > engine.BOTTLE_CALIBRATION.moss.bodyX0);
+  assert.ok(engine.BOTTLE_CALIBRATION.paper.bodyBottomY > engine.BOTTLE_CALIBRATION.paper.bodyTopY);
+  assert.equal(typeof engine.renderBottleMockup, 'function');
 
   const html = renderNabatPackagingPage();
   assert.match(html, /noindex, nofollow/);
   assert.match(html, /<link rel="canonical" href="[^"]*\/brand-preview\/nabat-packaging\/">/);
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   assert.match(html, /NABAT[\s\S]*نبات/);
-  assert.match(html, /\/assets\/brand\/nabat\/nabat-bottle-moss\.jpg/);
-  assert.match(html, /\/assets\/brand\/nabat\/nabat-bottle-paper\.jpg/);
+  assert.match(html, /\/assets\/brand\/nabat\/nabat-blank-bottle-moss\.jpg/);
+  assert.match(html, /\/assets\/brand\/nabat\/nabat-blank-bottle-paper\.jpg/);
+  assert.match(html, /data-bottle-mockup="moss"/);
+  assert.match(html, /data-bottle-mockup="paper"/);
+  assert.match(html, /data-rotate-preset="180"/);
+  assert.match(html, /data-rotate-slider/);
+  assert.match(html, /data-download-mockup="moss"/);
+  assert.match(html, /data-download-mockup="paper"/);
   assert.match(html, /data-label-stage="moss"/);
   assert.match(html, /data-label-stage="paper"/);
   assert.match(html, /#2F332B/);
   assert.match(html, /#C5AD70/);
   assert.match(html, /#F4F2EE/);
-  assert.match(html, /লবঙ্গ তেল · Clove Oil/);
-  assert.match(html, /গোল মরিচ · Black Pepper/);
+  assert.match(html, /লবঙ্গ তেল[\s\S]*?Clove Oil/);
+  assert.match(html, /গোল মরিচ[\s\S]*?Black Pepper/);
   assert.match(html, /১–৫ বছর/);
   assert.match(html, /২ ফোঁটা/);
+  assert.match(html, /data-download-png="moss"/);
+  assert.match(html, /data-download-jpg="moss"/);
   assert.match(html, /data-download-svg="moss"/);
+  assert.match(html, /data-download-png="paper"/);
+  assert.match(html, /data-download-jpg="paper"/);
   assert.match(html, /data-download-svg="paper"/);
   assert.ok(existsSync(new URL('../public/brand-preview/nabat-packaging/index.html', import.meta.url)), 'Generated NABAT packaging studio exists');
 });

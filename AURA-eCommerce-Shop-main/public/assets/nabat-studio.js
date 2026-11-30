@@ -1,55 +1,327 @@
 (() => {
   const studio = document.querySelector('[data-nabat-studio]');
-  if (!studio) return;
+  const engine = window.NabatDielineEngine;
+  if (!studio || !engine) return;
+
+  let payload = {
+    emblemD: '',
+    ingredients: [],
+    runDefaults: {},
+    defaultTagline: 'Thirteen botanicals, steeped slowly for body, breath, and daily ritual.'
+  };
+  try {
+    const raw = document.getElementById('nabat-studio-payload')?.textContent;
+    if (raw) payload = JSON.parse(raw);
+  } catch {
+    // fallback already initialized
+  }
+
+  const state = {
+    edition: 'moss',
+    layoutMode: 'wrap-360',
+    heightIn: 2.65,
+    scale: 'fit',
+    pressMode: 'digital-bopp',
+    dpi: 600,
+    rotationDeg: 0,
+    includeBleed: true,
+    showTrimGuide: true,
+    showSafeGuide: true,
+    showGlueGuide: true,
+    tagline: payload.defaultTagline,
+    runFields: {
+      batchNo: payload.runDefaults?.batchNo || 'Batch: NB-01',
+      mfgExp: payload.runDefaults?.mfgExp || 'Mfg 11/26 · Exp 11/28',
+      mrpBdt: payload.runDefaults?.mrpBdt || 'MRP ৳ ____',
+      originLine: payload.runDefaults?.originLine || 'OPAR · Dhaka · opar.shop'
+    }
+  };
 
   const toast = studio.querySelector('[data-nabat-toast]');
   const mossStage = studio.querySelector('[data-label-stage="moss"]');
   const paperStage = studio.querySelector('[data-label-stage="paper"]');
-  const taglineTargets = [...studio.querySelectorAll('[data-label-tagline-target]')];
+  const mossHost = studio.querySelector('[data-dieline-svg-host="moss"]');
+  const paperHost = studio.querySelector('[data-dieline-svg-host="paper"]');
+  const bottleRect = studio.querySelector('[data-bottle-label-rect]');
+  const bottleDimText = studio.querySelector('[data-bottle-label-dim]');
+  const readoutTrim = studio.querySelector('[data-readout-trim]');
+  const readoutClearance = studio.querySelector('[data-readout-clearance]');
+  const readoutPx = studio.querySelector('[data-readout-px]');
+  const mossBottleImg = studio.querySelector('[data-bottle-base="moss"]');
+  const paperBottleImg = studio.querySelector('[data-bottle-base="paper"]');
+  const mossBottleCanvas = studio.querySelector('[data-bottle-mockup="moss"]');
+  const paperBottleCanvas = studio.querySelector('[data-bottle-mockup="paper"]');
+  const rotateSlider = studio.querySelector('[data-rotate-slider]');
+  const rotateReadout = studio.querySelector('[data-rotate-readout]');
+  const rotatePresets = [...studio.querySelectorAll('[data-rotate-preset]')];
 
-  let activeTagline = taglineTargets[0]?.textContent?.trim() || 'Thirteen botanicals, steeped slowly for body, breath, and daily ritual.';
+  let mockupRenderSeq = 0;
+  let mockupRafPending = false;
+
+  const angleLabelFor = deg => {
+    const d = Math.round(((deg % 360) + 360) % 360);
+    if (d <= 25 || d >= 335) return `${d}° · Front Hero`;
+    if (d >= 65 && d <= 115) return `${d}° · Side Seam & Divider`;
+    if (d >= 150 && d <= 210) return `${d}° · Back 13-Herb Formula`;
+    if (d >= 220 && d <= 280) return `${d}° · 0.20" Glue Overlap`;
+    return `${d}° · Custom Angle`;
+  };
+
+  const scheduleMockupRender = () => {
+    if (mockupRafPending) return;
+    mockupRafPending = true;
+    const trigger = () => {
+      mockupRafPending = false;
+      const seq = ++mockupRenderSeq;
+      const renderPair = async () => {
+        if (typeof engine.renderBottleMockup !== 'function') return;
+        if (mossBottleCanvas) {
+          await engine.renderBottleMockup(mossBottleCanvas, mossBottleImg, {
+            ...buildVariantState('moss', true),
+            rotationDeg: state.rotationDeg
+          });
+        }
+        if (seq !== mockupRenderSeq) return;
+        if (paperBottleCanvas) {
+          await engine.renderBottleMockup(paperBottleCanvas, paperBottleImg, {
+            ...buildVariantState('paper', true),
+            rotationDeg: state.rotationDeg
+          });
+        }
+      };
+      renderPair().catch(() => {});
+    };
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(trigger);
+    } else {
+      setTimeout(trigger, 0);
+    }
+  };
 
   const announce = msg => {
     if (toast) toast.textContent = msg;
   };
 
-  // 1. Surface selector (Split Compare | Moss Nocturne | Warm Paper)
-  const surfaceButtons = [...studio.querySelectorAll('[data-surface-choice]')];
-  surfaceButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-surface-choice');
-      surfaceButtons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-      if (mossStage) mossStage.hidden = mode === 'paper';
-      if (paperStage) paperStage.hidden = mode === 'moss';
-      announce(`Showing ${mode === 'split' ? 'both Moss Nocturne and Warm Paper layouts' : mode === 'moss' ? 'Moss Nocturne dark label' : 'Warm Paper white label'}.`);
+  const triggerBlobDownload = (blob, filename) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+  };
+
+  const buildVariantState = (variant, forExport = false) => ({
+    variant,
+    layoutMode: state.layoutMode,
+    heightIn: state.heightIn,
+    pressMode: state.pressMode,
+    dpi: state.dpi,
+    includeBleed: state.includeBleed,
+    showTrimGuide: state.showTrimGuide,
+    showSafeGuide: state.showSafeGuide,
+    showGlueGuide: state.showGlueGuide,
+    tagline: state.tagline,
+    runFields: state.runFields,
+    emblemD: payload.emblemD,
+    ingredients: payload.ingredients,
+    forExport
+  });
+
+  const syncTurntableControls = () => {
+    const deg = Math.round(((state.rotationDeg % 360) + 360) % 360);
+    if (rotateSlider) rotateSlider.value = String(deg);
+    if (rotateReadout) rotateReadout.textContent = angleLabelFor(deg);
+    rotatePresets.forEach(btn => {
+      const target = Number(btn.getAttribute('data-rotate-preset'));
+      btn.setAttribute('aria-pressed', Math.abs(target - deg) <= 4 ? 'true' : 'false');
+    });
+  };
+
+  const syncUi = () => {
+    const m = engine.computeMetrics({
+      heightIn: state.heightIn,
+      dpi: state.dpi,
+      includeBleed: state.includeBleed
+    });
+
+    if (mossHost) {
+      mossHost.innerHTML = engine.buildSvg(buildVariantState('moss', false));
+    }
+    if (paperHost) {
+      paperHost.innerHTML = engine.buildSvg(buildVariantState('paper', false));
+    }
+
+    if (mossStage) mossStage.hidden = state.edition === 'paper';
+    if (paperStage) paperStage.hidden = state.edition === 'moss';
+
+    // Update 4-inch bottle silhouette diagram (body spans y=68..198 = 130 px for 3.00 in)
+    if (bottleRect) {
+      const bodyHeightPx = 130;
+      const labelPx = Math.round((m.heightIn / 3.0) * bodyHeightPx);
+      const yTop = Math.round(68 + (bodyHeightPx - labelPx) / 2);
+      bottleRect.setAttribute('y', String(yTop));
+      bottleRect.setAttribute('height', String(labelPx));
+    }
+    if (bottleDimText) {
+      bottleDimText.textContent = `2.00" × ${m.heightIn.toFixed(2)}"`;
+    }
+    if (readoutTrim) {
+      readoutTrim.textContent = `2.00" × ${m.heightIn.toFixed(2)}" (${m.trimMmW} × ${m.trimMmH} mm)`;
+    }
+    if (readoutClearance) {
+      readoutClearance.textContent = m.clearanceEachMm > 0
+        ? `${m.clearanceEachMm} mm top & bottom`
+        : '0.0 mm (full 3.00" body)';
+    }
+    if (readoutPx) {
+      readoutPx.textContent = `${m.pxW} × ${m.pxH} px (${m.dpi} DPI)`;
+    }
+
+    const seamNote = state.layoutMode === 'wrap-360' ? '0.20" glue seam' : '0.15" edge seams';
+    const bleedNote = state.includeBleed ? '+2 mm bleed' : 'trim only';
+    studio.querySelectorAll('[data-stage-dims]').forEach(el => {
+      el.textContent = `2.00" × ${m.heightIn.toFixed(2)}" (${m.trimMmW} × ${m.trimMmH} mm) · ${bleedNote} · ${seamNote} · ${m.dpi} DPI: ${m.pxW} × ${m.pxH} px`;
+    });
+
+    const layoutLabel = state.layoutMode === 'wrap-360' ? '360° Wrap' : 'Front-Stack';
+    studio.querySelectorAll('[data-mockup-spec]').forEach(el => {
+      el.textContent = `2.00" × ${m.heightIn.toFixed(2)}" · ${layoutLabel}`;
+    });
+
+    studio.querySelectorAll('[data-download-png]').forEach(btn => {
+      btn.textContent = `Download PNG (${m.dpi} DPI)`;
+    });
+    studio.querySelectorAll('[data-download-jpg]').forEach(btn => {
+      btn.textContent = `Download JPEG (${m.dpi} DPI)`;
+    });
+
+    syncTurntableControls();
+    scheduleMockupRender();
+  };
+
+  const bindSegmented = (attr, key, onChange) => {
+    const buttons = [...studio.querySelectorAll(`[${attr}]`)];
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute(attr);
+        if (!val) return;
+        buttons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        state[key] = key === 'heightIn' || key === 'dpi' ? Number(val) : val;
+        if (onChange) onChange(state[key]);
+        syncUi();
+      });
+    });
+  };
+
+  bindSegmented('data-surface-choice', 'edition', val => {
+    announce(`Showing ${val === 'split' ? 'both Moss Green Flagship and Warm Paper' : val === 'moss' ? 'Moss Green Flagship label' : 'Warm Paper alternate label'}.`);
+  });
+
+  bindSegmented('data-layout-choice', 'layoutMode', val => {
+    announce(`Switched portrait label geometry to ${val === 'wrap-360' ? '360° Wrap (Front + Back + 0.20" Glue Seam)' : 'Front-Stacked Portrait'}.`);
+  });
+
+  bindSegmented('data-height-choice', 'heightIn', val => {
+    announce(`Updated label height to ${val.toFixed(2)}" on your 3.00" bottle body.`);
+  });
+
+  bindSegmented('data-scale-choice', 'scale', val => {
+    studio.setAttribute('data-scale', val);
+    announce(val === 'actual' ? 'Scaled to true 2.00" physical width (verify against the 50 mm ruler at 100% browser zoom).' : 'Scaled to Studio Zoom.');
+  });
+
+  bindSegmented('data-press-choice', 'pressMode', val => {
+    announce(`Previewing ${val === 'hot-foil' ? 'Antique Gold Hot-Foil finish spec' : 'Digital Matte BOPP CMYK ink finish'}.`);
+  });
+
+  bindSegmented('data-dpi-choice', 'dpi', val => {
+    announce(`Raster PNG and JPEG export set to ${val} DPI.`);
+  });
+
+  studio.querySelectorAll('[data-guide-toggle]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const target = cb.getAttribute('data-guide-toggle');
+      if (target === 'trim') state.showTrimGuide = cb.checked;
+      if (target === 'safe') state.showSafeGuide = cb.checked;
+      if (target === 'glue') state.showGlueGuide = cb.checked;
+      syncUi();
+      announce('Updated non-printing press overlay guides.');
     });
   });
 
-  // 2. Physical 15 mL calibration scale toggle
-  const scaleButtons = [...studio.querySelectorAll('[data-scale-choice]')];
-  scaleButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const scale = btn.getAttribute('data-scale-choice');
-      scaleButtons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-      studio.setAttribute('data-scale', scale);
-      announce(scale === 'actual' ? 'Scaled to physical 88 × 38 mm label dimensions (requires 100% browser zoom).' : 'Scaled to studio inspection fit.');
+  const bleedToggle = studio.querySelector('[data-export-bleed]');
+  if (bleedToggle) {
+    bleedToggle.addEventListener('change', () => {
+      state.includeBleed = bleedToggle.checked;
+      syncUi();
+      announce(state.includeBleed ? 'Downloads will include 2 mm bleed and crop marks.' : 'Downloads set to exact 2.00" trim size.');
+    });
+  }
+
+  studio.querySelectorAll('[data-run-field]').forEach(input => {
+    input.addEventListener('input', () => {
+      const field = input.getAttribute('data-run-field');
+      if (!field) return;
+      state.runFields[field] = input.value;
+      syncUi();
     });
   });
 
-  // 3. Tagline selector (live syncs across both label panels)
   const taglineButtons = [...studio.querySelectorAll('[data-tagline-choice]')];
   taglineButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      activeTagline = btn.getAttribute('data-tagline-text') || activeTagline;
+      state.tagline = btn.getAttribute('data-tagline-text') || state.tagline;
       taglineButtons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-      taglineTargets.forEach(el => {
-        el.textContent = activeTagline;
-      });
-      announce('Updated front label signature tagline across both themes.');
+      syncUi();
+      announce('Updated front bottle signature tagline across live SVG and PNG/JPEG exports.');
     });
   });
 
-  // 4. Leaflet section filter
+  // Exports: Vector SVG, 600 DPI PNG, 600 DPI JPEG
+  studio.querySelectorAll('[data-download-svg]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const variant = btn.getAttribute('data-download-svg') || 'moss';
+      const svgMarkup = engine.buildSvg(buildVariantState(variant, true));
+      const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+      const filename = `opar-nabat-${variant}-2x${state.heightIn.toFixed(2)}in.svg`;
+      triggerBlobDownload(blob, filename);
+      announce(`Downloaded Vector SVG (${filename}).`);
+    });
+  });
+
+  const exportRaster = async (variant, format) => {
+    const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+    const ext = format === 'jpg' ? 'jpg' : 'png';
+    const canvas = document.createElement('canvas');
+    announce(`Rendering ${state.dpi} DPI ${ext.toUpperCase()} artwork...`);
+    try {
+      const metrics = await engine.renderToCanvas(canvas, buildVariantState(variant, true));
+      canvas.toBlob(blob => {
+        if (!blob) {
+          announce(`Could not encode ${ext.toUpperCase()} file in this browser.`);
+          return;
+        }
+        const filename = `opar-nabat-${variant}-2x${metrics.heightIn.toFixed(2)}in-${metrics.dpi}dpi.${ext}`;
+        triggerBlobDownload(blob, filename);
+        announce(`Downloaded ${metrics.dpi} DPI ${ext.toUpperCase()} (${metrics.pxW} × ${metrics.pxH} px) — ${filename}.`);
+      }, mime, format === 'jpg' ? 0.98 : undefined);
+    } catch {
+      announce(`Export failed for ${ext.toUpperCase()}; try Vector SVG export.`);
+    }
+  };
+
+  studio.querySelectorAll('[data-download-png]').forEach(btn => {
+    btn.addEventListener('click', () => exportRaster(btn.getAttribute('data-download-png') || 'moss', 'png'));
+  });
+
+  studio.querySelectorAll('[data-download-jpg]').forEach(btn => {
+    btn.addEventListener('click', () => exportRaster(btn.getAttribute('data-download-jpg') || 'moss', 'jpg'));
+  });
+
+  // Leaflet section filter
   const leafletFilterButtons = [...studio.querySelectorAll('[data-leaflet-filter]')];
   const leafletCards = [...studio.querySelectorAll('[data-leaflet-card]')];
   leafletFilterButtons.forEach(btn => {
@@ -71,14 +343,12 @@
     });
   });
 
-  // 5. Print sheet button
+  // Print sheet button
   studio.querySelectorAll('[data-print-sheet]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      window.print();
-    });
+    btn.addEventListener('click', () => window.print());
   });
 
-  // 6. Clipboard copy handlers for hex/CMYK swatches and print prompts
+  // Clipboard copy handlers
   const copyText = async (text, label) => {
     try {
       if (navigator.clipboard?.writeText) {
@@ -102,9 +372,93 @@
 
   studio.querySelectorAll('[data-copy-text]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const value = btn.getAttribute('data-copy-text') || '';
-      const label = btn.getAttribute('data-copy-label') || 'specification';
-      copyText(value, label);
+      copyText(btn.getAttribute('data-copy-text') || '', btn.getAttribute('data-copy-label') || 'specification');
+    });
+  });
+
+  // 360-degree bottle turntable presets, slider, horizontal drag-to-spin & PNG snapshot
+  const setRotation = (deg, shouldAnnounce = false) => {
+    state.rotationDeg = ((Number(deg) || 0) % 360 + 360) % 360;
+    syncTurntableControls();
+    scheduleMockupRender();
+    if (shouldAnnounce) {
+      announce(`Rotated both 15 mL bottle mockups to ${angleLabelFor(state.rotationDeg)}.`);
+    }
+  };
+
+  rotatePresets.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = Number(btn.getAttribute('data-rotate-preset'));
+      if (Number.isFinite(target)) setRotation(target, true);
+    });
+  });
+
+  if (rotateSlider) {
+    rotateSlider.addEventListener('input', () => {
+      setRotation(Number(rotateSlider.value), false);
+    });
+  }
+
+  studio.querySelectorAll('[data-mockup-drag]').forEach(surface => {
+    let dragging = false;
+    let startX = 0;
+    let startDeg = 0;
+
+    surface.addEventListener('pointerdown', e => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      dragging = true;
+      startX = e.clientX;
+      startDeg = state.rotationDeg;
+      surface.classList.add('is-dragging');
+      if (surface.setPointerCapture) surface.setPointerCapture(e.pointerId);
+    });
+
+    surface.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      setRotation(startDeg - dx * 0.65, false);
+    });
+
+    const endDrag = e => {
+      if (!dragging) return;
+      dragging = false;
+      surface.classList.remove('is-dragging');
+      if (surface.releasePointerCapture && surface.hasPointerCapture?.(e.pointerId)) {
+        surface.releasePointerCapture(e.pointerId);
+      }
+    };
+    surface.addEventListener('pointerup', endDrag);
+    surface.addEventListener('pointercancel', endDrag);
+  });
+
+  [mossBottleImg, paperBottleImg].forEach(img => {
+    if (!img) return;
+    img.addEventListener('load', () => scheduleMockupRender());
+    img.addEventListener('error', () => scheduleMockupRender());
+  });
+
+  studio.querySelectorAll('[data-download-mockup]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const variant = btn.getAttribute('data-download-mockup') === 'paper' ? 'paper' : 'moss';
+      const canvas = variant === 'paper' ? paperBottleCanvas : mossBottleCanvas;
+      const img = variant === 'paper' ? paperBottleImg : mossBottleImg;
+      if (!canvas) return;
+      if (typeof engine.renderBottleMockup === 'function') {
+        await engine.renderBottleMockup(canvas, img, {
+          ...buildVariantState(variant, true),
+          rotationDeg: state.rotationDeg
+        });
+      }
+      canvas.toBlob(blob => {
+        if (!blob) {
+          announce('Could not encode bottle mockup PNG in this browser.');
+          return;
+        }
+        const deg = Math.round(((state.rotationDeg % 360) + 360) % 360);
+        const filename = `opar-nabat-bottle-${variant}-${state.heightIn.toFixed(2)}in-${deg}deg.png`;
+        triggerBlobDownload(blob, filename);
+        announce(`Saved live 15 mL bottle mockup PNG (${filename}).`);
+      }, 'image/png');
     });
   });
 
@@ -116,109 +470,5 @@
     });
   });
 
-  // 7. Vector SVG Die-Line Exporter (88 x 38 mm trim + 2 mm bleed)
-  const escapeXml = s => String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-
-  const buildLabelSvg = variant => {
-    const isMoss = variant === 'moss';
-    const bg = isMoss ? '#2F332B' : '#F4F2EE';
-    const ink = isMoss ? '#F4F2EE' : '#2F332B';
-    const accent = isMoss ? '#C5AD70' : '#55632A';
-    const muted = isMoss ? '#D0D3C4' : '#43463F';
-    const divider = isMoss ? '#4F524A' : '#CDCCC7';
-
-    const emblemPathEl = studio.querySelector('#opar-emblem-vector-path');
-    const emblemD = emblemPathEl ? emblemPathEl.getAttribute('d') : '';
-    const ingredientRows = [...studio.querySelectorAll('[data-ing-row]')].map(el => ({
-      label: el.getAttribute('data-ing-label') || '',
-      pct: el.getAttribute('data-ing-pct') || ''
-    }));
-
-    // Coordinate system in millimeters scaled x10 -> viewBox 0 0 920 420 (20px = 2mm bleed border; inner trim = 20,20 to 900,400 = 880x380)
-    const ingSvg = ingredientRows.map((row, idx) => {
-      const y = 78 + idx * 21.5;
-      return `<text x="42" y="${y}" font-family="'Hind Siliguri', 'Manrope', sans-serif" font-size="11" fill="${ink}">${escapeXml(row.label)}</text>`
-        + `<text x="256" y="${y}" font-family="'Manrope', sans-serif" font-size="11" font-weight="600" text-anchor="end" fill="${muted}">${escapeXml(row.pct)}</text>`
-        + `<line x1="42" y1="${y + 5}" x2="256" y2="${y + 5}" stroke="${divider}" stroke-width="0.6" />`;
-    }).join('\n    ');
-
-    const safeTagline = activeTagline.length > 74 ? `${activeTagline.slice(0, 71)}...` : activeTagline;
-
-    return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="92mm" height="42mm" viewBox="0 0 920 420">
-  <title>OPAR NABAT 15mL Label — ${isMoss ? 'Moss Nocturne' : 'Warm Paper'} (88x38mm + 2mm Bleed)</title>
-  <!-- Full-bleed background -->
-  <rect x="0" y="0" width="920" height="420" fill="${bg}" />
-  <!-- Trim & panel guides (non-printing cyan/divider hairline reference) -->
-  <rect x="20" y="20" width="880" height="380" rx="15" ry="15" fill="none" stroke="${divider}" stroke-width="0.75" stroke-dasharray="4 3" />
-  <line x1="280" y1="36" x2="280" y2="384" stroke="${divider}" stroke-width="0.8" />
-  <line x1="640" y1="36" x2="640" y2="384" stroke="${divider}" stroke-width="0.8" />
-
-  <!-- Crop Marks (2mm Bleed Frame) -->
-  <g stroke="#888888" stroke-width="0.8">
-    <line x1="20" y1="0" x2="20" y2="14" /><line x1="0" y1="20" x2="14" y2="20" />
-    <line x1="900" y1="0" x2="900" y2="14" /><line x1="906" y1="20" x2="920" y2="20" />
-    <line x1="20" y1="406" x2="20" y2="420" /><line x1="0" y1="400" x2="14" y2="400" />
-    <line x1="900" y1="406" x2="900" y2="420" /><line x1="906" y1="400" x2="920" y2="400" />
-  </g>
-
-  <!-- LEFT WING (26mm): Bilingual 13-Ingredient Formula -->
-  <g>
-    <text x="42" y="54" font-family="'Manrope', sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="${accent}">BOTANICAL FORMULA · 100%</text>
-    ${ingSvg}
-    <text x="42" y="376" font-family="'Hind Siliguri', 'Manrope', sans-serif" font-size="11.5" font-weight="700" fill="${ink}">মোট · Total Botanical Extract</text>
-    <text x="256" y="376" font-family="'Manrope', sans-serif" font-size="11.5" font-weight="700" text-anchor="end" fill="${accent}">100%</text>
-  </g>
-
-  <!-- CENTER HERO FACE (36mm): Emblem, OPAR, NABAT, Arabic, Tagline, 15 mL -->
-  <g transform="translate(460, 0)" text-anchor="middle">
-    ${emblemD ? `<g transform="translate(-31, 40) scale(0.104)"><g transform="translate(0 596) scale(1 -1)"><path fill="${accent}" fill-rule="evenodd" d="${emblemD}" /></g></g>` : ''}
-    <text x="0" y="132" font-family="'Cormorant Garamond', Georgia, serif" font-size="18" letter-spacing="5" fill="${ink}">OPAR</text>
-    <text x="0" y="190" font-family="'Cormorant Garamond', Georgia, serif" font-size="44" font-weight="500" letter-spacing="6" fill="${ink}">NABAT</text>
-    <text x="0" y="226" font-family="'Amiri', Georgia, serif" font-size="30" fill="${accent}">نبات</text>
-    <line x1="-42" y1="246" x2="42" y2="246" stroke="${accent}" stroke-width="1" />
-    <text x="0" y="272" font-family="'Manrope', sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="${ink}">HANDMADE BOTANICAL OIL</text>
-    <text x="0" y="302" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="13.5" fill="${muted}">${escapeXml(safeTagline)}</text>
-    <text x="0" y="366" font-family="'Manrope', sans-serif" font-size="12" font-weight="700" letter-spacing="1.8" fill="${accent}">15 mL  ·  0.50 fl oz</text>
-  </g>
-
-  <!-- RIGHT WING (26mm): Care, Leaflet Direction & Batch -->
-  <g>
-    <text x="664" y="54" font-family="'Manrope', sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="${accent}">SMALL-BATCH INFUSION</text>
-    <text x="664" y="88" font-family="'Manrope', sans-serif" font-size="11" fill="${ink}">Cold-blended traditional thirteen-</text>
-    <text x="664" y="105" font-family="'Manrope', sans-serif" font-size="11" fill="${ink}">botanical oil sealed in UV amber glass.</text>
-    <text x="664" y="142" font-family="'Manrope', sans-serif" font-size="11" fill="${muted}">Consult enclosed bilingual leaflet</text>
-    <text x="664" y="159" font-family="'Manrope', sans-serif" font-size="11" fill="${muted}">before use. Patch test before</text>
-    <text x="664" y="176" font-family="'Manrope', sans-serif" font-size="11" fill="${muted}">external application.</text>
-    <text x="664" y="216" font-family="'Manrope', sans-serif" font-size="10.5" fill="${ink}">Store below 25°C away from</text>
-    <text x="664" y="233" font-family="'Manrope', sans-serif" font-size="10.5" fill="${ink}">direct sunlight. Shake gently.</text>
-    <line x1="664" y1="278" x2="876" y2="278" stroke="${divider}" stroke-width="0.8" />
-    <text x="664" y="304" font-family="'Manrope', sans-serif" font-size="10.5" fill="${muted}">Batch No: ____________</text>
-    <text x="664" y="326" font-family="'Manrope', sans-serif" font-size="10.5" fill="${muted}">Mfg / Exp: ____________</text>
-    <text x="664" y="366" font-family="'Manrope', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="${accent}">OPAR · opar.shop</text>
-  </g>
-</svg>
-`;
-  };
-
-  studio.querySelectorAll('[data-download-svg]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const variant = btn.getAttribute('data-download-svg') || 'moss';
-      const svgMarkup = buildLabelSvg(variant);
-      const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `opar-nabat-15ml-label-${variant}-88x38mm.svg`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      announce(`Downloaded vector die-line SVG (${variant === 'moss' ? 'Moss Nocturne' : 'Warm Paper'}, 88×38mm + 2mm bleed).`);
-    });
-  });
+  syncUi();
 })();
