@@ -1510,12 +1510,13 @@ test('Room Clarity Drawer, AVIF/WebP asset speed pass, and Moss Nocturne Journal
   assert.match(shopPage, /srcset="\/assets\/products\/aliexpress-turmeric-soap-800\.avif 800w, \/assets\/products\/aliexpress-turmeric-soap\.avif 1000w"/);
 
   // 3. Moss Nocturne Journal archive (/journal/ & desks) + standalone essay reader
-  assert.equal(journalEntries.length, 4);
+  assert.equal(journalEntries.length, 9);
   const journalRoot = renderStaticPage(pageAt('/journal/'));
   const journalPlants = renderStaticPage(pageAt('/journal/plants-and-practice/'));
   assert.match(journalRoot, /class="v2-journal-desk-nav"/);
   assert.match(journalRoot, /class="v2-journal-lead"/);
-  assert.equal((journalRoot.match(/<article class="v2-journal-card"/g) || []).length, 3);
+  // plants-and-practice desk has 7 entries (1 original + 1 ashwagandha + 5 clove), 1 featured => 6 secondary cards
+  assert.equal((journalPlants.match(/<article class="v2-journal-card"/g) || []).length, 6);
   assert.match(journalPlants, /aria-current="page">Plants &amp; practice</);
   assert.match(journalPlants, /class="v2-journal-lead"/);
 

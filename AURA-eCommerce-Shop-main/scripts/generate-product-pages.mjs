@@ -78,6 +78,8 @@ for (const page of [...pages, { path: '/404.html', html: notFoundHtml }]) {
   for (const match of page.html.matchAll(/href="(\/[^"#]*)"/g)) {
     const href = match[1].split('?')[0];
     if (href.startsWith('/assets/')) continue;
+    // 404.html is a flat file, not a directory with index.html
+    if (href === '/404.html') continue;
     const route = href.endsWith('/') ? href : `${href}/`;
     if (allPaths.has(route)) continue;
     if (!existsSync(join(projectRoot, 'public', route.slice(1), 'index.html'))) {

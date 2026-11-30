@@ -189,10 +189,22 @@
       "heading": "Which Ashwagandha form matches your goal—and what dose do trials use?",
       "summary": "Clinical outcomes depend on plant part (root-only vs root-plus-leaf) and glycoside absorption, not raw label percentage alone. Most human RCTs use standardized extracts rather than loose powder.",
       "points": [
-        { "label": "Daytime stress & strength", "value": "KSM-66 (root-only, 5% withanolides) · 300–600 mg/day with breakfast" },
-        { "label": "Evening sleep & calm", "value": "Sensoril (root + leaf, 10% glycowithanolides) · 250–500 mg, 1–2 hrs pre-bed" },
-        { "label": "Low-dose PK potency", "value": "Shoden (120–240 mg) or Zenroot (125–250 mg, root-only, 1 PK study)" },
-        { "label": "Safety & quality filter", "value": "Avoid in pregnancy, hyperthyroidism, autoimmune flares, or liver disease; 62% of tested brands failed ConsumerLab 2024–2025 potency checks" }
+        {
+          "label": "Daytime stress & strength",
+          "value": "KSM-66 (root-only, 5% withanolides) · 300–600 mg/day with breakfast"
+        },
+        {
+          "label": "Evening sleep & calm",
+          "value": "Sensoril (root + leaf, 10% glycowithanolides) · 250–500 mg, 1–2 hrs pre-bed"
+        },
+        {
+          "label": "Low-dose PK potency",
+          "value": "Shoden (120–240 mg) or Zenroot (125–250 mg, root-only, 1 PK study)"
+        },
+        {
+          "label": "Safety & quality filter",
+          "value": "Avoid in pregnancy, hyperthyroidism, autoimmune flares, or liver disease; 62% of tested brands failed ConsumerLab 2024–2025 potency checks"
+        }
       ]
     },
     "relatedProduct": {
@@ -232,15 +244,63 @@
         "tables": [
           {
             "caption": "Head-to-head extract comparison across plant part, standardization, evidence, and typical daily dose",
-            "headers": ["Feature", "KSM-66", "Sensoril", "Shoden", "Zenroot (ZEN 1.5%)"],
+            "headers": [
+              "Feature",
+              "KSM-66",
+              "Sensoril",
+              "Shoden",
+              "Zenroot (ZEN 1.5%)"
+            ],
             "rows": [
-              ["Plant parts", "Root only", "Root + leaf", "Root + leaf", "Root only"],
-              ["Standardization", "5% withanolides", "10% glycowithanolides", "35% withanolide glycosides", "1.5% withanolides (formulated)"],
-              ["Withaferin A", "<0.1% (spec)", "Present", "Present", "<0.1%"],
-              ["Clinical RCTs", "12+", "6+", "3+", "1 PK study"],
-              ["Best evidence for", "Stress, testosterone, strength, cognition", "Sleep, evening anxiety, calm", "Low-dose potency, cortisol", "Bioavailability per mg"],
-              ["Typical daily dose", "300–600 mg/day", "250–500 mg/day", "120–240 mg/day", "125–250 mg/day"],
-              ["Observed user sentiment", "Functional, energizing, consistent", "More calming, suited to sleep", "Variable individual response", "Too early for broad consensus"]
+              [
+                "Plant parts",
+                "Root only",
+                "Root + leaf",
+                "Root + leaf",
+                "Root only"
+              ],
+              [
+                "Standardization",
+                "5% withanolides",
+                "10% glycowithanolides",
+                "35% withanolide glycosides",
+                "1.5% withanolides (formulated)"
+              ],
+              [
+                "Withaferin A",
+                "<0.1% (spec)",
+                "Present",
+                "Present",
+                "<0.1%"
+              ],
+              [
+                "Clinical RCTs",
+                "12+",
+                "6+",
+                "3+",
+                "1 PK study"
+              ],
+              [
+                "Best evidence for",
+                "Stress, testosterone, strength, cognition",
+                "Sleep, evening anxiety, calm",
+                "Low-dose potency, cortisol",
+                "Bioavailability per mg"
+              ],
+              [
+                "Typical daily dose",
+                "300–600 mg/day",
+                "250–500 mg/day",
+                "120–240 mg/day",
+                "125–250 mg/day"
+              ],
+              [
+                "Observed user sentiment",
+                "Functional, energizing, consistent",
+                "More calming, suited to sleep",
+                "Variable individual response",
+                "Too early for broad consensus"
+              ]
             ]
           }
         ],
@@ -249,20 +309,44 @@
             "title": "2024–2025 Pharmacokinetic Crossover Findings",
             "style": "bullets",
             "items": [
-              { "label": "WS-35 (Shoden-type, 35% glycosides)", "result": "280x higher bioavailability than 2.5% extracts" },
-              { "label": "WS-35 AUC comparison", "result": "118x higher AUC than WS-10 (Sensoril-type), 226x vs WS-5 (KSM-66-type), 268x vs WS-2.5" },
-              { "label": "Zenroot 1.5% at 125 mg", "result": "2.1x higher bioavailability than KSM-66 5% at 600 mg in crossover PK testing" }
+              {
+                "label": "WS-35 (Shoden-type, 35% glycosides)",
+                "result": "280x higher bioavailability than 2.5% extracts"
+              },
+              {
+                "label": "WS-35 AUC comparison",
+                "result": "118x higher AUC than WS-10 (Sensoril-type), 226x vs WS-5 (KSM-66-type), 268x vs WS-2.5"
+              },
+              {
+                "label": "Zenroot 1.5% at 125 mg",
+                "result": "2.1x higher bioavailability than KSM-66 5% at 600 mg in crossover PK testing"
+              }
             ]
           },
           {
             "title": "Extract Decision Tree by Primary Goal",
             "style": "steps",
             "items": [
-              { "label": "Stress resilience + daytime energy + testosterone / strength", "result": "KSM-66 300–600 mg/day (most RCT evidence, root-only, functional profile)" },
-              { "label": "Sleep + evening anxiety + racing mind at bedtime", "result": "Sensoril 250–500 mg, 1–2 hrs before bed (calming profile, root + leaf)" },
-              { "label": "Maximum potency per mg + minimal capsules + cortisol focus", "result": "Shoden 120–240 mg (highest glycosides; individual response varies widely)" },
-              { "label": "Science-first bioavailability + root-only + low capsule mass", "result": "Zenroot 125–250 mg (emerging; 1 published PK trial so far)" },
-              { "label": "Budget + traditional tea / capsule-free preparation", "result": "Root powder 3–5 g/day (requires roughly 10x mass; far lower absorption)" }
+              {
+                "label": "Stress resilience + daytime energy + testosterone / strength",
+                "result": "KSM-66 300–600 mg/day (most RCT evidence, root-only, functional profile)"
+              },
+              {
+                "label": "Sleep + evening anxiety + racing mind at bedtime",
+                "result": "Sensoril 250–500 mg, 1–2 hrs before bed (calming profile, root + leaf)"
+              },
+              {
+                "label": "Maximum potency per mg + minimal capsules + cortisol focus",
+                "result": "Shoden 120–240 mg (highest glycosides; individual response varies widely)"
+              },
+              {
+                "label": "Science-first bioavailability + root-only + low capsule mass",
+                "result": "Zenroot 125–250 mg (emerging; 1 published PK trial so far)"
+              },
+              {
+                "label": "Budget + traditional tea / capsule-free preparation",
+                "result": "Root powder 3–5 g/day (requires roughly 10x mass; far lower absorption)"
+              }
             ]
           }
         ],
@@ -270,8 +354,14 @@
           "eyebrow": "OPAR Catalogued Ashwagandha · Root-Capsule Comparison",
           "title": "See how OPAR's catalogued Ashwagandha with Black Pepper compares",
           "body": "OPAR previews a 60-capsule pack listing 1,300 mg Withania somnifera whole root plus 10 mg black pepper fruit per 2-capsule serving (distinct from standardized trademarked extracts above), with label discrepancies and batch COA status documented openly before live sales.",
-          "primaryLink": { "label": "Inspect Ashwagandha with Black Pepper", "href": "/shop/ashwagandha-with-black-pepper/" },
-          "secondaryLink": { "label": "Browse Herbal Botanicals room", "href": "/shop/herbal-botanicals/" }
+          "primaryLink": {
+            "label": "Inspect Ashwagandha with Black Pepper",
+            "href": "/shop/ashwagandha-with-black-pepper/"
+          },
+          "secondaryLink": {
+            "label": "Browse Herbal Botanicals room",
+            "href": "/shop/herbal-botanicals/"
+          }
         }
       },
       {
@@ -285,16 +375,70 @@
         "tables": [
           {
             "caption": "Human clinical trial outcomes, effective doses, and study durations by health domain (Grades: A = Multiple RCTs + meta-analysis; B = 2+ consistent RCTs; C = Pilot/preclinical)",
-            "headers": ["Outcome Domain", "Grade", "Key Published Studies", "Effective Dose (Extract)", "Typical Timeline"],
+            "headers": [
+              "Outcome Domain",
+              "Grade",
+              "Key Published Studies",
+              "Effective Dose (Extract)",
+              "Typical Timeline"
+            ],
             "rows": [
-              ["Stress & cortisol", "A", "Chandrasekhar 2012 (64 adults, 60d, KSM-66 300mg 2x/d: -27.9% cortisol); Lopresti 2019 (60 adults, 8 wks, 240mg: -30% cortisol); Lopresti 2024 review", "240–600 mg/day", "4–8 weeks"],
-              ["Sleep quality", "A", "Langade 2019 (80 adults, 10 wks, KSM-66 600mg: SOLQ +37%); 2021 meta-analysis (5 RCTs >=600mg, >=8 wks significant)", "600 mg/day", "8+ weeks"],
-              ["Testosterone & male fertility", "B+", "Ambiye 2013 (46 men, 90d, KSM-66 675mg/day: +17% T, +167% sperm count); Lopresti 2024 review", "600 mg/day", "8–12 weeks"],
-              ["Female sexual function", "B", "Dong 2023 (80 women, 8 wks, 300mg 2x/day: FSFI +13.6 vs placebo +4.2)", "300 mg 2x/day", "8 weeks"],
-              ["PCOS / hormonal balance", "C+", "Pilot studies (n<50); strong preclinical insulin-sensitivity & androgen-reduction rationale", "300–600 mg/day", "12+ weeks"],
-              ["Muscle strength & recovery", "A", "Wankhede 2015 (57 men, 8 wks, KSM-66 600mg: bench +46 lbs vs +26 lbs placebo); Smith 2021 meta-analysis", "500–600 mg/day", "8–12 weeks"],
-              ["Cognitive function / memory", "B+", "Choudhary 2017 (50 adults, 8 wks, KSM-66 600mg: immediate & general memory); 2024 review", "300–600 mg/day", "8–12 weeks"],
-              ["Blood sugar & lipids", "B", "Usharani 2013 (50 T2D, 30d, 250mg 2x/day: HbA1c -0.5%); 2024 review", "300–600 mg/day", "12 weeks"]
+              [
+                "Stress & cortisol",
+                "A",
+                "Chandrasekhar 2012 (64 adults, 60d, KSM-66 300mg 2x/d: -27.9% cortisol); Lopresti 2019 (60 adults, 8 wks, 240mg: -30% cortisol); Lopresti 2024 review",
+                "240–600 mg/day",
+                "4–8 weeks"
+              ],
+              [
+                "Sleep quality",
+                "A",
+                "Langade 2019 (80 adults, 10 wks, KSM-66 600mg: SOLQ +37%); 2021 meta-analysis (5 RCTs >=600mg, >=8 wks significant)",
+                "600 mg/day",
+                "8+ weeks"
+              ],
+              [
+                "Testosterone & male fertility",
+                "B+",
+                "Ambiye 2013 (46 men, 90d, KSM-66 675mg/day: +17% T, +167% sperm count); Lopresti 2024 review",
+                "600 mg/day",
+                "8–12 weeks"
+              ],
+              [
+                "Female sexual function",
+                "B",
+                "Dong 2023 (80 women, 8 wks, 300mg 2x/day: FSFI +13.6 vs placebo +4.2)",
+                "300 mg 2x/day",
+                "8 weeks"
+              ],
+              [
+                "PCOS / hormonal balance",
+                "C+",
+                "Pilot studies (n<50); strong preclinical insulin-sensitivity & androgen-reduction rationale",
+                "300–600 mg/day",
+                "12+ weeks"
+              ],
+              [
+                "Muscle strength & recovery",
+                "A",
+                "Wankhede 2015 (57 men, 8 wks, KSM-66 600mg: bench +46 lbs vs +26 lbs placebo); Smith 2021 meta-analysis",
+                "500–600 mg/day",
+                "8–12 weeks"
+              ],
+              [
+                "Cognitive function / memory",
+                "B+",
+                "Choudhary 2017 (50 adults, 8 wks, KSM-66 600mg: immediate & general memory); 2024 review",
+                "300–600 mg/day",
+                "8–12 weeks"
+              ],
+              [
+                "Blood sugar & lipids",
+                "B",
+                "Usharani 2013 (50 T2D, 30d, 250mg 2x/day: HbA1c -0.5%); 2024 review",
+                "300–600 mg/day",
+                "12 weeks"
+              ]
             ]
           }
         ]
@@ -310,12 +454,47 @@
         "tables": [
           {
             "caption": "Estimated cost per 10 mg of absorbed active withanolides across common commercial formats (2025 benchmark pricing)",
-            "headers": ["Form", "Daily Dose", "Withanolides Delivered", "Absorbed (Est.)", "Cost / Day", "Cost / 10 mg Absorbed"],
+            "headers": [
+              "Form",
+              "Daily Dose",
+              "Withanolides Delivered",
+              "Absorbed (Est.)",
+              "Cost / Day",
+              "Cost / 10 mg Absorbed"
+            ],
             "rows": [
-              ["Organic root powder", "5 g", "~10 mg", "~0.5–1 mg", "$0.30", "$3.00–$6.00"],
-              ["KSM-66 5%", "300 mg", "15 mg", "~5–7 mg", "$0.45", "$0.65–$0.90"],
-              ["Shoden 35%", "120 mg", "42 mg glycosides (~25 mg aglycones)", "~15–18 mg", "$0.80", "$0.45–$0.55"],
-              ["Zenroot 1.5%", "125 mg", "1.88 mg", "~1.3 mg (equiv. 2.1x vs 600mg KSM-66)", "$0.60", "$0.46"]
+              [
+                "Organic root powder",
+                "5 g",
+                "~10 mg",
+                "~0.5–1 mg",
+                "$0.30",
+                "$3.00–$6.00"
+              ],
+              [
+                "KSM-66 5%",
+                "300 mg",
+                "15 mg",
+                "~5–7 mg",
+                "$0.45",
+                "$0.65–$0.90"
+              ],
+              [
+                "Shoden 35%",
+                "120 mg",
+                "42 mg glycosides (~25 mg aglycones)",
+                "~15–18 mg",
+                "$0.80",
+                "$0.45–$0.55"
+              ],
+              [
+                "Zenroot 1.5%",
+                "125 mg",
+                "1.88 mg",
+                "~1.3 mg (equiv. 2.1x vs 600mg KSM-66)",
+                "$0.60",
+                "$0.46"
+              ]
             ]
           }
         ],
@@ -323,8 +502,14 @@
           "eyebrow": "Companion Reading · Label Weight vs Active Botanical Mass",
           "title": "Why wholesale bottle weight rarely equals net botanical fill",
           "body": "Compare OPAR's label-reading field note on separating 113 g gross bottle weight from per-serving capsule mass and conflicting supplier feed attributes.",
-          "primaryLink": { "label": "Read OPAR's botanical label audit", "href": "/journal/plants-and-practice/reading-botanical-labels-whole-root-and-rhizome/" },
-          "secondaryLink": { "label": "View Herbal Botanicals previews", "href": "/shop/herbal-botanicals/" }
+          "primaryLink": {
+            "label": "Read OPAR's botanical label audit",
+            "href": "/journal/plants-and-practice/reading-botanical-labels-whole-root-and-rhizome/"
+          },
+          "secondaryLink": {
+            "label": "View Herbal Botanicals previews",
+            "href": "/shop/herbal-botanicals/"
+          }
         }
       },
       {
@@ -338,13 +523,43 @@
         "tables": [
           {
             "caption": "Typical physiological progression and practical expectations over 12+ weeks",
-            "headers": ["Weeks", "Physiological Shift", "What You Might Notice", "Reassurance Note"],
+            "headers": [
+              "Weeks",
+              "Physiological Shift",
+              "What You Might Notice",
+              "Reassurance Note"
+            ],
             "rows": [
-              ["Weeks 1–2", "Withanolides accumulate; HPA-axis sensitization begins", "Subtle pause before reacting; occasionally faster sleep onset", "Do not panic if you feel nothing yet—most RCT endpoints sit at Week 8"],
-              ["Weeks 3–4", "Cortisol rhythm normalizes; GABAergic tone rises", "'Wired-but-tired' feeling eases; 3 PM crash less sharp; fewer 2 AM wake-ups", "Roughly ~5% notice brief paradoxical restlessness; reduce dose or pair with food"],
-              ["Weeks 5–8", "Measurable salivary/serum cortisol drop; sleep architecture steadies", "More even daily energy, clearer gym recovery, calmer baseline mood", "Early gains flattening into a steady floor is normal, not tolerance"],
-              ["Weeks 8–12", "Strength, testosterone, and memory endpoints appear in RCTs", "Improved training output, sharper recall, libido uptick in responders", "Forgetting you take it because your floor feels calm is the ideal outcome"],
-              ["Week 12+", "Maintenance phase; HPA axis recalibrated", "Stable everyday resilience", "Consider a 2–4 week break to test whether your baseline holds without it"]
+              [
+                "Weeks 1–2",
+                "Withanolides accumulate; HPA-axis sensitization begins",
+                "Subtle pause before reacting; occasionally faster sleep onset",
+                "Do not panic if you feel nothing yet—most RCT endpoints sit at Week 8"
+              ],
+              [
+                "Weeks 3–4",
+                "Cortisol rhythm normalizes; GABAergic tone rises",
+                "'Wired-but-tired' feeling eases; 3 PM crash less sharp; fewer 2 AM wake-ups",
+                "Roughly ~5% notice brief paradoxical restlessness; reduce dose or pair with food"
+              ],
+              [
+                "Weeks 5–8",
+                "Measurable salivary/serum cortisol drop; sleep architecture steadies",
+                "More even daily energy, clearer gym recovery, calmer baseline mood",
+                "Early gains flattening into a steady floor is normal, not tolerance"
+              ],
+              [
+                "Weeks 8–12",
+                "Strength, testosterone, and memory endpoints appear in RCTs",
+                "Improved training output, sharper recall, libido uptick in responders",
+                "Forgetting you take it because your floor feels calm is the ideal outcome"
+              ],
+              [
+                "Week 12+",
+                "Maintenance phase; HPA axis recalibrated",
+                "Stable everyday resilience",
+                "Consider a 2–4 week break to test whether your baseline holds without it"
+              ]
             ]
           }
         ]
@@ -360,16 +575,79 @@
         "tables": [
           {
             "caption": "Master reference protocol by primary goal, extract format, meal pairing, and timing",
-            "headers": ["Goal", "Extract", "Daily Dose", "Split?", "Timing", "With Food?"],
+            "headers": [
+              "Goal",
+              "Extract",
+              "Daily Dose",
+              "Split?",
+              "Timing",
+              "With Food?"
+            ],
             "rows": [
-              ["Stress resilience & daytime focus", "KSM-66", "300–600 mg", "Optional (AM/PM)", "Morning with breakfast", "Yes (fat-soluble)"],
-              ["Sleep & evening anxiety", "Sensoril", "250–500 mg", "Single", "1–2 hrs before bed", "Yes"],
-              ["Low-dose cortisol focus", "Shoden", "120–240 mg", "Single or split", "Morning or split", "Yes"],
-              ["Athletic strength & recovery", "KSM-66", "500–600 mg", "Yes (AM/PM)", "30 min pre-workout + dinner", "Yes"],
-              ["Testosterone & male fertility", "KSM-66", "600 mg", "Yes (AM/PM)", "With meals", "Yes"],
-              ["Female libido & hormonal balance", "Sensoril or KSM-66", "300 mg 2x/day", "Yes", "Breakfast + dinner", "Yes"],
-              ["Cognitive recall & memory", "KSM-66", "300–600 mg", "Optional", "Morning", "Yes"],
-              ["Budget / traditional preparation", "Root powder", "3–5 g", "2–3x/day", "With meals or warm milk", "Yes (traditional)"]
+              [
+                "Stress resilience & daytime focus",
+                "KSM-66",
+                "300–600 mg",
+                "Optional (AM/PM)",
+                "Morning with breakfast",
+                "Yes (fat-soluble)"
+              ],
+              [
+                "Sleep & evening anxiety",
+                "Sensoril",
+                "250–500 mg",
+                "Single",
+                "1–2 hrs before bed",
+                "Yes"
+              ],
+              [
+                "Low-dose cortisol focus",
+                "Shoden",
+                "120–240 mg",
+                "Single or split",
+                "Morning or split",
+                "Yes"
+              ],
+              [
+                "Athletic strength & recovery",
+                "KSM-66",
+                "500–600 mg",
+                "Yes (AM/PM)",
+                "30 min pre-workout + dinner",
+                "Yes"
+              ],
+              [
+                "Testosterone & male fertility",
+                "KSM-66",
+                "600 mg",
+                "Yes (AM/PM)",
+                "With meals",
+                "Yes"
+              ],
+              [
+                "Female libido & hormonal balance",
+                "Sensoril or KSM-66",
+                "300 mg 2x/day",
+                "Yes",
+                "Breakfast + dinner",
+                "Yes"
+              ],
+              [
+                "Cognitive recall & memory",
+                "KSM-66",
+                "300–600 mg",
+                "Optional",
+                "Morning",
+                "Yes"
+              ],
+              [
+                "Budget / traditional preparation",
+                "Root powder",
+                "3–5 g",
+                "2–3x/day",
+                "With meals or warm milk",
+                "Yes (traditional)"
+              ]
             ]
           }
         ]
@@ -385,12 +663,27 @@
         "tables": [
           {
             "caption": "Optional 4-week step-down schedule after 3+ months of continuous daily supplementation",
-            "headers": ["Taper Week", "Daily Intake Level"],
+            "headers": [
+              "Taper Week",
+              "Daily Intake Level"
+            ],
             "rows": [
-              ["Week 1", "75% of current dose"],
-              ["Week 2", "50% of current dose"],
-              ["Week 3", "25% of current dose"],
-              ["Week 4", "Stop completely and reassess baseline"]
+              [
+                "Week 1",
+                "75% of current dose"
+              ],
+              [
+                "Week 2",
+                "50% of current dose"
+              ],
+              [
+                "Week 3",
+                "25% of current dose"
+              ],
+              [
+                "Week 4",
+                "Stop completely and reassess baseline"
+              ]
             ]
           }
         ]
@@ -406,18 +699,73 @@
         "tables": [
           {
             "caption": "Contraindication and interaction matrix across clinical risk groups and medications",
-            "headers": ["Population / Medication", "Risk Level", "Proposed Mechanism", "Recommended Action"],
+            "headers": [
+              "Population / Medication",
+              "Risk Level",
+              "Proposed Mechanism",
+              "Recommended Action"
+            ],
             "rows": [
-              ["Pregnancy / Breastfeeding", "HIGH", "Traditional abortifacient warning; zero safety data; thyroid stimulation", "Avoid entirely"],
-              ["Autoimmune conditions (RA, Lupus, MS, Hashimoto's)", "HIGH", "Immune upregulation (T-cells & cytokines) may trigger flares", "Avoid"],
-              ["Hyperthyroidism / Graves' disease", "HIGH", "Thyrotoxicosis case reports (TSH suppression, elevated T4)", "Avoid"],
-              ["Hypothyroidism (medicated)", "MODERATE", "May lower TSH further and risk over-replacement", "Physician monitoring only"],
-              ["Liver disease / cirrhosis", "MODERATE-HIGH", "20+ case reports of idiosyncratic cholestatic liver injury (2–12 wks)", "Avoid"],
-              ["Upcoming surgery (within 2 weeks)", "MODERATE", "Additive sedation and bleeding-time considerations", "Stop 2 weeks prior"],
-              ["Sedatives / benzodiazepines / alcohol", "MODERATE", "Additive central nervous system depression", "Doctor consult first"],
-              ["Immunosuppressants (post-transplant)", "HIGH", "May oppose anti-rejection therapy; 1 acute rejection case reported", "Avoid"],
-              ["Thyroid hormone replacement", "MODERATE", "May alter required levothyroxine dose", "Monitor TSH q4–8 wks"],
-              ["Diabetes medications", "LOW-MODERATE", "Mild additive blood-glucose lowering possible", "Monitor glucose closely"]
+              [
+                "Pregnancy / Breastfeeding",
+                "HIGH",
+                "Traditional abortifacient warning; zero safety data; thyroid stimulation",
+                "Avoid entirely"
+              ],
+              [
+                "Autoimmune conditions (RA, Lupus, MS, Hashimoto's)",
+                "HIGH",
+                "Immune upregulation (T-cells & cytokines) may trigger flares",
+                "Avoid"
+              ],
+              [
+                "Hyperthyroidism / Graves' disease",
+                "HIGH",
+                "Thyrotoxicosis case reports (TSH suppression, elevated T4)",
+                "Avoid"
+              ],
+              [
+                "Hypothyroidism (medicated)",
+                "MODERATE",
+                "May lower TSH further and risk over-replacement",
+                "Physician monitoring only"
+              ],
+              [
+                "Liver disease / cirrhosis",
+                "MODERATE-HIGH",
+                "20+ case reports of idiosyncratic cholestatic liver injury (2–12 wks)",
+                "Avoid"
+              ],
+              [
+                "Upcoming surgery (within 2 weeks)",
+                "MODERATE",
+                "Additive sedation and bleeding-time considerations",
+                "Stop 2 weeks prior"
+              ],
+              [
+                "Sedatives / benzodiazepines / alcohol",
+                "MODERATE",
+                "Additive central nervous system depression",
+                "Doctor consult first"
+              ],
+              [
+                "Immunosuppressants (post-transplant)",
+                "HIGH",
+                "May oppose anti-rejection therapy; 1 acute rejection case reported",
+                "Avoid"
+              ],
+              [
+                "Thyroid hormone replacement",
+                "MODERATE",
+                "May alter required levothyroxine dose",
+                "Monitor TSH q4–8 wks"
+              ],
+              [
+                "Diabetes medications",
+                "LOW-MODERATE",
+                "Mild additive blood-glucose lowering possible",
+                "Monitor glucose closely"
+              ]
             ]
           }
         ]
@@ -443,12 +791,32 @@
         "tables": [
           {
             "caption": "Independent certification seals that verify label potency, contaminants, or banned substances",
-            "headers": ["Verification Seal", "What It Independently Checks", "Audit Cadence"],
+            "headers": [
+              "Verification Seal",
+              "What It Independently Checks",
+              "Audit Cadence"
+            ],
             "rows": [
-              ["NSF Certified for Sport", "Label accuracy + banned substances + GMP facility audit", "Every batch + annual audit"],
-              ["USP Verified", "Potency + contaminants + dissolution + GMP", "Pre-market + off-shelf retesting"],
-              ["ConsumerLab Approved", "Label potency + heavy metals / contaminants", "Periodic off-shelf audit (voluntary)"],
-              ["Informed Choice", "Athletic banned-substance screening", "Monthly blind retail sampling"]
+              [
+                "NSF Certified for Sport",
+                "Label accuracy + banned substances + GMP facility audit",
+                "Every batch + annual audit"
+              ],
+              [
+                "USP Verified",
+                "Potency + contaminants + dissolution + GMP",
+                "Pre-market + off-shelf retesting"
+              ],
+              [
+                "ConsumerLab Approved",
+                "Label potency + heavy metals / contaminants",
+                "Periodic off-shelf audit (voluntary)"
+              ],
+              [
+                "Informed Choice",
+                "Athletic banned-substance screening",
+                "Monthly blind retail sampling"
+              ]
             ]
           }
         ],
@@ -469,8 +837,14 @@
             "title": "2025 Third-Party Certified Reference Brands (Unlinked Market Examples)",
             "style": "bullets",
             "items": [
-              { "label": "KSM-66 Certified Picks", "detail": "Momentous (NSF Sport), Transparent Labs (Informed Choice), BulkSupplements (NSF Sport), Klean Athlete (NSF Sport), Core Med Science (NSF 173), Youtheory (NSF 173 blend)." },
-              { "label": "Shoden Certified Pick", "detail": "Thorne (NSF 173)." }
+              {
+                "label": "KSM-66 Certified Picks",
+                "detail": "Momentous (NSF Sport), Transparent Labs (Informed Choice), BulkSupplements (NSF Sport), Klean Athlete (NSF Sport), Core Med Science (NSF 173), Youtheory (NSF 173 blend)."
+              },
+              {
+                "label": "Shoden Certified Pick",
+                "detail": "Thorne (NSF 173)."
+              }
             ]
           }
         ],
@@ -483,8 +857,14 @@
           "eyebrow": "OPAR Pre-Launch Standards · Supplier & COA Verification",
           "title": "How OPAR verifies INCI lists, safety files & batch COAs",
           "body": "Read OPAR's live Compliance & Verification Register to see exactly which checks remain open on catalogued soaps and supplements before orders open.",
-          "primaryLink": { "label": "Open Compliance & FAQ", "href": "/help/#compliance-faq" },
-          "secondaryLink": { "label": "Read OPAR Health Disclaimer", "href": "/policies/health-disclaimer/" }
+          "primaryLink": {
+            "label": "Open Compliance & FAQ",
+            "href": "/help/#compliance-faq"
+          },
+          "secondaryLink": {
+            "label": "Read OPAR Health Disclaimer",
+            "href": "/policies/health-disclaimer/"
+          }
         }
       },
       {
@@ -499,13 +879,34 @@
             "title": "Start Here: What Is Your #1 Goal Right Now?",
             "style": "steps",
             "items": [
-              { "label": "\"I'm drowning in daytime stress and need calm focus\"", "result": "KSM-66 300 mg with breakfast (reference brands: Momentous, Transparent Labs, Klean Athlete)" },
-              { "label": "\"I can't sleep / anxiety spikes at night\"", "result": "Sensoril 250–500 mg 1 hr before bed (reference brands: Nutrigold, Himalaya Sensoril-specific)" },
-              { "label": "\"I want max potency in fewest capsules\"", "result": "Shoden 120–240 mg morning (reference brands: Nootropics Depot, Double Wood)" },
-              { "label": "\"I lift heavy and want strength & recovery support\"", "result": "KSM-66 600 mg split (300 mg pre-workout + 300 mg dinner; Momentous, Transparent Labs)" },
-              { "label": "\"My libido or stress-hormone balance feels flat (female)\"", "result": "Sensoril or KSM-66 300 mg 2x/day with meals (Nutrigold Sensoril or Momentous KSM-66)" },
-              { "label": "\"I want the latest root-only bioavailability science\"", "result": "Zenroot 125 mg daily (emerging OmniActive partner formulations)" },
-              { "label": "\"Tight budget, capsule-free traditional tea or smoothie\"", "result": "Organic root powder 3–5 g/day (Banyan Botanicals, Organic India USDA Organic)" }
+              {
+                "label": "\"I'm drowning in daytime stress and need calm focus\"",
+                "result": "KSM-66 300 mg with breakfast (reference brands: Momentous, Transparent Labs, Klean Athlete)"
+              },
+              {
+                "label": "\"I can't sleep / anxiety spikes at night\"",
+                "result": "Sensoril 250–500 mg 1 hr before bed (reference brands: Nutrigold, Himalaya Sensoril-specific)"
+              },
+              {
+                "label": "\"I want max potency in fewest capsules\"",
+                "result": "Shoden 120–240 mg morning (reference brands: Nootropics Depot, Double Wood)"
+              },
+              {
+                "label": "\"I lift heavy and want strength & recovery support\"",
+                "result": "KSM-66 600 mg split (300 mg pre-workout + 300 mg dinner; Momentous, Transparent Labs)"
+              },
+              {
+                "label": "\"My libido or stress-hormone balance feels flat (female)\"",
+                "result": "Sensoril or KSM-66 300 mg 2x/day with meals (Nutrigold Sensoril or Momentous KSM-66)"
+              },
+              {
+                "label": "\"I want the latest root-only bioavailability science\"",
+                "result": "Zenroot 125 mg daily (emerging OmniActive partner formulations)"
+              },
+              {
+                "label": "\"Tight budget, capsule-free traditional tea or smoothie\"",
+                "result": "Organic root powder 3–5 g/day (Banyan Botanicals, Organic India USDA Organic)"
+              }
             ]
           }
         ],
@@ -513,8 +914,14 @@
           "eyebrow": "Explore OPAR Shop & Partner Offers",
           "title": "Compare house preview folios and external partner listings",
           "body": "Browse OPAR's Ashwagandha whole-root capsule preview, inspect other rooms across the house shop, or view externally fulfilled listings in Partner Offers.",
-          "primaryLink": { "label": "Shop all OPAR pieces", "href": "/shop/" },
-          "secondaryLink": { "label": "Explore Partner Offers", "href": "/discover/" }
+          "primaryLink": {
+            "label": "Shop all OPAR pieces",
+            "href": "/shop/"
+          },
+          "secondaryLink": {
+            "label": "Explore Partner Offers",
+            "href": "/discover/"
+          }
         }
       },
       {
@@ -527,14 +934,49 @@
         "tables": [
           {
             "caption": "Six everyday buyer profiles mapped to extract choice, timing, and clinical rationale",
-            "headers": ["Profile", "Daily Reality", "Protocol", "Why This Extract"],
+            "headers": [
+              "Profile",
+              "Daily Reality",
+              "Protocol",
+              "Why This Extract"
+            ],
             "rows": [
-              ["Burned-out professional", "3 PM crash, 2 AM scrolling, thin patience", "KSM-66 300 mg AM", "Functional daytime calm without morning sluggishness"],
-              ["Anxious student", "Exam dread, poor sleep before tests", "Sensoril 250 mg PM + 250 mg AM", "Evening wind-down with smooth next-day stress floor"],
-              ["Plateaued lifter", "Strength stalled 3 months, slow soreness recovery", "KSM-66 600 mg split (pre-WO + dinner)", "Strongest RCT evidence for bench/squat gains and recovery"],
-              ["Perimenopausal woman", "Night flushes, fragmented sleep, low desire", "Sensoril 500 mg PM + KSM-66 300 mg AM", "Prioritizes sleep quality first alongside daytime resilience"],
-              ["Exhausted new parent", "Short sleep, high irritability, needs full alertness", "KSM-66 300 mg AM (start low)", "Non-sedating cortisol support without next-hour drowsiness"],
-              ["'Nothing works' skeptic", "Tried magnesium and melatonin without change", "Shoden 120 mg AM (full 8-week trial)", "Highest glycoside absorption; commit 8 weeks or discontinue"]
+              [
+                "Burned-out professional",
+                "3 PM crash, 2 AM scrolling, thin patience",
+                "KSM-66 300 mg AM",
+                "Functional daytime calm without morning sluggishness"
+              ],
+              [
+                "Anxious student",
+                "Exam dread, poor sleep before tests",
+                "Sensoril 250 mg PM + 250 mg AM",
+                "Evening wind-down with smooth next-day stress floor"
+              ],
+              [
+                "Plateaued lifter",
+                "Strength stalled 3 months, slow soreness recovery",
+                "KSM-66 600 mg split (pre-WO + dinner)",
+                "Strongest RCT evidence for bench/squat gains and recovery"
+              ],
+              [
+                "Perimenopausal woman",
+                "Night flushes, fragmented sleep, low desire",
+                "Sensoril 500 mg PM + KSM-66 300 mg AM",
+                "Prioritizes sleep quality first alongside daytime resilience"
+              ],
+              [
+                "Exhausted new parent",
+                "Short sleep, high irritability, needs full alertness",
+                "KSM-66 300 mg AM (start low)",
+                "Non-sedating cortisol support without next-hour drowsiness"
+              ],
+              [
+                "'Nothing works' skeptic",
+                "Tried magnesium and melatonin without change",
+                "Shoden 120 mg AM (full 8-week trial)",
+                "Highest glycoside absorption; commit 8 weeks or discontinue"
+              ]
             ]
           }
         ]
@@ -553,11 +995,26 @@
             "title": "8-to-12 Week Starter Checklist",
             "style": "steps",
             "items": [
-              { "label": "Select certified root extract", "result": "NSF or USP verified KSM-66 (or verified whole-root batch with COA)" },
-              { "label": "Weeks 1–4 baseline", "result": "300 mg once daily with breakfast fat; log 1–10 sleep, stress, energy scores" },
-              { "label": "Weeks 4–8 optional step-up", "result": "Increase to 600 mg split AM/PM only if tolerated cleanly" },
-              { "label": "Week 8 decision gate", "result": "Continue to Week 12 if measurable gains exist; stop if non-responder" },
-              { "label": "Week 12 reset", "result": "Step off for 2–4 weeks to verify baseline adaptation" }
+              {
+                "label": "Select certified root extract",
+                "result": "NSF or USP verified KSM-66 (or verified whole-root batch with COA)"
+              },
+              {
+                "label": "Weeks 1–4 baseline",
+                "result": "300 mg once daily with breakfast fat; log 1–10 sleep, stress, energy scores"
+              },
+              {
+                "label": "Weeks 4–8 optional step-up",
+                "result": "Increase to 600 mg split AM/PM only if tolerated cleanly"
+              },
+              {
+                "label": "Week 8 decision gate",
+                "result": "Continue to Week 12 if measurable gains exist; stop if non-responder"
+              },
+              {
+                "label": "Week 12 reset",
+                "result": "Step off for 2–4 weeks to verify baseline adaptation"
+              }
             ]
           }
         ]
@@ -608,74 +1065,170 @@
         "tier": "Tier 1 — Systematic Reviews & Meta-Analyses",
         "note": "Broad clinical reviews and continuously updated evidence syntheses.",
         "items": [
-          { "citation": "Lopresti AL, et al. (2024). Ashwagandha as an Adaptogenic Herb: Immunological and Neurological Effects (PMC).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13436050/" },
-          { "citation": "Singh A, et al. (2025). Enhancing healthspan with Ashwagandha (Withania somnifera): Springer comprehensive review.", "url": "https://link.springer.com/article/10.1007/s11357-024-01343-6" },
-          { "citation": "Examine.com — Ashwagandha Evidence Review (continuously updated).", "url": "https://examine.com/supplements/ashwagandha/" }
+          {
+            "citation": "Lopresti AL, et al. (2024). Ashwagandha as an Adaptogenic Herb: Immunological and Neurological Effects (PMC).",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13436050/"
+          },
+          {
+            "citation": "Singh A, et al. (2025). Enhancing healthspan with Ashwagandha (Withania somnifera): Springer comprehensive review.",
+            "url": "https://link.springer.com/article/10.1007/s11357-024-01343-6"
+          },
+          {
+            "citation": "Examine.com — Ashwagandha Evidence Review (continuously updated).",
+            "url": "https://examine.com/supplements/ashwagandha/"
+          }
         ]
       },
       {
         "tier": "Tier 2 — Key Human Randomized Controlled Trials (RCTs)",
         "note": "Primary human trials cited across stress, sleep, strength, male fertility, and female sexual function tables.",
         "items": [
-          { "citation": "Chandrasekhar K, et al. (2012). Prospective randomized double-blind placebo-controlled study on stress & serum cortisol.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3366117/" },
-          { "citation": "Langade D, et al. (2019). Efficacy and tolerability of ashwagandha root extract in insomnia and anxiety (Cureus).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6531025/" },
-          { "citation": "Wankhede S, et al. (2015). Effect of Withania somnifera on muscle strength and recovery (JISSN).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4644049/" },
-          { "citation": "Dong Y, et al. (2023). Ashwagandha root extract for female sexual dysfunction (J Sex Med).", "url": "https://www.sciencedirect.com/science/article/pii/S1743609523000458" },
-          { "citation": "Ambiye VR, et al. (2013). Clinical evaluation of spermatogenic activity of Ashwagandha root extract.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3731027/" }
+          {
+            "citation": "Chandrasekhar K, et al. (2012). Prospective randomized double-blind placebo-controlled study on stress & serum cortisol.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3366117/"
+          },
+          {
+            "citation": "Langade D, et al. (2019). Efficacy and tolerability of ashwagandha root extract in insomnia and anxiety (Cureus).",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6531025/"
+          },
+          {
+            "citation": "Wankhede S, et al. (2015). Effect of Withania somnifera on muscle strength and recovery (JISSN).",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4644049/"
+          },
+          {
+            "citation": "Dong Y, et al. (2023). Ashwagandha root extract for female sexual dysfunction (J Sex Med).",
+            "url": "https://www.sciencedirect.com/science/article/pii/S1743609523000458"
+          },
+          {
+            "citation": "Ambiye VR, et al. (2013). Clinical evaluation of spermatogenic activity of Ashwagandha root extract.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3731027/"
+          }
         ]
       },
       {
         "tier": "Tier 3 — Pharmacokinetics & Absorption (2024–2025 Data)",
         "note": "Head-to-head human bioavailability crossover trials comparing standardized glycoside and withanolide extracts.",
         "items": [
-          { "citation": "Pharmacokinetic study: WS-35 vs WS-2.5 (280x relative bioavailability comparison).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10746415/" },
-          { "citation": "4-extract human crossover pharmacokinetic comparison (WS-35, WS-10, WS-5, WS-2.5).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12337022/" },
-          { "citation": "Zenroot 1.5% vs 5% and 10% ashwagandha extract bioavailability crossover (2.1x AUC vs 600 mg 5%).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12474700/" },
-          { "citation": "American Botanical Council — HerbalGram HerbMedPro ADME summary (Withania somnifera).", "url": "https://www.herbalgram.org/resources/herbmedpro/herb-list/withania-somnifera?subCat=Pharmacokinetics%20(ADME)" }
+          {
+            "citation": "Pharmacokinetic study: WS-35 vs WS-2.5 (280x relative bioavailability comparison).",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10746415/"
+          },
+          {
+            "citation": "4-extract human crossover pharmacokinetic comparison (WS-35, WS-10, WS-5, WS-2.5).",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12337022/"
+          },
+          {
+            "citation": "Zenroot 1.5% vs 5% and 10% ashwagandha extract bioavailability crossover (2.1x AUC vs 600 mg 5%).",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12474700/"
+          },
+          {
+            "citation": "American Botanical Council — HerbalGram HerbMedPro ADME summary (Withania somnifera).",
+            "url": "https://www.herbalgram.org/resources/herbmedpro/herb-list/withania-somnifera?subCat=Pharmacokinetics%20(ADME)"
+          }
         ]
       },
       {
         "tier": "Tier 4 — Safety, Quality Testing & Regulatory Advisories",
         "note": "Official fact sheets, liver injury case series, European risk reviews, and third-party supplement assay results.",
         "items": [
-          { "citation": "NIH Office of Dietary Supplements — Ashwagandha Health Professional Fact Sheet.", "url": "https://ods.od.nih.gov/factsheets/ashwagandha-healthprofessional/" },
-          { "citation": "NIH Office of Dietary Supplements — Ashwagandha Consumer Fact Sheet.", "url": "https://ods.od.nih.gov/factsheets/Ashwagandha-Consumer/" },
-          { "citation": "ConsumerLab 2024 Ashwagandha Supplements Review (5/13 passed; 38% pass rate).", "url": "https://www.consumerlab.com/reviews/ashwagandha-supplements/ashwagandha/" },
-          { "citation": "ConsumerLab News (May 2024): 'Little Ashwagandha in Most Supplements'.", "url": "https://www.consumerlab.com/news/ashwagandha-supplement-findings-2024/05-23-2024/" },
-          { "citation": "NCBI LiverTox — Ashwagandha hepatotoxicity clinical case series (NBK547858).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK547858/" },
-          { "citation": "German Federal Institute for Risk Assessment (BfR, 2024) — Ashwagandha food supplements risk assessment (PDF).", "url": "https://www.bfr.bund.de/cm/349/ashwagandha-food-supplements-with-potential-health-risks.pdf" },
-          { "citation": "WFSBP / CANMAT Taskforce Clinical Practice Recommendation (2022).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9033124/" },
-          { "citation": "Drugs.com — Ashwagandha Uses, Benefits, Interactions & Dosage Monograph.", "url": "https://www.drugs.com/npp/ashwagandha.html" }
+          {
+            "citation": "NIH Office of Dietary Supplements — Ashwagandha Health Professional Fact Sheet.",
+            "url": "https://ods.od.nih.gov/factsheets/ashwagandha-healthprofessional/"
+          },
+          {
+            "citation": "NIH Office of Dietary Supplements — Ashwagandha Consumer Fact Sheet.",
+            "url": "https://ods.od.nih.gov/factsheets/Ashwagandha-Consumer/"
+          },
+          {
+            "citation": "ConsumerLab 2024 Ashwagandha Supplements Review (5/13 passed; 38% pass rate).",
+            "url": "https://www.consumerlab.com/reviews/ashwagandha-supplements/ashwagandha/"
+          },
+          {
+            "citation": "ConsumerLab News (May 2024): 'Little Ashwagandha in Most Supplements'.",
+            "url": "https://www.consumerlab.com/news/ashwagandha-supplement-findings-2024/05-23-2024/"
+          },
+          {
+            "citation": "NCBI LiverTox — Ashwagandha hepatotoxicity clinical case series (NBK547858).",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK547858/"
+          },
+          {
+            "citation": "German Federal Institute for Risk Assessment (BfR, 2024) — Ashwagandha food supplements risk assessment (PDF).",
+            "url": "https://www.bfr.bund.de/cm/349/ashwagandha-food-supplements-with-potential-health-risks.pdf"
+          },
+          {
+            "citation": "WFSBP / CANMAT Taskforce Clinical Practice Recommendation (2022).",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9033124/"
+          },
+          {
+            "citation": "Drugs.com — Ashwagandha Uses, Benefits, Interactions & Dosage Monograph.",
+            "url": "https://www.drugs.com/npp/ashwagandha.html"
+          }
         ]
       },
       {
         "tier": "Tier 5 — Traditional Monographs & Powder vs. Extract Analysis",
         "note": "WHO botanical standard and bioavailability cost benchmarks.",
         "items": [
-          { "citation": "World Health Organization (WHO) Monographs on Selected Medicinal Plants: Withania somnifera.", "url": "https://www.who.int/publications/i/item/9789241545536" },
-          { "citation": "CollagenSei — Ashwagandha root powder vs standardized extract comparison.", "url": "https://collagensei.com/ashwagandha-root-powder-vs-extract/" },
-          { "citation": "NooRoots — Ashwagandha powder vs capsules pharmacokinetic guide.", "url": "https://www.nooroots.com/blogs/guides/ashwagandha-powder-vs-capsules" }
+          {
+            "citation": "World Health Organization (WHO) Monographs on Selected Medicinal Plants: Withania somnifera.",
+            "url": "https://www.who.int/publications/i/item/9789241545536"
+          },
+          {
+            "citation": "CollagenSei — Ashwagandha root powder vs standardized extract comparison.",
+            "url": "https://collagensei.com/ashwagandha-root-powder-vs-extract/"
+          },
+          {
+            "citation": "NooRoots — Ashwagandha powder vs capsules pharmacokinetic guide.",
+            "url": "https://www.nooroots.com/blogs/guides/ashwagandha-powder-vs-capsules"
+          }
         ]
       },
       {
         "tier": "Competitor Gap Benchmark Articles",
         "note": "Reference health-publisher articles audited to ensure deeper pharmacokinetic, quality-failure, and contraindication coverage.",
         "items": [
-          { "citation": "Healthline — Proven Health Benefits of Ashwagandha.", "url": "https://www.healthline.com/nutrition/ashwagandha" },
-          { "citation": "Healthline — Ashwagandha Dosage: How Much Should You Take per Day?", "url": "https://www.healthline.com/nutrition/ashwagandha-dosage" },
-          { "citation": "WebMD — Ashwagandha Overview: Uses, Side Effects, Interactions.", "url": "https://www.webmd.com/vitamins-and-supplements/ashwagandha" },
-          { "citation": "Verywell Health — Ashwagandha Benefits and Side Effects.", "url": "https://www.verywellhealth.com/ashwagandha-benefits-side-effects-and-more-7375260" },
-          { "citation": "Medical News Today — Why people take ashwagandha.", "url": "https://www.medicalnewstoday.com/articles/318407" },
-          { "citation": "TopVitamine (2024) — KSM-66 vs Sensoril vs Shoden extract breakdown.", "url": "https://www.topvitamine.com/blogs/news/ksm-66-vs-sensoril-vs-shoden" }
+          {
+            "citation": "Healthline — Proven Health Benefits of Ashwagandha.",
+            "url": "https://www.healthline.com/nutrition/ashwagandha"
+          },
+          {
+            "citation": "Healthline — Ashwagandha Dosage: How Much Should You Take per Day?",
+            "url": "https://www.healthline.com/nutrition/ashwagandha-dosage"
+          },
+          {
+            "citation": "WebMD — Ashwagandha Overview: Uses, Side Effects, Interactions.",
+            "url": "https://www.webmd.com/vitamins-and-supplements/ashwagandha"
+          },
+          {
+            "citation": "Verywell Health — Ashwagandha Benefits and Side Effects.",
+            "url": "https://www.verywellhealth.com/ashwagandha-benefits-side-effects-and-more-7375260"
+          },
+          {
+            "citation": "Medical News Today — Why people take ashwagandha.",
+            "url": "https://www.medicalnewstoday.com/articles/318407"
+          },
+          {
+            "citation": "TopVitamine (2024) — KSM-66 vs Sensoril vs Shoden extract breakdown.",
+            "url": "https://www.topvitamine.com/blogs/news/ksm-66-vs-sensoril-vs-shoden"
+          }
         ]
       },
       {
         "tier": "Anecdotal Community Sentiment (Non-Clinical)",
         "note": "Public user-experience threads reviewed strictly for real-world tolerability and sentiment patterns—never treated as clinical evidence.",
         "items": [
-          { "citation": "Reddit r/Nootropics — Shoden vs KSM-66 vs Sensoril user impressions.", "url": "https://www.reddit.com/r/Nootropics/comments/kjag9g/ashwagandha_shoden_does_anyone_like_it_versus/" },
-          { "citation": "Reddit r/NootropicsDepot — Shoden subjective experience reports.", "url": "https://www.reddit.com/r/NootropicsDepot/comments/payoau/what_were_your_shoden_ashwagandha_experiences_like/" },
-          { "citation": "Reddit r/Supplements — Practical types of ashwagandha discussion.", "url": "https://www.reddit.com/r/Supplements/comments/ijzne3/types_of_ashwagandha/" }
+          {
+            "citation": "Reddit r/Nootropics — Shoden vs KSM-66 vs Sensoril user impressions.",
+            "url": "https://www.reddit.com/r/Nootropics/comments/kjag9g/ashwagandha_shoden_does_anyone_like_it_versus/"
+          },
+          {
+            "citation": "Reddit r/NootropicsDepot — Shoden subjective experience reports.",
+            "url": "https://www.reddit.com/r/NootropicsDepot/comments/payoau/what_were_your_shoden_ashwagandha_experiences_like/"
+          },
+          {
+            "citation": "Reddit r/Supplements — Practical types of ashwagandha discussion.",
+            "url": "https://www.reddit.com/r/Supplements/comments/ijzne3/types_of_ashwagandha/"
+          }
         ]
       }
     ],
@@ -694,6 +1247,937 @@
         "ashwagandha dosage protocol",
         "ashwagandha safety liver thyroid",
         "withania somnifera buyer guide"
+      ]
+    }
+  },
+  {
+    "author": "OPAR Editorial Desk",
+    "publishedDate": "2026-11-30",
+    "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
+    "desk": "plants-and-practice",
+    "deskLabel": "Plants & practice",
+    "deskHref": "/journal/plants-and-practice/",
+    "id": "jrn-05-clove-complete-guide",
+    "slug": "clove-complete-guide",
+    "title": "Clove (Syzygium aromaticum): A Complete Guide",
+    "kicker": "Plants & practice · Complete Botanical & Safety Dossier",
+    "deck": "Clove is the dried flower bud of the clove tree (Syzygium aromaticum), a spice and one of the most studied natural numbing agents in everyday use. Its effects come from eugenol (60–95% of the oil). Regulators recognise two narrow traditional uses: minor mouth/throat inflammation, and temporary relief of minor toothache as a provisional measure. This guide separates what is known from what is tradition or lab finding.",
+    "readingMinutes": 6,
+    "featured": true,
+    "showToc": true,
+    "quickAnswer": {
+      "eyebrow": "At a Glance · AEO Direct Summary",
+      "heading": "What is clove, and what is it actually used for?",
+      "summary": "Clove is the dried flower bud of Syzygium aromaticum, rich in eugenol (60–95% of the oil). Regulators recognise only two traditional uses: minor mouth/throat inflammation and temporary toothache relief as a provisional measure. Culinary use is safe; concentrated oil requires dilution and caution.",
+      "points": [
+        {
+          "label": "Botanical identity",
+          "value": "Syzygium aromaticum, family Myrtaceae — unopened flower bud"
+        },
+        {
+          "label": "Main constituent",
+          "value": "Eugenol (60–95% of clove oil)"
+        },
+        {
+          "label": "Regulator-approved uses",
+          "value": "EMA: minor mouth/throat inflammation; temporary toothache relief (provisional)"
+        },
+        {
+          "label": "Safety baseline",
+          "value": "GRAS for culinary use; concentrated oil needs 1–5% dilution, not for children's gums"
+        }
+      ]
+    },
+    "relatedProduct": {
+      "label": "Explore Clove Products",
+      "href": "/shop/herbal-botanicals/",
+      "note": "OPAR's catalogued clove preview — full label specifications and batch COA status documented before live sales."
+    },
+    "sections": [
+      {
+        "id": "sec-botanical-identity",
+        "tocLabel": "What clove is, botanically",
+        "heading": "What Is Clove, Botanically?",
+        "paragraphs": [
+          "Clove comes from Syzygium aromaticum (family Myrtaceae) — the clove tree is in the eucalyptus family, and the spice is its unopened flower bud. The name \"clove\" (from Latin clavus, nail) refers to the bud's shape. Grown mainly in Indonesia, Madagascar, Tanzania, and Sri Lanka, the buds are harvested, dried, and used whole or ground. The essential oil is distilled from the same buds.",
+          "Key identity facts: common name clove; botanical name Syzygium aromaticum; part used is the flower bud (whole spice) or distilled essential oil; main active constituent is eugenol (60–95% of the oil); related plants include bay leaf, cinnamon, and nutmeg, which also contain eugenol in smaller amounts."
+        ]
+      },
+      {
+        "id": "sec-evidence-summary",
+        "tocLabel": "What the research says",
+        "heading": "What Does the Research Say About Clove Benefits?",
+        "paragraphs": [
+          "We keep this guide factual, so we separate what is regulator-approved, what is studied, and what is traditional. The full breakdown is in our deep-dive: What the research actually says about clove.",
+          "Short version: the European Medicines Agency recognises clove oil for temporary relief of minor toothache (a provisional measure, not a permanent fix) and for minor inflammation of the mouth or throat; one small blinded study found clove gel numbed gums roughly as well as benzocaine gel; lab and animal studies show antioxidant activity and possible blood-sugar effects in animals — which also means a real interaction risk with diabetes medication; traditional uses include toothache, sore throat, and digestion, recorded in traditional systems without clinical confirmation."
+        ]
+      },
+      {
+        "id": "sec-practical-map",
+        "tocLabel": "How clove is used",
+        "heading": "How Is Clove Used? (The Practical Map)",
+        "paragraphs": [
+          "1. In food — whole or ground, in baking, spices, tea, and savoury dishes. This is the low-risk, long-established use.",
+          "2. Topically, diluted, for minor tooth discomfort — the most-searched use. See our dedicated, safety-first guide: Clove oil for toothache: what works, and when to see a dentist.",
+          "3. As a constituent of interest — eugenol — if you want to understand the chemistry behind the numbing, see Eugenol, explained.",
+          "4. At home, at any concentration — dilution ratios, who should check with a doctor first, and overdose signs are in How to use clove at home: practical guide and safety."
+        ]
+      },
+      {
+        "id": "sec-safety",
+        "tocLabel": "Is clove safe",
+        "heading": "Is Clove Safe?",
+        "paragraphs": [
+          "At culinary doses, clove is one of the better-understood spices; clove bud and clove oil hold GRAS (Generally Recognised As Safe) status as food additives in the US. The cautions are about concentration and context: high-dose oral exposure (undiluted oil, large amounts) can cause stomach irritation and, in serious cases, liver or kidney effects; people taking diabetes medication should check with a doctor — animal studies suggest eugenol may lower blood sugar; people on blood thinners or before surgery should ask a doctor; pregnancy and breastfeeding — culinary use is fine; concentrated oil or supplements should be discussed with a healthcare provider; children's gums — do not apply clove oil directly, it can burn tissue and if swallowed is a poisoning risk."
+        ]
+      }
+    ],
+    "faqHeading": "Frequently Asked Questions",
+    "faq": [
+      {
+        "question": "What is the botanical name of clove?",
+        "answer": "Syzygium aromaticum, family Myrtaceae."
+      },
+      {
+        "question": "What compound makes clove oil effective for toothache?",
+        "answer": "Eugenol, which makes up most of the oil and has natural numbing properties in dental tissue."
+      },
+      {
+        "question": "Can I eat clove every day?",
+        "answer": "In food amounts, yes. For concentrated supplements or oil capsules, talk to a doctor — especially if you take diabetes or blood-thinning medication."
+      },
+      {
+        "question": "Is clove oil a replacement for dental care?",
+        "answer": "No. It is a temporary, provisional measure while you arrange professional dental treatment."
+      }
+    ],
+    "provenance": {
+      "verifiedFact": "Clove (Syzygium aromaticum) botanical identity, eugenol content (60–95% of oil), EMA monograph approvals for minor mouth/throat inflammation and provisional toothache relief, GRAS status for culinary use, and the blinded clove-gel vs benzocaine gum-numbing study are documented in the cited sources.",
+      "attributedTradition": "Toothache, sore throat, and digestive uses recorded in traditional systems (Ayurveda, traditional Chinese medicine, European herbalism) without clinical confirmation.",
+      "withheldOutcome": "No claims that clove treats, cures, or prevents any disease. The provisional toothache relief is explicitly temporary — dental attention must be sought. Blood-sugar and antimicrobial findings are from lab/animal studies only and do not establish human treatment efficacy."
+    },
+    "sourceArchive": [
+      {
+        "tier": "Tier 1 — Regulatory Assessments & Monographs",
+        "note": "Official regulatory evaluations establishing permitted traditional uses.",
+        "items": [
+          {
+            "citation": "EMA, Final assessment report on Syzygium aromaticum (clove flower and clove oil).",
+            "url": "https://ema.europa.eu/en/documents/herbal-report/final-assessment-report-syzygium-aromaticum-l-merill-et-l-m-perry-flos-and-syzygium-aromaticum-l-merill-et-l-m-perry-floris-aetheroleum_en.pdf"
+          },
+          {
+            "citation": "WHO Monographs on Selected Medicinal Plants: Clove flower and clove oil.",
+            "url": "https://www.who.int/publications/i/item/9789241545536"
+          },
+          {
+            "citation": "German Commission E Monograph: Clove oil (topical anaesthesia in dentistry).",
+            "url": "https://www.bfr.bund.de/cm/349/"
+          }
+        ]
+      },
+      {
+        "tier": "Tier 2 — Human Clinical Evidence",
+        "note": "Direct human studies, however small.",
+        "items": [
+          {
+            "citation": "Blinded clove gel vs benzocaine gum-numbing study (The Nature Library).",
+            "url": "https://thenaturelibrary.org/apothecary/syzygium-aromaticum"
+          },
+          {
+            "citation": "Zinc oxide–eugenol cement in dental practice — Cochrane review context.",
+            "url": "https://www.cochranelibrary.com/"
+          }
+        ]
+      },
+      {
+        "tier": "Tier 3 — Laboratory & Animal Studies (Mechanistic)",
+        "note": "Test-tube and animal findings that have not been confirmed in humans.",
+        "items": [
+          {
+            "citation": "PMC7072209 — Syzygium aromaticum (Myrtaceae) review (eugenol content, traditional use, dental materials).",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072209"
+          },
+          {
+            "citation": "Integrative chemical and in-vitro assays of clove bud oil (2026) — ABTS/DPPH antioxidant, GC-MS profile.",
+            "url": "https://link.springer.com/article/10.1007/s44187-026-01006-8"
+          },
+          {
+            "citation": "α-Glucosidase inhibition by clove oil/eugenol (IC₅₀ = 4.99 µL/mL) and AGE-product inhibition (2026).",
+            "url": "https://link.springer.com/article/10.1007/s44187-026-01006-8"
+          },
+          {
+            "citation": "Antimicrobial activity of clove essential oil against multidrug-resistant organisms (2024 review, PMID 38474510).",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38474510/"
+          },
+          {
+            "citation": "Pharmacological properties of eugenol — comprehensive review (PMC8357497).",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8357497"
+          }
+        ]
+      },
+      {
+        "tier": "Tier 4 — Safety & Toxicology",
+        "note": "Official safety assessments and toxicity data.",
+        "items": [
+          {
+            "citation": "NCBI Bookshelf — Eugenol (Clove Oil): oral LD50, high-dose hepatotoxicity/nephrotoxicity.",
+            "url": "https://ncbi.nlm.nih.gov/books/NBK551727"
+          },
+          {
+            "citation": "ScienceDirect — clove bud extract safety assessment (GRAS status, oral LD50).",
+            "url": "https://sciencedirect.com/science/article/pii/S2214750016300324"
+          },
+          {
+            "citation": "Cleveland Clinic — Do Cloves Have Any Health Benefits? (diabetes medication interaction caution).",
+            "url": "https://health.clevelandclinic.org/benefits-of-cloves"
+          }
+        ]
+      }
+    ],
+    "citations": [
+      "EMA Final Assessment Report on Syzygium aromaticum (clove flower and clove oil).",
+      "PMC7072209 — Syzygium aromaticum (Myrtaceae) review.",
+      "Cleveland Clinic — Do Cloves Have Any Health Benefits?",
+      "NCBI Bookshelf — Eugenol (Clove Oil).",
+      "ScienceDirect — clove bud extract safety assessment (GRAS status).",
+      "2026 integrative study of clove bud oil (Springer).",
+      "2024 antimicrobial review of clove essential oil (PMID 38474510).",
+      "Pharmacological properties of eugenol comprehensive review (PMC8357497)."
+    ],
+    "seo": {
+      "title": "Clove (Syzygium aromaticum): Complete Guide — Benefits, Safety & Evidence",
+      "description": "What clove is, what the research says, how it is used, and the safety rules — separated into fact, tradition, and lab findings.",
+      "keywords": [
+        "clove benefits",
+        "syzygium aromaticum",
+        "eugenol",
+        "clove oil toothache",
+        "clove safety dosage",
+        "clove research evidence"
+      ]
+    }
+  },
+  {
+    "author": "OPAR Editorial Desk",
+    "publishedDate": "2026-11-30",
+    "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
+    "desk": "plants-and-practice",
+    "deskLabel": "Plants & practice",
+    "deskHref": "/journal/plants-and-practice/",
+    "id": "jrn-06-clove-research-evidence",
+    "slug": "clove-research-evidence",
+    "title": "What Does the Research Actually Say About Clove?",
+    "kicker": "Plants & practice · Evidence Tier Breakdown",
+    "deck": "The honest answer is layered. Regulators recognise clove oil for two narrow, traditional uses: minor mouth/throat inflammation, and temporary relief of minor toothache as a provisional measure. Beyond that, most \"clove benefits\" rest on lab and animal studies — including antioxidant activity and possible blood-sugar effects in animals — or on one small human study on gum numbing. No major clinical trial yet proves clove treats any disease.",
+    "readingMinutes": 7,
+    "quickAnswer": {
+      "eyebrow": "At a Glance · AEO Direct Summary",
+      "heading": "What does the science say about clove?",
+      "summary": "Regulators (EMA) approve clove oil only for minor mouth/throat inflammation and temporary toothache relief as a provisional measure. One small human study shows clove gel numbs gums like benzocaine. Antioxidant, blood-sugar, and antimicrobial findings are from lab/animal studies only — not proven in humans. No clinical trial supports clove treating any disease.",
+      "points": [
+        {
+          "label": "Regulator-approved",
+          "value": "EMA: mouth/throat inflammation (1–5% mouthwash); provisional toothache relief"
+        },
+        {
+          "label": "Human evidence",
+          "value": "1 small blinded study: clove gel ≈ benzocaine for gum numbing"
+        },
+        {
+          "label": "Lab/animal findings",
+          "value": "Antioxidant assays; α-glucosidase inhibition (IC₅₀ 4.99 µL/mL); antimicrobial vs MDR organisms"
+        },
+        {
+          "label": "Not supported",
+          "value": "No clinical trial for disease treatment, cure, or prevention"
+        }
+      ]
+    },
+    "relatedProduct": {
+      "label": "Inspect Clove Product",
+      "href": "/shop/herbal-botanicals/",
+      "note": "Review OPAR's catalogued clove preview with label specifications and batch COA status."
+    },
+    "sections": [
+      {
+        "id": "sec-evidence-tiers",
+        "tocLabel": "How to read clove claims",
+        "heading": "How to Read Clove Claims (Evidence Tiers)",
+        "paragraphs": [
+          "We sort every claim into four tiers, and each tier gets different weight.",
+          "Regulator-approved: a regulatory body has formally assessed it (EMA monograph for clove oil — toothache, mouth/throat inflammation).",
+          "Human studies: tested on people, usually small (blinded clove gel vs benzocaine gum-numbing study).",
+          "Lab / animal: test-tube or animal results, not yet proven in people (antioxidant assays; blood-sugar-lowering in animals; antimicrobial vs multidrug-resistant organisms in lab systems).",
+          "Traditional use: documented practice, without clinical confirmation (sore throat, digestion, wound use in traditional systems)."
+        ]
+      },
+      {
+        "id": "sec-regulator",
+        "tocLabel": "What the regulator says",
+        "heading": "What the Regulator Says (the Strongest Claim)",
+        "paragraphs": [
+          "The European Medicines Agency maintains a formal assessment report and community herbal monograph for Syzygium aromaticum (clove flower and clove oil). The approved uses, in full:",
+          "• Symptomatic treatment of minor inflammations of the mouth or throat mucosa (oromucosal use, 1–5% clove oil mouthwash).",
+          "• Temporary relief of toothache due to a dental cavity — explicitly a provisional measure: dental attention should be sought as soon as possible.",
+          "• The German Commission E additionally lists topical anaesthesia in dentistry for clove oil.",
+          "The WHO monographs record clove's traditional local use (minor mouth infections, sore throat, wounds) but state that, as far as they note, no use is supported by clinical data. This is why our clove oil for toothache guide frames clove oil the same way: a temporary comfort measure, never a substitute for dental care."
+        ]
+      },
+      {
+        "id": "sec-human",
+        "tocLabel": "Human studies",
+        "heading": "What Human Studies Actually Show",
+        "paragraphs": [
+          "The main direct human finding is numbing:",
+          "• Blinded gum-numbing study: clove gel numbed the gum before a needle stick roughly as well as benzocaine gel, and both beat placebo. Useful, honest result — \"temporarily numbs a small area\" — but one small study, not a body of proof.",
+          "• Dental materials (not a health benefit): zinc oxide–eugenol cement has been used by dentists for over a century (for example in dry-socket management, examined in a Cochrane review). This is a legitimate industrial use of the compound eugenol, which is the bridge to Eugenol, explained."
+        ]
+      },
+      {
+        "id": "sec-lab-animal",
+        "tocLabel": "Lab and animal findings",
+        "heading": "Lab and Animal Findings (Promising, Unproven in People)",
+        "paragraphs": [
+          "• Antioxidant activity: clove oil and eugenol show strong radical-scavenging (antioxidant) effects in test-tube assays — e.g., a 2026 integrative study of clove bud oil reported ABTS IC₅₀ of 5.00 µL/mL and DPPH IC₅₀ of 12.30 µL/mL. One recent GC-MS profile puts clove bud oil at roughly 46.8% eugenol, 26.7% eugenol acetate, and 21.8% caryophyllene, with eugenol concentration proposed as a quality marker. Important caveat: at higher concentrations the same compound showed pro-oxidant effects, including DNA damage in normal cells in lab systems. Dose changes the picture.",
+          "• Blood sugar (in-vitro mechanism, not a treatment): the most-studied in-vitro antidiabetic mechanism is α-glucosidase inhibition — eugenol and clove oil blocked this sugar-breaking enzyme in test tubes (one 2026 study reported IC₅₀ = 4.99 µL/mL for α-glucosidase), along with inhibition of advanced glycation end (AGE) product formation. No human trial establishes clove as a glucose-lowering treatment, and the practical risk flagged by Cleveland Clinic still stands: combining clove supplements with diabetes medication could push glucose too low (hypoglycaemia).",
+          "• Antimicrobial: a 2024 review examined clove essential oil's activity against multidrug-resistant organisms (including E. coli, P. aeruginosa, S. aureus) in lab systems. That is test-tube relevance to resistant microbes — it is not a basis for any personal \"treatment at home\" claim, and we do not make one.",
+          "• What we deliberately do NOT claim: anti-cancer and other disease-treatment claims have appeared in lab and animal studies only. We do not publish them here, because a lab result is not a health benefit and publishing it would risk implying one."
+        ]
+      },
+      {
+        "id": "sec-not-supported",
+        "tocLabel": "What the evidence does not support",
+        "heading": "What the Evidence Does NOT Support",
+        "paragraphs": [
+          "• Clove \"treating\" or \"curing\" any disease — no clinical trial supports this.",
+          "• Regular clove supplements improving a measurable outcome in healthy people — no evidence.",
+          "• Clove oil replacing dental treatment for a cavity or infection — it is temporary relief at best."
+        ]
+      }
+    ],
+    "faqHeading": "Frequently Asked Questions",
+    "faq": [
+      {
+        "question": "Is clove good for you?",
+        "answer": "In culinary amounts, it is a normal, safe food spice with studied antioxidant compounds. Claims beyond food use are not yet proven in people."
+      },
+      {
+        "question": "How much clove is safe to eat?",
+        "answer": "Food amounts (a few whole cloves or a small amount of ground clove per dish) are the well-understood, safe zone. For concentrated oil or supplements, see How to use clove at home."
+      },
+      {
+        "question": "Can clove replace a dentist?",
+        "answer": "No. Its approved role in toothache is temporary, provisional comfort while you arrange professional care."
+      }
+    ],
+    "provenance": {
+      "verifiedFact": "EMA monograph approvals for clove oil (minor mouth/throat inflammation, provisional toothache relief), one blinded human gum-numbing study (clove gel ≈ benzocaine), GC-MS profile of clove bud oil (46.8% eugenol, 26.7% eugenol acetate, 21.8% caryophyllene), ABTS/DPPH antioxidant IC₅₀ values, α-glucosidase inhibition IC₅₀ = 4.99 µL/mL, antimicrobial activity against MDR organisms in vitro.",
+      "attributedTradition": "Traditional local use for minor mouth infections, sore throat, and wounds recorded in WHO monographs and traditional systems, without clinical confirmation.",
+      "withheldOutcome": "No claims that clove treats, cures, or prevents any disease. Antioxidant, blood-sugar, and antimicrobial findings are from lab/animal studies only and do not establish human treatment efficacy. Anti-cancer claims from lab studies are deliberately excluded."
+    },
+    "sourceArchive": [
+      {
+        "tier": "Tier 1 — Regulatory Assessments",
+        "note": "Official monographs defining permitted traditional uses.",
+        "items": [
+          {
+            "citation": "EMA Final Assessment Report & Community Herbal Monograph: Syzygium aromaticum.",
+            "url": "https://ema.europa.eu/en/documents/herbal-report/final-assessment-report-syzygium-aromaticum-l-merill-et-l-m-perry-flos-and-syzygium-aromaticum-l-merill-et-l-m-perry-floris-aetheroleum_en.pdf"
+          },
+          {
+            "citation": "WHO Monographs on Selected Medicinal Plants: Clove.",
+            "url": "https://www.who.int/publications/i/item/9789241545536"
+          }
+        ]
+      },
+      {
+        "tier": "Tier 2 — Human Studies",
+        "note": "Direct human clinical evidence (limited).",
+        "items": [
+          {
+            "citation": "Blinded clove gel vs benzocaine gum-numbing study (The Nature Library).",
+            "url": "https://thenaturelibrary.org/apothecary/syzygium-aromaticum"
+          }
+        ]
+      },
+      {
+        "tier": "Tier 3 — Laboratory & Animal Studies",
+        "note": "Mechanistic findings not yet confirmed in humans.",
+        "items": [
+          {
+            "citation": "PMC7072209 — Syzygium aromaticum review.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072209"
+          },
+          {
+            "citation": "2026 integrative chemical and in-vitro assays of clove bud oil (Springer).",
+            "url": "https://link.springer.com/article/10.1007/s44187-026-01006-8"
+          },
+          {
+            "citation": "Antimicrobial activity of clove essential oil vs MDR organisms (2024, PMID 38474510).",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38474510/"
+          },
+          {
+            "citation": "Pharmacological properties of eugenol comprehensive review (PMC8357497).",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8357497"
+          }
+        ]
+      },
+      {
+        "tier": "Tier 4 — Safety & Clinical Context",
+        "note": "Safety assessments and clinical cautions.",
+        "items": [
+          {
+            "citation": "Cleveland Clinic — Do Cloves Have Any Health Benefits? (diabetes interaction).",
+            "url": "https://health.clevelandclinic.org/benefits-of-cloves"
+          },
+          {
+            "citation": "NCBI Bookshelf — Eugenol (Clove Oil) toxicity.",
+            "url": "https://ncbi.nlm.nih.gov/books/NBK551727"
+          }
+        ]
+      }
+    ],
+    "citations": [
+      "EMA Final Assessment Report on Syzygium aromaticum.",
+      "PMC7072209 — Syzygium aromaticum review.",
+      "Cleveland Clinic — Do Cloves Have Any Health Benefits?",
+      "NCBI Bookshelf — Eugenol (Clove Oil).",
+      "2026 integrative study of clove bud oil (Springer).",
+      "2024 antimicrobial review of clove essential oil (PMID 38474510).",
+      "Pharmacological properties of eugenol review (PMC8357497)."
+    ],
+    "seo": {
+      "title": "Clove Research Evidence: What Science Actually Says",
+      "description": "Evidence-tier breakdown of clove claims: regulator-approved uses, human studies, lab and animal findings, and what is deliberately not claimed.",
+      "keywords": [
+        "clove research",
+        "clove evidence",
+        "syzygium aromaticum studies",
+        "eugenol research",
+        "clove clinical trials"
+      ]
+    }
+  },
+  {
+    "author": "OPAR Editorial Desk",
+    "publishedDate": "2026-11-30",
+    "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
+    "desk": "plants-and-practice",
+    "deskLabel": "Plants & practice",
+    "deskHref": "/journal/plants-and-practice/",
+    "id": "jrn-07-clove-oil-toothache",
+    "slug": "clove-oil-toothache",
+    "title": "Clove Oil for Toothache: What Works, and When to See a Dentist",
+    "kicker": "Plants & practice · Provisional Relief Guide",
+    "deck": "Clove oil can give temporary relief from minor toothache because its main compound, eugenol, has a mild numbing effect on gum tissue. The European Medicines Agency recognises it for exactly one thing here: temporary relief of a minor toothache from a dental cavity, as a provisional measure — meaning it buys you comfort while you arrange a proper dental appointment, not a fix for the problem. It does not treat the cause, and it should never replace seeing a dentist.",
+    "readingMinutes": 5,
+    "quickAnswer": {
+      "eyebrow": "At a Glance · AEO Direct Summary",
+      "heading": "Does clove oil actually work for toothache?",
+      "summary": "Yes, it can temporarily numb the area — eugenol (60–95% of clove oil) is a recognised topical anaesthetic. The EMA approves it only as a provisional measure for minor toothache from a cavity. Dilute 1 drop in 1 tsp carrier oil, apply briefly with a cotton bud, do not swallow, and see a dentist within a couple of days. Never use on children's gums.",
+      "points": [
+        {
+          "label": "Active compound",
+          "value": "Eugenol (60–95% of clove oil) — recognised topical anaesthetic"
+        },
+        {
+          "label": "EMA approval",
+          "value": "Temporary relief of minor toothache, provisional measure only"
+        },
+        {
+          "label": "Safe dilution",
+          "value": "1 drop clove oil per 1 tsp carrier oil (≈1–2%, within EMA 1–5% range)"
+        },
+        {
+          "label": "Hard limits",
+          "value": "Not for children's gums; do not swallow; see dentist if pain persists >2 days"
+        }
+      ]
+    },
+    "relatedProduct": {
+      "label": "Explore Clove Products",
+      "href": "/shop/herbal-botanicals/",
+      "note": "OPAR's catalogued clove preview with label specifications and batch COA status."
+    },
+    "sections": [
+      {
+        "id": "sec-why-dental",
+        "tocLabel": "Why clove is in dentistry",
+        "heading": "Why Clove Is in the Dental World at All",
+        "paragraphs": [
+          "Clove's numbing power comes from eugenol, which makes up 60–95% of clove oil. Eugenol penetrates dental tissue, and dentists have used it for over a century — most famously in zinc oxide–eugenol cement, a filling and socket-care material still referenced in dental practice (a Cochrane review examined its use for dry sockets). A small blinded study also found clove gel numbed the gum before a needle stick roughly as well as benzocaine gel.",
+          "That history is why \"clove for toothache\" is the one clove claim with regulator backing: the EMA recognises clove oil for temporary relief of minor toothache from a cavity, explicitly as a provisional step. The German Commission E lists its use for topical anaesthesia in dentistry. Both stop there deliberately."
+        ]
+      },
+      {
+        "id": "sec-how-to-use",
+        "tocLabel": "How to use safely",
+        "heading": "How to Use Clove Oil for Toothache, Safely",
+        "paragraphs": [
+          "The risk with clove oil is that it works because it's a strong essential oil — strong enough to inflame or burn gum tissue if undiluted or used too long.",
+          "1. Dilute it. Mix one drop of clove oil with a carrier oil (e.g., coconut oil) or apply with a cotton bud soaked only slightly. Undiluted oil straight onto the gum is how you end up with a chemical irritation on top of your toothache.",
+          "2. Apply to the affected area only, briefly. A small amount to the sore spot or the outer tooth, for short intervals.",
+          "3. Do not swallow it. Concentrated clove oil is not something to drink; large oral doses of eugenol are associated with stomach irritation and, at high doses, serious effects.",
+          "4. Time-box it. If the pain is not improving within a couple of days, or it is getting worse, stop relying on the oil — that is a dentist visit, not a clove visit.",
+          "5. Swelling, fever, or spreading pain = see a dentist immediately. Those are signs of infection or a serious underlying problem that topicals will not address.",
+          "6. Never apply clove oil to the gums of small children. Ingesting concentrated eugenol in a child is a real poisoning risk; use children's dental remedies or see a dentist instead.",
+          "For the exact dilution ratios and the food-safe side of things, see our practical guide: How to use clove at home."
+        ]
+      },
+      {
+        "id": "sec-wont-do",
+        "tocLabel": "What clove oil will not do",
+        "heading": "What Clove Oil Will Not Do",
+        "paragraphs": [
+          "It will not close a cavity, clear an abscess, or replace a root canal. If the cause is a deep cavity, a crack, or an infection, eugenol's numbing just masks the symptom while the problem continues underneath. The EMA's \"provisional measure, seek dental attention\" wording exists precisely because of this."
+        ]
+      }
+    ],
+    "faqHeading": "Frequently Asked Questions",
+    "faq": [
+      {
+        "question": "Does clove oil actually work on a toothache?",
+        "answer": "It can temporarily numb the area, and the numbing effect is real (eugenol's anaesthetic properties are well documented in dentistry). \"Works\" depends on the definition: as a 20-minute comfort measure, yes; as a treatment for the cause, no."
+      },
+      {
+        "question": "How long does the relief last?",
+        "answer": "Usually an hour or two or less. If you need more than that on a regular basis, the underlying issue needs professional dental care."
+      },
+      {
+        "question": "Is clove oil safe to put in my mouth?",
+        "answer": "In small, diluted, short-term amounts on the gum of an adult, generally yes. Undiluted oil, swallowing it, or applying it to a child's gums are not safe."
+      },
+      {
+        "question": "Should I put a whole clove on the sore spot?",
+        "answer": "People traditionally chew or hold a whole clove to the area. It delivers eugenol but much less predictably, and it can injure the gum if you bite down on it. Diluted oil applied with a cotton bud is more controllable."
+      },
+      {
+        "question": "What if the toothache is from an infection or abscess?",
+        "answer": "Go to a dentist. A toothache that comes with swelling, fever, bad taste, or pain that radiates is not a clove situation."
+      }
+    ],
+    "provenance": {
+      "verifiedFact": "EMA monograph approves clove oil for temporary relief of minor toothache as a provisional measure (1–5% concentration). Eugenol (60–95% of clove oil) is the active numbing compound. Zinc oxide–eugenol cement has been used in dentistry for 100+ years. One blinded study found clove gel numbed gums ≈ benzocaine gel.",
+      "attributedTradition": "Traditional use of whole clove or clove oil for toothache recorded in multiple traditional systems, without clinical confirmation of disease treatment.",
+      "withheldOutcome": "Clove oil does not treat the underlying dental cause (cavity, infection, abscess). It is explicitly a provisional comfort measure — dental attention must be sought. No claim that it cures toothache or replaces dental treatment."
+    },
+    "sourceArchive": [
+      {
+        "tier": "Tier 1 — Regulatory",
+        "note": "Official approvals defining the permitted use.",
+        "items": [
+          {
+            "citation": "EMA Final Assessment Report on Syzygium aromaticum (toothache as provisional measure; 1–5% mouthwash).",
+            "url": "https://ema.europa.eu/en/documents/herbal-report/final-assessment-report-syzygium-aromaticum-l-merill-et-l-m-perry-flos-and-syzygium-aromaticum-l-merill-et-l-m-perry-floris-aetheroleum_en.pdf"
+          },
+          {
+            "citation": "German Commission E Monograph: Clove oil (topical anaesthesia in dentistry).",
+            "url": "https://www.bfr.bund.de/cm/349/"
+          }
+        ]
+      },
+      {
+        "tier": "Tier 2 — Human Clinical Evidence",
+        "note": "Direct human study data.",
+        "items": [
+          {
+            "citation": "Blinded clove gel vs benzocaine gum-numbing study (The Nature Library).",
+            "url": "https://thenaturelibrary.org/apothecary/syzygium-aromaticum"
+          },
+          {
+            "citation": "Zinc oxide–eugenol cement in dental practice — Cochrane review context.",
+            "url": "https://www.cochranelibrary.com/"
+          }
+        ]
+      },
+      {
+        "tier": "Tier 3 — Safety & Toxicology",
+        "note": "Risk data for concentrated use.",
+        "items": [
+          {
+            "citation": "NCBI Bookshelf — Eugenol (Clove Oil) oral dose risks.",
+            "url": "https://ncbi.nlm.nih.gov/books/NBK551727"
+          },
+          {
+            "citation": "PMC7072209 — Eugenol content and dental use context.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072209"
+          }
+        ]
+      }
+    ],
+    "citations": [
+      "EMA Final Assessment Report on Syzygium aromaticum (toothache as provisional measure).",
+      "PMC7072209 — Eugenol content and zinc oxide–eugenol dental use.",
+      "The Nature Library — Blinded clove-gel vs benzocaine study.",
+      "NCBI Bookshelf — Eugenol (Clove Oil) oral dose risks."
+    ],
+    "seo": {
+      "title": "Clove Oil for Toothache: Safe Use & When to See a Dentist",
+      "description": "How clove oil can give temporary relief for minor toothache, the safe dilution method, and why it is never a substitute for dental care.",
+      "keywords": [
+        "clove oil toothache",
+        "eugenol toothache",
+        "clove oil dilution",
+        "toothache home remedy",
+        "provisional dental relief"
+      ]
+    }
+  },
+  {
+    "author": "OPAR Editorial Desk",
+    "publishedDate": "2026-11-30",
+    "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
+    "desk": "plants-and-practice",
+    "deskLabel": "Plants & practice",
+    "deskHref": "/journal/plants-and-practice/",
+    "id": "jrn-08-eugenol-explained",
+    "slug": "eugenol-explained",
+    "title": "Eugenol, Explained: The Compound Behind Clove's Power",
+    "kicker": "Plants & practice · Constituent Deep Dive",
+    "deck": "Eugenol is a natural phenolic compound — the main active ingredient in clove oil, making up roughly 60–95% of it. It is what gives clove its strong scent, its mild numbing effect on gums, and the antioxidant activity seen in lab studies. The one thing to remember: eugenol is dose-dependent. At low doses it acts as an antioxidant and anti-inflammatory; at high concentrations it flips to pro-oxidant. \"More clove\" is not the same as \"more benefit.\"",
+    "readingMinutes": 6,
+    "quickAnswer": {
+      "eyebrow": "At a Glance · AEO Direct Summary",
+      "heading": "What is eugenol, and what does it do?",
+      "summary": "Eugenol is the main active compound in clove oil (60–95%). It gives clove its scent, numbing effect, and lab-observed antioxidant activity. Crucially, its effects are dose-dependent: low doses show antioxidant/anti-inflammatory activity; high doses flip to pro-oxidant (DNA damage in lab studies). There is no approved \"eugenol health dose\" — regulator uses are narrow (1–5% mouthwash, provisional toothache relief).",
+      "points": [
+        {
+          "label": "Identity",
+          "value": "Natural phenolic compound; 60–95% of clove oil"
+        },
+        {
+          "label": "Key effects",
+          "value": "Topical anaesthesia (regulator-recognised); antioxidant (lab); pro-oxidant at high dose (lab)"
+        },
+        {
+          "label": "Dose caveat",
+          "value": "Low dose: antioxidant/anti-inflammatory; High dose: pro-oxidant, DNA damage in lab"
+        },
+        {
+          "label": "Interactions",
+          "value": "Possible blood-sugar lowering (animal); caution with diabetes meds & blood thinners"
+        }
+      ]
+    },
+    "relatedProduct": {
+      "label": "Inspect Clove Product",
+      "href": "/shop/herbal-botanicals/",
+      "note": "OPAR's catalogued clove preview with label specifications and batch COA status."
+    },
+    "sections": [
+      {
+        "id": "sec-where-from",
+        "tocLabel": "Where eugenol comes from",
+        "heading": "Where Eugenol Comes From",
+        "paragraphs": [
+          "Eugenol is not unique to clove, but clove is its richest source. It also occurs, in smaller amounts, in bay leaf (laurel), nutmeg and cinnamon, some black and oolong teas, and comfrey. In clove, it is the dominant constituent of the essential oil — the reason clove oil is sometimes called, loosely, \"eugenol oil.\" When research reports \"clove oil did X,\" it is almost always measuring eugenol doing it."
+        ]
+      },
+      {
+        "id": "sec-evidence-tier",
+        "tocLabel": "What eugenol does by evidence tier",
+        "heading": "What Eugenol Does, by Evidence Tier",
+        "paragraphs": [
+          "• Numbing (topical anaesthesia): regulator-recognised; dental cement use for 100+ years — real, established, this is the core of the toothache claim.",
+          "• Antioxidant: lab (test-tube) assays; e.g. 2026 GC-MS profiles put clove bud oil at ~46.8% eugenol, and assay IC₅₀ values in the single-digit to low-teens µL/mL range — a chemistry measurement, not a proven human benefit.",
+          "• Anti-inflammatory (low dose): lab studies (inhibits nitric oxide and myeloperoxidase production) — early-stage finding.",
+          "• Pro-oxidant (high dose): lab studies — DNA damage in normal cells at high concentration — the dose caveat that caps the \"more is better\" idea.",
+          "• Blood sugar (in-vitro mechanism): test-tube α-glucosidase inhibition (eugenol + clove oil, IC₅₀ ≈ 5 µL/mL) and AGE-product inhibition; animal studies — a mechanism finding, not a treatment; possible interaction with diabetes medication.",
+          "• Antimicrobial (lab): 2024 review of clove oil vs multidrug-resistant organisms (E. coli, P. aeruginosa, S. aureus) in test systems — in-vitro relevance only; not a basis for any home-treatment claim."
+        ]
+      },
+      {
+        "id": "sec-dose-curve",
+        "tocLabel": "Why more is not more benefit",
+        "heading": "Why \"More Clove\" Is Not \"More Benefit\"",
+        "paragraphs": [
+          "Eugenol's effects curve rather than climb: low dose — antioxidant, anti-inflammatory, gentle topical numbing; high oral dose — stomach irritation documented in animal studies, and in serious overdoses, liver and kidney injury, seizures, and coma; high topical dose — gum burns and chemical irritation, the most common self-inflicted clove mistake, which is why our toothache guide insists on dilution: Clove oil for toothache.",
+          "There is no approved \"eugenol health dose.\" The regulator-approved uses (EMA) are narrow: minor mouth/throat inflammation (about 1–5% oil concentration for mouth use) and provisional toothache relief. Everything broader sits in the \"promising lab finding\" stage, and our full research review covers the detail."
+        ]
+      }
+    ],
+    "faqHeading": "Frequently Asked Questions",
+    "faq": [
+      {
+        "question": "Is eugenol safe?",
+        "answer": "In culinary amounts and in the diluted topical uses above, generally yes — clove bud and clove oil hold GRAS status as food additives in the US. The danger zone is concentrated, swallowed, or high-dose repeated use."
+      },
+      {
+        "question": "What are common eugenol side effects?",
+        "answer": "Local irritation of gums and skin, allergic reactions in people sensitive to related plants (clove, cinnamon, eucalyptus), and stomach upset with significant oral doses."
+      },
+      {
+        "question": "Can eugenol interact with medications?",
+        "answer": "The main documented concern is with diabetes medication (possible low blood sugar) and, more cautiously, with blood thinners. Check with a doctor before taking regular clove or eugenol supplements. The full who-should-ask-first list is in How to use clove at home."
+      },
+      {
+        "question": "Is eugenol the same as clove?",
+        "answer": "Clove contains eugenol plus smaller amounts of other compounds. Clove oil is roughly 60–95% eugenol, so the two are close but not identical."
+      }
+    ],
+    "provenance": {
+      "verifiedFact": "Eugenol is a phenolic compound comprising 60–95% of clove oil. GC-MS profiles show ~46.8% eugenol, 26.7% eugenol acetate, 21.8% caryophyllene in clove bud oil. Regulator-recognised topical anaesthesia (EMA, German Commission E). Lab assays show antioxidant activity (ABTS IC₅₀ 5.00 µL/mL, DPPH IC₅₀ 12.30 µL/mL), α-glucosidase inhibition (IC₅₀ ≈ 5 µL/mL), pro-oxidant DNA damage at high concentrations, antimicrobial activity vs MDR organisms in vitro.",
+      "attributedTradition": "Eugenol-containing plants (clove, cinnamon, bay leaf, nutmeg) used traditionally for toothache, digestive comfort, and antimicrobial purposes.",
+      "withheldOutcome": "No approved \"eugenol health dose\" exists. Antioxidant, anti-inflammatory, blood-sugar, and antimicrobial findings are from lab/animal studies only and do not establish human treatment efficacy. High-dose pro-oxidant effects in lab systems caution against \"more is better\" assumptions."
+    },
+    "sourceArchive": [
+      {
+        "tier": "Tier 1 — Regulatory",
+        "note": "Official recognitions of eugenol's anaesthetic use.",
+        "items": [
+          {
+            "citation": "EMA Final Assessment Report on Syzygium aromaticum (clove oil topical anaesthesia).",
+            "url": "https://ema.europa.eu/en/documents/herbal-report/final-assessment-report-syzygium-aromaticum-l-merill-et-l-m-perry-flos-and-syzygium-aromaticum-l-merill-et-l-m-perry-floris-aetheroleum_en.pdf"
+          },
+          {
+            "citation": "German Commission E Monograph: Clove oil (topical anaesthesia in dentistry).",
+            "url": "https://www.bfr.bund.de/cm/349/"
+          }
+        ]
+      },
+      {
+        "tier": "Tier 2 — Laboratory & Mechanistic Studies",
+        "note": "Mechanistic findings from test-tube and animal studies.",
+        "items": [
+          {
+            "citation": "2026 integrative study of clove bud oil — GC-MS profile and antioxidant assays (Springer).",
+            "url": "https://link.springer.com/article/10.1007/s44187-026-01006-8"
+          },
+          {
+            "citation": "PMC8357497 — Pharmacological properties of eugenol comprehensive review.",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8357497"
+          },
+          {
+            "citation": "PMC7072209 — Syzygium aromaticum review (eugenol content, dental use).",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072209"
+          },
+          {
+            "citation": "Antimicrobial activity of clove essential oil vs MDR organisms (2024, PMID 38474510).",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38474510/"
+          }
+        ]
+      },
+      {
+        "tier": "Tier 3 — Safety & Toxicology",
+        "note": "High-dose toxicity and interaction data.",
+        "items": [
+          {
+            "citation": "NCBI Bookshelf — Eugenol (Clove Oil) high-dose toxicity.",
+            "url": "https://ncbi.nlm.nih.gov/books/NBK551727"
+          },
+          {
+            "citation": "Cleveland Clinic — Do Cloves Have Any Health Benefits? (diabetes interaction).",
+            "url": "https://health.clevelandclinic.org/benefits-of-cloves"
+          },
+          {
+            "citation": "ScienceDirect — Clove bud extract safety assessment (GRAS status).",
+            "url": "https://sciencedirect.com/science/article/pii/S2214750016300324"
+          }
+        ]
+      }
+    ],
+    "citations": [
+      "NCBI Bookshelf — Eugenol (Clove Oil).",
+      "PMC8357497 — Pharmacological properties of eugenol review.",
+      "PMC7072209 — Syzygium aromaticum review.",
+      "Cleveland Clinic — Do Cloves Have Any Health Benefits? (diabetes interaction).",
+      "ScienceDirect — Clove bud extract safety assessment (GRAS).",
+      "2026 clove bud oil GC-MS and assays (Springer).",
+      "2024 antimicrobial review of clove oil (PMID 38474510)."
+    ],
+    "seo": {
+      "title": "Eugenol Explained: Mechanisms, Dose Curve & Safety",
+      "description": "What eugenol is, where it is found, its lab findings (antioxidant, anti-inflammatory, antimicrobial, antidiabetic mechanisms), its pro-oxidant dose caveat, and why more is not safer.",
+      "keywords": [
+        "eugenol",
+        "eugenol mechanism",
+        "eugenol safety",
+        "eugenol dose response",
+        "clove oil constituent",
+        "eugenol pro-oxidant"
+      ]
+    }
+  },
+  {
+    "author": "OPAR Editorial Desk",
+    "publishedDate": "2026-11-30",
+    "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
+    "desk": "plants-and-practice",
+    "deskLabel": "Plants & practice",
+    "deskHref": "/journal/plants-and-practice/",
+    "id": "jrn-09-using-clove-safely",
+    "slug": "using-clove-safely",
+    "title": "How to Use Clove at Home: Practical Guide and Safety",
+    "kicker": "Plants & practice · Safety & Dilution Reference",
+    "deck": "In the kitchen, clove is safe and flexible — a pinch of whole or ground clove in savoury and sweet dishes, a clove in tea, a slow-brewed clove infusion. The concentrated forms (clove oil, high-dose supplements) are where care is needed: dilute any oil before topical use, keep it away from children's mouths, and talk to a doctor before taking regular clove supplements if you take diabetes or blood-thinning medication, or if you are pregnant.",
+    "readingMinutes": 5,
+    "quickAnswer": {
+      "eyebrow": "At a Glance · AEO Direct Summary",
+      "heading": "How do I use clove at home, and what is safe?",
+      "summary": "Culinary clove is safe by default (GRAS status). For clove oil: always dilute — 1 drop per 1 tsp carrier oil (≈1–2%, within EMA 1–5% range) for gum use; never on children's gums; do not swallow. Supplements: no established health dose; talk to a doctor if on diabetes meds, blood thinners, pregnant, or before surgery. Overdose signs: stomach irritation, serious cases liver/kidney injury, seizures, coma — treat swallowed undiluted oil as potential poisoning.",
+      "points": [
+        {
+          "label": "Culinary use",
+          "value": "Safe by default — GRAS status, a few whole cloves or pinch of ground per dish"
+        },
+        {
+          "label": "Topical oil",
+          "value": "1 drop per 1 tsp carrier oil (≈1–2%); short-term only; never on children's gums"
+        },
+        {
+          "label": "Supplements",
+          "value": "No established dose; consult doctor if on diabetes meds, blood thinners, pregnant, or pre-surgery"
+        },
+        {
+          "label": "Overdose",
+          "value": "Swallowed undiluted oil = potential poisoning (stomach irritation → liver/kidney injury, seizures, coma)"
+        }
+      ]
+    },
+    "relatedProduct": {
+      "label": "Explore Clove Products",
+      "href": "/shop/herbal-botanicals/",
+      "note": "OPAR's catalogued clove preview with label specifications and batch COA status."
+    },
+    "sections": [
+      {
+        "id": "sec-culinary",
+        "tocLabel": "Is clove safe to cook with",
+        "heading": "Is Clove Safe to Cook With?",
+        "paragraphs": [
+          "Yes — this is the low-risk use. The doses in food are tiny, and culinary use is the \"safe by default\" zone.",
+          "• Whole cloves add a deep, warm note to curries, stews, rice dishes, mulled beverages, and baked goods. A few per pot is plenty; they are strong.",
+          "• Ground clove goes in spice blends (including some garam masalas and pumpkin-pie spice). Start with a quarter teaspoon or less per dish and adjust.",
+          "• Clove tea: steep 2–3 whole cloves in hot water for 5–10 minutes. A traditional digestive warm drink.",
+          "Culinary use of clove bud and clove oil holds GRAS status (Generally Recognised As Safe) as a food additive in the US, which is a useful anchor: the amounts in normal cooking are the \"safe by default\" zone."
+        ]
+      },
+      {
+        "id": "sec-topical",
+        "tocLabel": "Using clove oil topically",
+        "heading": "Using Clove Oil Topically (the Medium-Risk Use)",
+        "paragraphs": [
+          "Clove oil is the concentrated form, and its strength is also its hazard. The rule is: always dilute, always short-term, always on the outside, never for children's gums.",
+          "A practical starting dilution for gum use (matching the ~1–5% concentrations the EMA refers to for minor mouth/throat inflammation): mix 1 drop of clove oil into about 1 teaspoon of a carrier oil (coconut, olive, or another mild oil). That is roughly a 1–2% dilution — in the approved range. Soak a cotton bud in the mixture and apply a small amount to the sore spot. Let it sit for a few minutes, then spit out any excess. Do not swallow. Repeat only if needed, and stop if the irritation gets worse or the underlying cause persists.",
+          "If you are using it for minor toothache, this is the provisional-relief step: comfort while you arrange dental care, not a fix. For the full dental-specific version of this: Clove oil for toothache.",
+          "For general skin use (some people apply diluted clove oil to minor aches or for scent), keep it well diluted (2% or less), test a small patch first, and avoid broken skin."
+        ]
+      },
+      {
+        "id": "sec-supplements",
+        "tocLabel": "Supplement cautions",
+        "heading": "Supplement Doses (the High-Attention Use)",
+        "paragraphs": [
+          "Regular clove capsules or \"clove extract\" supplements are a different, less understood category. There is no established health dose, and the evidence for benefits in healthy people is weak. The safety cautions are the important part:",
+          "• Diabetes medication: animal studies suggest eugenol may lower blood sugar; combined with glucose-lowering drugs this can push it too low. Check with a doctor first.",
+          "• Blood thinners / anticoagulants: some traditional use and early evidence suggest a blood-thinning effect; check with a doctor before combining.",
+          "• Pregnancy and breastfeeding: culinary amounts are fine; supplements or concentrated oil should be discussed with a midwife or doctor.",
+          "• Before surgery: stop any herbal supplements a week ahead and tell your surgical team, as eugenol's effects are not fully mapped around anaesthesia.",
+          "• Known sensitivity to clove, cinnamon, or eucalyptus: avoid concentrated oil and supplements; these plants share compounds that trigger skin reactions in sensitive people."
+        ]
+      },
+      {
+        "id": "sec-overdose",
+        "tocLabel": "Overdose signs",
+        "heading": "What Overdose of Clove Oil Looks Like",
+        "paragraphs": [
+          "Concentrated clove oil or eugenol swallowed in large amounts is the main real risk, especially in children. Documented high-dose effects include stomach irritation, and in serious overdoses, liver and kidney injury, seizures, and coma. If someone (especially a child) swallows a meaningful amount of undiluted clove oil, treat it as a potential poisoning and contact a poison information service or seek medical help."
+        ]
+      },
+      {
+        "id": "sec-quick-summary",
+        "tocLabel": "Quick safety summary",
+        "heading": "Quick Safety Summary",
+        "lists": [
+          {
+            "title": "Quick reference",
+            "style": "bullets",
+            "items": [
+              "Kitchen clove: safe, use freely in cooking.",
+              "Diluted clove oil, topical, adult: generally safe in short courses at 1–5% dilution.",
+              "Undiluted clove oil, swallowed: unsafe.",
+              "Clove oil on a child's gums: do not do it — use children's remedies or a dentist.",
+              "Regular clove supplements: talk to a doctor, particularly with diabetes or blood-thinning medication, pregnancy, or upcoming surgery."
+            ]
+          }
+        ]
+      }
+    ],
+    "faqHeading": "Frequently Asked Questions",
+    "faq": [
+      {
+        "question": "What is a safe clove dosage?",
+        "answer": "In food, a few whole cloves or a small amount of ground clove per dish is the well-understood zone. There is no established health dose for concentrated clove oil or supplements; the dilution rules in this article are the practical reference."
+      },
+      {
+        "question": "Can I eat clove every day?",
+        "answer": "Culinary amounts, yes. Regular clove supplements or oil capsules are a different matter — talk to a doctor first, particularly with diabetes or blood-thinning medication, pregnancy, or upcoming surgery."
+      },
+      {
+        "question": "What does clove oil overdose look like?",
+        "answer": "Stomach irritation, and in serious high-dose cases, liver and kidney injury, seizures, and coma. Swallowed undiluted oil, especially in children, should be treated as a potential poisoning — contact a poison information service or seek medical help."
+      },
+      {
+        "question": "How do I dilute clove oil?",
+        "answer": "For mouth or gum use: about 1 drop of clove oil per 1 teaspoon of carrier oil (roughly 1–2%, inside the 1–5% range the EMA references for minor mouth/throat inflammation). For general skin use, keep it at 2% or less and patch-test first."
+      }
+    ],
+    "provenance": {
+      "verifiedFact": "Clove bud and clove oil hold GRAS status as food additives (US). EMA monograph defines 1–5% clove oil concentration for minor mouth/throat inflammation. Safe topical dilution: 1 drop per 1 tsp carrier oil ≈ 1–2%. High-dose oral eugenol toxicity: stomach irritation, liver/kidney injury, seizures, coma in serious overdoses (NCBI Bookshelf). Diabetes medication interaction risk from animal studies (Cleveland Clinic).",
+      "attributedTradition": "Culinary use of clove as a spice is long-established across global cuisines. Traditional topical use for toothache and minor mouth discomfort recorded in multiple traditional systems.",
+      "withheldOutcome": "No established health dose for concentrated clove oil or supplements exists. Supplement benefit claims in healthy people are not supported by clinical trials. The dilution guidance is for provisional comfort only, not disease treatment. Overdose data is from toxicology case reports, not a therapeutic index."
+    },
+    "sourceArchive": [
+      {
+        "tier": "Tier 1 — Regulatory & Safety Assessments",
+        "note": "Official safety baselines and permitted concentrations.",
+        "items": [
+          {
+            "citation": "EMA Final Assessment Report on Syzygium aromaticum (approved topical concentrations 1–5%).",
+            "url": "https://ema.europa.eu/en/documents/herbal-report/final-assessment-report-syzygium-aromaticum-l-merill-et-l-m-perry-flos-and-syzygium-aromaticum-l-merill-et-l-m-perry-floris-aetheroleum_en.pdf"
+          },
+          {
+            "citation": "ScienceDirect — Safety assessment of clove bud extract (GRAS status, oral LD50).",
+            "url": "https://sciencedirect.com/science/article/pii/S2214750016300324"
+          }
+        ]
+      },
+      {
+        "tier": "Tier 2 — Toxicology & Clinical Context",
+        "note": "High-dose toxicity and medication interaction data.",
+        "items": [
+          {
+            "citation": "NCBI Bookshelf — Eugenol (Clove Oil) high-dose toxicity (liver/kidney injury, seizures, coma).",
+            "url": "https://ncbi.nlm.nih.gov/books/NBK551727"
+          },
+          {
+            "citation": "Cleveland Clinic — Do Cloves Have Any Health Benefits? (diabetes medication interaction).",
+            "url": "https://health.clevelandclinic.org/benefits-of-cloves"
+          },
+          {
+            "citation": "PMC7072209 — Syzygium aromaticum review (traditional use, safety context).",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072209"
+          }
+        ]
+      }
+    ],
+    "citations": [
+      "EMA Final Assessment Report on Syzygium aromaticum (approved topical concentrations).",
+      "Safety assessment of clove bud extract (GRAS status, oral LD50).",
+      "NCBI Bookshelf — Eugenol (Clove Oil) high-dose toxicity.",
+      "Cleveland Clinic — Do Cloves Have Any Health Benefits? (diabetes interaction).",
+      "Syzygium aromaticum review (PMC7072209)."
+    ],
+    "seo": {
+      "title": "How to Use Clove Safely: Dilution, Supplements & Overdose Signs",
+      "description": "Culinary use (safe by default), topical dilution rules for clove oil, supplement cautions (diabetes medication, blood thinners, pregnancy, surgery, allergies), and overdose signs.",
+      "keywords": [
+        "how to use clove safely",
+        "clove oil dilution",
+        "clove supplement safety",
+        "clove overdose",
+        "eugenol safety",
+        "clove dosage"
       ]
     }
   }
