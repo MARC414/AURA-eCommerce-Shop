@@ -1113,6 +1113,30 @@ body.v2-doc .v2-folio-layout .product-gallery {
   max-width: 48ch;
 }
 
+.v2-journal-relation--scope {
+  border-color: rgba(197, 173, 112, .35);
+}
+
+.v2-journal-relation--scope .eyebrow {
+  color: var(--opar-gold);
+}
+
+.v2-journal-relation__status {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid rgba(197, 173, 112, .4);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--opar-gold);
+  white-space: nowrap;
+}
+
+.v2-finepress-section .content-links {
+  margin-top: 16px;
+}
+
 .v2-journal-citations {
   margin-top: 32px;
   padding-top: 22px;

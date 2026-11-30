@@ -1,4 +1,4 @@
-import { readFile, mkdir, writeFile, rm } from 'node:fs/promises';
+import { readFile, mkdir, writeFile, rm, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -108,6 +108,33 @@ await rm(join(projectRoot, 'public/templates'), { recursive: true, force: true }
 await rm(join(projectRoot, 'public/preview'), { recursive: true, force: true });
 await rm(join(projectRoot, 'public/home-preview'), { recursive: true, force: true });
 await rm(join(projectRoot, 'public/v2'), { recursive: true, force: true });
+
+// Sweep stale journal directories (e.g., flat-slug orphan folders at /journal/<slug>/
+// or retired entry slugs inside a desk) so canonicals and sitemap never diverge.
+const journalPublicRoot = join(projectRoot, 'public/journal');
+if (existsSync(journalPublicRoot)) {
+  const validDesks = new Set(['plants-and-practice', 'mind-and-body', 'worldly-and-divine']);
+  const slugsByDesk = new Map([...validDesks].map(desk => [desk, new Set()]));
+  for (const entry of journalEntries) {
+    if (slugsByDesk.has(entry.desk)) slugsByDesk.get(entry.desk).add(entry.slug);
+  }
+  for (const item of await readdir(journalPublicRoot, { withFileTypes: true })) {
+    if (!item.isDirectory()) continue;
+    const itemPath = join(journalPublicRoot, item.name);
+    if (!validDesks.has(item.name)) {
+      await rm(itemPath, { recursive: true, force: true });
+      console.log(`Removed orphan journal directory /journal/${item.name}/`);
+      continue;
+    }
+    const activeSlugs = slugsByDesk.get(item.name);
+    for (const sub of await readdir(itemPath, { withFileTypes: true })) {
+      if (sub.isDirectory() && !activeSlugs.has(sub.name)) {
+        await rm(join(itemPath, sub.name), { recursive: true, force: true });
+        console.log(`Removed stale journal directory /journal/${item.name}/${sub.name}/`);
+      }
+    }
+  }
+}
 
 const sectionLabel = page => {
   if (page.path.startsWith('/policies/')) return 'Policy';

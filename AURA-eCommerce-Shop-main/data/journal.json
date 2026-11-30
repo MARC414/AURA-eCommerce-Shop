@@ -1253,6 +1253,7 @@
   {
     "author": "OPAR Editorial Desk",
     "publishedDate": "2026-11-30",
+    "updatedDate": "2026-11-30",
     "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
     "desk": "plants-and-practice",
     "deskLabel": "Plants & practice",
@@ -1261,14 +1262,18 @@
     "slug": "clove-complete-guide",
     "title": "Clove (Syzygium aromaticum): A Complete Guide",
     "kicker": "Plants & practice · Complete Botanical & Safety Dossier",
-    "deck": "Clove is the dried flower bud of the clove tree (Syzygium aromaticum), a spice and one of the most studied natural numbing agents in everyday use. Its effects come from eugenol (60–95% of the oil). Regulators recognise two narrow traditional uses: minor mouth/throat inflammation, and temporary relief of minor toothache as a provisional measure. This guide separates what is known from what is tradition or lab finding.",
-    "readingMinutes": 6,
-    "featured": true,
+    "deck": "Clove is the dried flower bud of Syzygium aromaticum, a culinary spice and natural topical anaesthetic driven by eugenol (60–95% of the oil). Regulators recognise two narrow traditional uses: minor mouth or throat inflammation and temporary toothache relief as a provisional measure. This pillar guide separates regulatory fact from tradition and lab data.",
+    "readingMinutes": 7,
+    "featured": false,
     "showToc": true,
+    "editorialNotice": {
+      "eyebrow": "Editorial Scope · Educational Research Synthesis",
+      "body": "Regulatory boundaries, dilution ranges, and mechanistic summaries below reflect official monographs (EMA, WHO, German Commission E) and peer-reviewed studies in the Tier 1–4 Source Archive. OPAR holds no clove inventory or batch laboratory COA yet and makes no disease treatment claims."
+    },
     "quickAnswer": {
       "eyebrow": "At a Glance · AEO Direct Summary",
       "heading": "What is clove, and what is it actually used for?",
-      "summary": "Clove is the dried flower bud of Syzygium aromaticum, rich in eugenol (60–95% of the oil). Regulators recognise only two traditional uses: minor mouth/throat inflammation and temporary toothache relief as a provisional measure. Culinary use is safe; concentrated oil requires dilution and caution.",
+      "summary": "Clove is the dried flower bud of Syzygium aromaticum, rich in eugenol (60–95% of the oil). Regulators recognise only two traditional uses: minor mouth or throat inflammation and temporary toothache relief as a provisional measure. Culinary use is safe; concentrated oil requires 1–5% dilution and strict caution.",
       "points": [
         {
           "label": "Botanical identity",
@@ -1284,14 +1289,14 @@
         },
         {
           "label": "Safety baseline",
-          "value": "GRAS for culinary use; concentrated oil needs 1–5% dilution, not for children's gums"
+          "value": "GRAS for culinary use; concentrated oil needs 1–5% dilution, never on children's gums"
         }
       ]
     },
     "relatedProduct": {
-      "label": "Explore Clove Products",
-      "href": "/shop/herbal-botanicals/",
-      "note": "OPAR's catalogued clove preview — full label specifications and batch COA status documented before live sales."
+      "eyebrow": "Future Catalogue Scope · Educational First",
+      "label": "Clove Sourcing Queued · Stage 2",
+      "note": "OPAR is publishing evidence and dilution protocols first. No clove product or batch COA is currently catalogued; vetted whole buds and tested oils are scoped for Stage 2 intake."
     },
     "sections": [
       {
@@ -1299,8 +1304,32 @@
         "tocLabel": "What clove is, botanically",
         "heading": "What Is Clove, Botanically?",
         "paragraphs": [
-          "Clove comes from Syzygium aromaticum (family Myrtaceae) — the clove tree is in the eucalyptus family, and the spice is its unopened flower bud. The name \"clove\" (from Latin clavus, nail) refers to the bud's shape. Grown mainly in Indonesia, Madagascar, Tanzania, and Sri Lanka, the buds are harvested, dried, and used whole or ground. The essential oil is distilled from the same buds.",
-          "Key identity facts: common name clove; botanical name Syzygium aromaticum; part used is the flower bud (whole spice) or distilled essential oil; main active constituent is eugenol (60–95% of the oil); related plants include bay leaf, cinnamon, and nutmeg, which also contain eugenol in smaller amounts."
+          "Clove comes from Syzygium aromaticum (family Myrtaceae) — the clove tree belongs to the eucalyptus family, and the familiar spice is its dried, unopened flower bud. The name \"clove\" (from Latin clavus, meaning nail) reflects the dried bud's shape.",
+          "Grown mainly in Indonesia, Madagascar, Tanzania, and Sri Lanka, the buds are harvested before opening, dried whole or ground for cooking, or steam-distilled to yield clove bud essential oil."
+        ],
+        "lists": [
+          {
+            "title": "Botanical & Chemical Identity Profile",
+            "style": "bullets",
+            "items": [
+              {
+                "label": "Common & botanical name",
+                "result": "Clove — Syzygium aromaticum (family Myrtaceae)"
+              },
+              {
+                "label": "Plant part used",
+                "result": "Unopened flower bud (whole/ground spice) or steam-distilled bud oil"
+              },
+              {
+                "label": "Primary active compound",
+                "result": "Eugenol (60–95% of clove oil; ~46.8% with 26.7% eugenol acetate in bud GC-MS)"
+              },
+              {
+                "label": "Related eugenol plants",
+                "result": "Bay leaf, cinnamon, and nutmeg contain smaller overlapping amounts"
+              }
+            ]
+          }
         ]
       },
       {
@@ -1308,28 +1337,144 @@
         "tocLabel": "What the research says",
         "heading": "What Does the Research Say About Clove Benefits?",
         "paragraphs": [
-          "We keep this guide factual, so we separate what is regulator-approved, what is studied, and what is traditional. The full breakdown is in our deep-dive: What the research actually says about clove.",
-          "Short version: the European Medicines Agency recognises clove oil for temporary relief of minor toothache (a provisional measure, not a permanent fix) and for minor inflammation of the mouth or throat; one small blinded study found clove gel numbed gums roughly as well as benzocaine gel; lab and animal studies show antioxidant activity and possible blood-sugar effects in animals — which also means a real interaction risk with diabetes medication; traditional uses include toothache, sore throat, and digestion, recorded in traditional systems without clinical confirmation."
-        ]
+          "To keep health communication honest, OPAR separates regulator-recognised indications, limited human clinical findings, mechanistic laboratory/animal assays, and traditional use. Never read a test-tube IC₅₀ figure as proof of human benefit."
+        ],
+        "tables": [
+          {
+            "caption": "Summary of clove evidence tiers across regulatory monographs, human studies, and lab research",
+            "headers": [
+              "Evidence Tier",
+              "Scope",
+              "Key Verified Finding",
+              "Boundary & Limits"
+            ],
+            "rows": [
+              [
+                "Regulator-recognised (EMA / Commission E)",
+                "Topical mouth & dental comfort",
+                "Minor mouth/throat inflammation (1–5% oromucosal); temporary toothache relief",
+                "Provisional measure only — seek professional dental care"
+              ],
+              [
+                "Human clinical trials",
+                "Gum topical numbing",
+                "One small blinded study: clove gel numbed gums comparably to benzocaine gel",
+                "Single small cohort; no large RCTs for systemic health outcomes"
+              ],
+              [
+                "Lab & animal assays",
+                "Antioxidant, α-glucosidase, MDR bacteria",
+                "ABTS IC₅₀ 5.00 µL/mL; α-glucosidase IC₅₀ 4.99 µL/mL; in-vitro antimicrobial activity",
+                "High concentrations turn pro-oxidant; not human clinical proof"
+              ],
+              [
+                "Traditional practice (WHO context)",
+                "Digestion, sore throat, minor oral care",
+                "Recorded across Ayurveda, TCM, and European herbalism",
+                "WHO notes traditional use lacks modern clinical trial data"
+              ]
+            ]
+          }
+        ],
+        "productBridge": {
+          "eyebrow": "Clove Research Cluster · Evidence & Chemistry",
+          "title": "Read the full evidence tier breakdown & constituent deep dive",
+          "body": "Explore how regulatory authorities weigh each claim tier and why eugenol exhibits a biphasic curve between low-dose antioxidant activity and high-dose cellular stress.",
+          "primaryLink": {
+            "label": "Read Clove Research Evidence",
+            "href": "/journal/plants-and-practice/clove-research-evidence/"
+          },
+          "secondaryLink": {
+            "label": "Read Eugenol, Explained",
+            "href": "/journal/plants-and-practice/eugenol-explained/"
+          }
+        }
       },
       {
         "id": "sec-practical-map",
         "tocLabel": "How clove is used",
         "heading": "How Is Clove Used? (The Practical Map)",
         "paragraphs": [
-          "1. In food — whole or ground, in baking, spices, tea, and savoury dishes. This is the low-risk, long-established use.",
-          "2. Topically, diluted, for minor tooth discomfort — the most-searched use. See our dedicated, safety-first guide: Clove oil for toothache: what works, and when to see a dentist.",
-          "3. As a constituent of interest — eugenol — if you want to understand the chemistry behind the numbing, see Eugenol, explained.",
-          "4. At home, at any concentration — dilution ratios, who should check with a doctor first, and overdose signs are in How to use clove at home: practical guide and safety."
-        ]
+          "Practical risk with clove depends almost entirely on concentration: culinary spice amounts sit comfortably inside daily dietary baselines, whereas distilled oil concentrates eugenol dramatically and requires measured dilution."
+        ],
+        "lists": [
+          {
+            "title": "Four Practical Paths Through the Clove Cluster",
+            "style": "steps",
+            "items": [
+              {
+                "label": "Culinary spice (whole or ground)",
+                "result": "Low-risk food use in curries, teas, rice dishes, and baking (GRAS status)"
+              },
+              {
+                "label": "Diluted topical dental comfort",
+                "result": "Most-searched application; strictly diluted (1–2% in carrier oil) for provisional adult toothache comfort"
+              },
+              {
+                "label": "Constituent literacy (eugenol)",
+                "result": "Understanding the 60–95% active phenol driving numbing, lab assays, and high-dose toxicity"
+              },
+              {
+                "label": "Home dilution & interaction guardrails",
+                "result": "Step-by-step dilution math, medication warnings, and poisoning recognition"
+              }
+            ]
+          }
+        ],
+        "productBridge": {
+          "eyebrow": "Clove Practical Guides · Safety First",
+          "title": "Jump directly to safe home dilution or toothache protocols",
+          "body": "Follow step-by-step carrier oil ratios, duration limits, and red-flag dental symptoms before ever applying clove oil near oral tissue.",
+          "primaryLink": {
+            "label": "Clove Oil for Toothache",
+            "href": "/journal/plants-and-practice/clove-oil-toothache/"
+          },
+          "secondaryLink": {
+            "label": "How to Use Clove at Home",
+            "href": "/journal/plants-and-practice/using-clove-safely/"
+          }
+        }
       },
       {
         "id": "sec-safety",
         "tocLabel": "Is clove safe",
         "heading": "Is Clove Safe?",
         "paragraphs": [
-          "At culinary doses, clove is one of the better-understood spices; clove bud and clove oil hold GRAS (Generally Recognised As Safe) status as food additives in the US. The cautions are about concentration and context: high-dose oral exposure (undiluted oil, large amounts) can cause stomach irritation and, in serious cases, liver or kidney effects; people taking diabetes medication should check with a doctor — animal studies suggest eugenol may lower blood sugar; people on blood thinners or before surgery should ask a doctor; pregnancy and breastfeeding — culinary use is fine; concentrated oil or supplements should be discussed with a healthcare provider; children's gums — do not apply clove oil directly, it can burn tissue and if swallowed is a poisoning risk."
-        ]
+          "At culinary doses, clove is well understood: whole clove bud and clove oil hold GRAS (Generally Recognised As Safe) status as food additives in the US. Safety risks escalate rapidly when concentrated oil is swallowed, applied undiluted to mucous membranes, or combined with specific medications."
+        ],
+        "lists": [
+          {
+            "title": "Key Contraindications & Concentration Limits",
+            "style": "bullets",
+            "items": [
+              {
+                "label": "High-dose oral oil",
+                "detail": "Swallowing undiluted clove oil causes stomach irritation and, in serious overdoses, documented liver and kidney injury."
+              },
+              {
+                "label": "Diabetes medication",
+                "detail": "Animal data suggests eugenol may lower blood glucose; combining concentrated supplements with glucose-lowering drugs risks hypoglycaemia."
+              },
+              {
+                "label": "Blood thinners & upcoming surgery",
+                "detail": "Early antiplatelet/bleeding caution warrants medical review; discontinue concentrated supplements at least one week before surgery."
+              },
+              {
+                "label": "Pregnancy & breastfeeding",
+                "detail": "Normal kitchen spice quantities remain safe; consult a midwife or physician before taking concentrated oil or supplements."
+              },
+              {
+                "label": "Children's gums",
+                "detail": "Never apply clove oil directly to infants' or young children's gums — risk of mucosal chemical burn and acute poisoning if swallowed."
+              }
+            ]
+          }
+        ],
+        "callout": {
+          "eyebrow": "Hard Safety Rule",
+          "title": "Dilute concentrated clove oil every time",
+          "text": "Keep adult oral/gum preparations within 1–2% (roughly 1 drop of clove oil per 1 teaspoon of mild carrier oil), never swallow, and stop immediately if pain persists or swelling develops."
+        }
       }
     ],
     "faqHeading": "Frequently Asked Questions",
@@ -1340,21 +1485,21 @@
       },
       {
         "question": "What compound makes clove oil effective for toothache?",
-        "answer": "Eugenol, which makes up most of the oil and has natural numbing properties in dental tissue."
+        "answer": "Eugenol, which makes up 60–95% of clove essential oil and has documented local numbing properties in dental tissue."
       },
       {
         "question": "Can I eat clove every day?",
-        "answer": "In food amounts, yes. For concentrated supplements or oil capsules, talk to a doctor — especially if you take diabetes or blood-thinning medication."
+        "answer": "In normal food amounts, yes. Concentrated supplements or oil capsules require physician guidance—especially alongside diabetes or blood-thinning medication."
       },
       {
         "question": "Is clove oil a replacement for dental care?",
-        "answer": "No. It is a temporary, provisional measure while you arrange professional dental treatment."
+        "answer": "No. Regulatory monographs approve it strictly as a temporary, provisional comfort measure while you arrange professional dental care."
       }
     ],
     "provenance": {
       "verifiedFact": "Clove (Syzygium aromaticum) botanical identity, eugenol content (60–95% of oil), EMA monograph approvals for minor mouth/throat inflammation and provisional toothache relief, GRAS status for culinary use, and the blinded clove-gel vs benzocaine gum-numbing study are documented in the cited sources.",
       "attributedTradition": "Toothache, sore throat, and digestive uses recorded in traditional systems (Ayurveda, traditional Chinese medicine, European herbalism) without clinical confirmation.",
-      "withheldOutcome": "No claims that clove treats, cures, or prevents any disease. The provisional toothache relief is explicitly temporary — dental attention must be sought. Blood-sugar and antimicrobial findings are from lab/animal studies only and do not establish human treatment efficacy."
+      "withheldOutcome": "No claims that clove treats, cures, or prevents any disease. Provisional toothache relief is explicitly temporary — dental attention must be sought. Blood-sugar and antimicrobial findings are from lab/animal studies only and do not establish human treatment efficacy."
     },
     "sourceArchive": [
       {
@@ -1445,8 +1590,8 @@
       "Pharmacological properties of eugenol comprehensive review (PMC8357497)."
     ],
     "seo": {
-      "title": "Clove (Syzygium aromaticum): Complete Guide — Benefits, Safety & Evidence",
-      "description": "What clove is, what the research says, how it is used, and the safety rules — separated into fact, tradition, and lab findings.",
+      "title": "Clove Complete Guide: Benefits, Safety & Evidence",
+      "description": "What clove (Syzygium aromaticum) is, what the research proves, how it is safely diluted, and strict safety rules separated into fact, tradition, and lab data.",
       "keywords": [
         "clove benefits",
         "syzygium aromaticum",
@@ -1460,6 +1605,7 @@
   {
     "author": "OPAR Editorial Desk",
     "publishedDate": "2026-11-30",
+    "updatedDate": "2026-11-30",
     "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
     "desk": "plants-and-practice",
     "deskLabel": "Plants & practice",
@@ -1468,12 +1614,17 @@
     "slug": "clove-research-evidence",
     "title": "What Does the Research Actually Say About Clove?",
     "kicker": "Plants & practice · Evidence Tier Breakdown",
-    "deck": "The honest answer is layered. Regulators recognise clove oil for two narrow, traditional uses: minor mouth/throat inflammation, and temporary relief of minor toothache as a provisional measure. Beyond that, most \"clove benefits\" rest on lab and animal studies — including antioxidant activity and possible blood-sugar effects in animals — or on one small human study on gum numbing. No major clinical trial yet proves clove treats any disease.",
+    "deck": "The honest answer is layered. Regulators recognise clove oil for two narrow traditional uses: minor mouth or throat inflammation, and temporary toothache relief as a provisional measure. Beyond that, most clove claims rest on lab assays, animal findings, or one small human gum-numbing trial rather than disease-treatment proof.",
     "readingMinutes": 7,
+    "showToc": true,
+    "editorialNotice": {
+      "eyebrow": "Editorial Scope · Evidence Hierarchy Audit",
+      "body": "This dossier separates formal regulatory monographs (EMA, German Commission E, WHO) from test-tube and animal findings. OPAR omits speculative anti-cancer or disease-cure claims from consumer education and retains all primary citations in the archive below."
+    },
     "quickAnswer": {
       "eyebrow": "At a Glance · AEO Direct Summary",
       "heading": "What does the science say about clove?",
-      "summary": "Regulators (EMA) approve clove oil only for minor mouth/throat inflammation and temporary toothache relief as a provisional measure. One small human study shows clove gel numbs gums like benzocaine. Antioxidant, blood-sugar, and antimicrobial findings are from lab/animal studies only — not proven in humans. No clinical trial supports clove treating any disease.",
+      "summary": "Regulators (EMA) approve clove oil only for minor mouth or throat inflammation and temporary toothache relief as a provisional measure. One small human study shows clove gel numbs gums like benzocaine. Antioxidant, blood-sugar, and antimicrobial findings are lab or animal only — no clinical trial supports clove treating any disease.",
       "points": [
         {
           "label": "Regulator-approved",
@@ -1489,14 +1640,14 @@
         },
         {
           "label": "Not supported",
-          "value": "No clinical trial for disease treatment, cure, or prevention"
+          "value": "Zero clinical trials proving disease treatment or daily supplement benefit"
         }
       ]
     },
     "relatedProduct": {
-      "label": "Inspect Clove Product",
-      "href": "/shop/herbal-botanicals/",
-      "note": "Review OPAR's catalogued clove preview with label specifications and batch COA status."
+      "eyebrow": "Future Catalogue Scope · Educational First",
+      "label": "Clove Sourcing Queued · Stage 2",
+      "note": "No clove product is currently listed in OPAR's catalogue. Any future Stage 2 clove offering will carry verified label specifications and batch testing before sales open."
     },
     "sections": [
       {
@@ -1504,11 +1655,44 @@
         "tocLabel": "How to read clove claims",
         "heading": "How to Read Clove Claims (Evidence Tiers)",
         "paragraphs": [
-          "We sort every claim into four tiers, and each tier gets different weight.",
-          "Regulator-approved: a regulatory body has formally assessed it (EMA monograph for clove oil — toothache, mouth/throat inflammation).",
-          "Human studies: tested on people, usually small (blinded clove gel vs benzocaine gum-numbing study).",
-          "Lab / animal: test-tube or animal results, not yet proven in people (antioxidant assays; blood-sugar-lowering in animals; antimicrobial vs multidrug-resistant organisms in lab systems).",
-          "Traditional use: documented practice, without clinical confirmation (sore throat, digestion, wound use in traditional systems)."
+          "Marketing headlines frequently blur a petri-dish antioxidant reading into a human health promise. OPAR sorts every published claim about Syzygium aromaticum into four distinct evidence weights before deciding what belongs on a reader page."
+        ],
+        "tables": [
+          {
+            "caption": "Four-tier evidence framework applied to clove and eugenol claims",
+            "headers": [
+              "Tier",
+              "Definition",
+              "Representative Clove Example",
+              "Publishable Standard"
+            ],
+            "rows": [
+              [
+                "1 · Regulator-approved",
+                "Assessed formally in public monographs",
+                "EMA clove oil for toothache & minor mouth/throat inflammation",
+                "State exact indication and provisional limits"
+              ],
+              [
+                "2 · Human clinical studies",
+                "Tested directly in human subjects",
+                "Blinded clove gel vs benzocaine gum-numbing trial",
+                "Report sample limitations without extrapolation"
+              ],
+              [
+                "3 · Lab / animal assays",
+                "Test-tube chemistry or animal models",
+                "ABTS/DPPH, α-glucosidase IC₅₀ 4.99 µL/mL, in-vitro MDR bacteria",
+                "Label strictly mechanistic; note medication risks"
+              ],
+              [
+                "4 · Traditional use",
+                "Documented historical practice",
+                "WHO-noted sore throat, oral hygiene, digestive spice use",
+                "Attribute as tradition lacking modern clinical confirmation"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -1516,42 +1700,140 @@
         "tocLabel": "What the regulator says",
         "heading": "What the Regulator Says (the Strongest Claim)",
         "paragraphs": [
-          "The European Medicines Agency maintains a formal assessment report and community herbal monograph for Syzygium aromaticum (clove flower and clove oil). The approved uses, in full:",
-          "• Symptomatic treatment of minor inflammations of the mouth or throat mucosa (oromucosal use, 1–5% clove oil mouthwash).",
-          "• Temporary relief of toothache due to a dental cavity — explicitly a provisional measure: dental attention should be sought as soon as possible.",
-          "• The German Commission E additionally lists topical anaesthesia in dentistry for clove oil.",
-          "The WHO monographs record clove's traditional local use (minor mouth infections, sore throat, wounds) but state that, as far as they note, no use is supported by clinical data. This is why our clove oil for toothache guide frames clove oil the same way: a temporary comfort measure, never a substitute for dental care."
-        ]
+          "The European Medicines Agency (EMA) maintains a formal assessment report and community herbal monograph for Syzygium aromaticum (clove flower and clove oil). Its permitted traditional indications are narrow by design:",
+          "The WHO monographs similarly document clove's historical local uses (minor mouth irritation, sore throat, minor skin comfort) while noting plainly that clinical trial confirmation is absent. Both regulatory bodies treat clove oil strictly as temporary comfort care."
+        ],
+        "lists": [
+          {
+            "title": "Regulator-Recognised Indications (EMA & Commission E)",
+            "style": "bullets",
+            "items": [
+              {
+                "label": "Mouth or throat mucosa",
+                "detail": "Symptomatic treatment of minor oral or throat inflammation (oromucosal use, 1–5% clove oil concentration)."
+              },
+              {
+                "label": "Provisional toothache relief",
+                "detail": "Temporary comfort for minor toothache from a dental cavity — explicitly provisional while seeking prompt dental care."
+              },
+              {
+                "label": "German Commission E",
+                "detail": "Lists topical anaesthesia in dentistry for clove essential oil, reflecting long-standing eugenol dental usage."
+              }
+            ]
+          }
+        ],
+        "productBridge": {
+          "eyebrow": "Dental Protocol Cross-Reference",
+          "title": "See how EMA limits translate to home toothache care",
+          "body": "Read exact carrier-oil dilutions, adult application timing, and warning signs that require urgent dental treatment.",
+          "primaryLink": {
+            "label": "Clove Oil for Toothache",
+            "href": "/journal/plants-and-practice/clove-oil-toothache/"
+          },
+          "secondaryLink": {
+            "label": "Back to Clove Complete Guide",
+            "href": "/journal/plants-and-practice/clove-complete-guide/"
+          }
+        }
       },
       {
         "id": "sec-human",
         "tocLabel": "Human studies",
         "heading": "What Human Studies Actually Show",
         "paragraphs": [
-          "The main direct human finding is numbing:",
-          "• Blinded gum-numbing study: clove gel numbed the gum before a needle stick roughly as well as benzocaine gel, and both beat placebo. Useful, honest result — \"temporarily numbs a small area\" — but one small study, not a body of proof.",
-          "• Dental materials (not a health benefit): zinc oxide–eugenol cement has been used by dentists for over a century (for example in dry-socket management, examined in a Cochrane review). This is a legitimate industrial use of the compound eugenol, which is the bridge to Eugenol, explained."
-        ]
+          "Outside culinary dietary intake, direct controlled human evidence for clove narrows down almost entirely to local oral anaesthesia and professional dental biomaterials:"
+        ],
+        "lists": [
+          {
+            "title": "Direct Human Findings & Dental Context",
+            "style": "bullets",
+            "items": [
+              {
+                "label": "Blinded gum-numbing trial",
+                "detail": "Clove gel reduced needle-stick pain comparably to topical benzocaine gel, outperforming placebo — a real but localized single-study numbing result."
+              },
+              {
+                "label": "Zinc oxide–eugenol dental cement",
+                "detail": "Used clinically for over a century in temporary fillings and dry-socket dressings (reviewed in Cochrane dental literature); an applied biomaterial role rather than an oral supplement benefit."
+              }
+            ]
+          }
+        ],
+        "productBridge": {
+          "eyebrow": "Constituent Mechanism",
+          "title": "Understand the molecule driving dental numbing",
+          "body": "Examine how eugenol dominates clove bud oil's chemistry and why its beneficial antioxidant window narrows sharply at higher concentrations.",
+          "primaryLink": {
+            "label": "Read Eugenol, Explained",
+            "href": "/journal/plants-and-practice/eugenol-explained/"
+          }
+        }
       },
       {
         "id": "sec-lab-animal",
         "tocLabel": "Lab and animal findings",
         "heading": "Lab and Animal Findings (Promising, Unproven in People)",
         "paragraphs": [
-          "• Antioxidant activity: clove oil and eugenol show strong radical-scavenging (antioxidant) effects in test-tube assays — e.g., a 2026 integrative study of clove bud oil reported ABTS IC₅₀ of 5.00 µL/mL and DPPH IC₅₀ of 12.30 µL/mL. One recent GC-MS profile puts clove bud oil at roughly 46.8% eugenol, 26.7% eugenol acetate, and 21.8% caryophyllene, with eugenol concentration proposed as a quality marker. Important caveat: at higher concentrations the same compound showed pro-oxidant effects, including DNA damage in normal cells in lab systems. Dose changes the picture.",
-          "• Blood sugar (in-vitro mechanism, not a treatment): the most-studied in-vitro antidiabetic mechanism is α-glucosidase inhibition — eugenol and clove oil blocked this sugar-breaking enzyme in test tubes (one 2026 study reported IC₅₀ = 4.99 µL/mL for α-glucosidase), along with inhibition of advanced glycation end (AGE) product formation. No human trial establishes clove as a glucose-lowering treatment, and the practical risk flagged by Cleveland Clinic still stands: combining clove supplements with diabetes medication could push glucose too low (hypoglycaemia).",
-          "• Antimicrobial: a 2024 review examined clove essential oil's activity against multidrug-resistant organisms (including E. coli, P. aeruginosa, S. aureus) in lab systems. That is test-tube relevance to resistant microbes — it is not a basis for any personal \"treatment at home\" claim, and we do not make one.",
-          "• What we deliberately do NOT claim: anti-cancer and other disease-treatment claims have appeared in lab and animal studies only. We do not publish them here, because a lab result is not a health benefit and publishing it would risk implying one."
-        ]
+          "Preclinical papers generate most of the bold claims seen on supplement labels. Separating exact assay numbers from unverified human promises keeps expectations realistic:"
+        ],
+        "lists": [
+          {
+            "title": "Key Mechanistic Assays & Caveats",
+            "style": "bullets",
+            "items": [
+              {
+                "label": "Antioxidant activity & GC-MS profile",
+                "detail": "A 2026 integrative study measured clove bud oil (~46.8% eugenol, 26.7% eugenol acetate, 21.8% caryophyllene) at ABTS IC₅₀ 5.00 µL/mL and DPPH IC₅₀ 12.30 µL/mL — yet high concentrations flipped pro-oxidant and damaged DNA in lab cells."
+              },
+              {
+                "label": "α-Glucosidase & glycation assays",
+                "detail": "Eugenol and clove oil inhibited α-glucosidase (IC₅₀ = 4.99 µL/mL) and AGE formation in test tubes. No human trial confirms diabetes treatment, though Cleveland Clinic flags possible additive hypoglycaemia risk with diabetes drugs."
+              },
+              {
+                "label": "In-vitro antimicrobial screening",
+                "detail": "A 2024 review catalogued inhibitory action against multidrug-resistant E. coli, P. aeruginosa, and S. aureus in lab plates — not evidence for home infection self-treatment."
+              },
+              {
+                "label": "Deliberately withheld claims",
+                "detail": "Preclinical anti-cancer cell-line papers are excluded from consumer summaries because test-tube cytotoxicity does not establish safe human therapy."
+              }
+            ]
+          }
+        ],
+        "callout": {
+          "eyebrow": "Evidence Guardrail",
+          "title": "Test-tube IC₅₀ numbers are not clinical doses",
+          "text": "Microliter-per-milliliter concentrations active in an enzyme dish cannot be safely multiplied into oral capsule doses; high oral eugenol intake carries documented hepatotoxicity risk."
+        }
       },
       {
         "id": "sec-not-supported",
         "tocLabel": "What the evidence does not support",
         "heading": "What the Evidence Does NOT Support",
         "paragraphs": [
-          "• Clove \"treating\" or \"curing\" any disease — no clinical trial supports this.",
-          "• Regular clove supplements improving a measurable outcome in healthy people — no evidence.",
-          "• Clove oil replacing dental treatment for a cavity or infection — it is temporary relief at best."
+          "Until large, well-controlled human randomized trials establish safety and clinical efficacy, the following common claims remain unsupported:"
+        ],
+        "lists": [
+          {
+            "title": "Unsupported Claims Rejected by Current Data",
+            "style": "bullets",
+            "items": [
+              "Using clove oil or capsules as a medical treatment for any chronic or infectious disease.",
+              "Taking daily concentrated clove supplements to improve measurable health markers in already-healthy adults.",
+              "Relying on clove oil instead of clinical dental intervention for decay, cracked teeth, or bacterial abscesses."
+            ]
+          }
+        ],
+        "links": [
+          {
+            "label": "Review Safe Home Use & Drug Interactions",
+            "href": "/journal/plants-and-practice/using-clove-safely/"
+          },
+          {
+            "label": "Return to Clove Complete Guide",
+            "href": "/journal/plants-and-practice/clove-complete-guide/"
+          }
         ]
       }
     ],
@@ -1559,19 +1841,19 @@
     "faq": [
       {
         "question": "Is clove good for you?",
-        "answer": "In culinary amounts, it is a normal, safe food spice with studied antioxidant compounds. Claims beyond food use are not yet proven in people."
+        "answer": "In culinary amounts, clove is a safe aromatic spice rich in studied phenolic compounds. Concentrated health-outcome claims beyond food and narrow topical oral comfort remain unproven in large human trials."
       },
       {
         "question": "How much clove is safe to eat?",
-        "answer": "Food amounts (a few whole cloves or a small amount of ground clove per dish) are the well-understood, safe zone. For concentrated oil or supplements, see How to use clove at home."
+        "answer": "Normal culinary amounts — a few whole cloves or a small pinch of ground clove in cooking or tea — sit safely inside food baselines. See How to Use Clove at Home for supplement precautions."
       },
       {
         "question": "Can clove replace a dentist?",
-        "answer": "No. Its approved role in toothache is temporary, provisional comfort while you arrange professional care."
+        "answer": "No. Its EMA-approved toothache role is strictly temporary, provisional comfort while you schedule dental care."
       }
     ],
     "provenance": {
-      "verifiedFact": "EMA monograph approvals for clove oil (minor mouth/throat inflammation, provisional toothache relief), one blinded human gum-numbing study (clove gel ≈ benzocaine), GC-MS profile of clove bud oil (46.8% eugenol, 26.7% eugenol acetate, 21.8% caryophyllene), ABTS/DPPH antioxidant IC₅₀ values, α-glucosidase inhibition IC₅₀ = 4.99 µL/mL, antimicrobial activity against MDR organisms in vitro.",
+      "verifiedFact": "EMA monograph approvals for clove oil (minor mouth/throat inflammation, provisional toothache relief), one blinded human gum-numbing study (clove gel ≈ benzocaine), GC-MS profile of clove bud oil (46.8% eugenol, 26.7% eugenol acetate, 21.8% caryophyllene), ABTS/DPPH antioxidant IC₅₀ values, α-glucosidase inhibition IC₅₀ = 4.99 µL/mL, and antimicrobial activity against MDR organisms in vitro.",
       "attributedTradition": "Traditional local use for minor mouth infections, sore throat, and wounds recorded in WHO monographs and traditional systems, without clinical confirmation.",
       "withheldOutcome": "No claims that clove treats, cures, or prevents any disease. Antioxidant, blood-sugar, and antimicrobial findings are from lab/animal studies only and do not establish human treatment efficacy. Anti-cancer claims from lab studies are deliberately excluded."
     },
@@ -1648,7 +1930,7 @@
     ],
     "seo": {
       "title": "Clove Research Evidence: What Science Actually Says",
-      "description": "Evidence-tier breakdown of clove claims: regulator-approved uses, human studies, lab and animal findings, and what is deliberately not claimed.",
+      "description": "Evidence-tier breakdown of clove claims: regulator-approved uses, human studies, lab and animal findings, and what current clinical trials do not support.",
       "keywords": [
         "clove research",
         "clove evidence",
@@ -1661,6 +1943,7 @@
   {
     "author": "OPAR Editorial Desk",
     "publishedDate": "2026-11-30",
+    "updatedDate": "2026-11-30",
     "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
     "desk": "plants-and-practice",
     "deskLabel": "Plants & practice",
@@ -1669,12 +1952,17 @@
     "slug": "clove-oil-toothache",
     "title": "Clove Oil for Toothache: What Works, and When to See a Dentist",
     "kicker": "Plants & practice · Provisional Relief Guide",
-    "deck": "Clove oil can give temporary relief from minor toothache because its main compound, eugenol, has a mild numbing effect on gum tissue. The European Medicines Agency recognises it for exactly one thing here: temporary relief of a minor toothache from a dental cavity, as a provisional measure — meaning it buys you comfort while you arrange a proper dental appointment, not a fix for the problem. It does not treat the cause, and it should never replace seeing a dentist.",
-    "readingMinutes": 5,
+    "deck": "Clove oil can give temporary comfort for minor toothache because eugenol (60–95% of the oil) gently numbs gum tissue. The European Medicines Agency recognises it strictly as a provisional measure for minor cavity-related toothache — short-term comfort while you book proper dental care, never a fix for decay or infection.",
+    "readingMinutes": 6,
+    "showToc": true,
+    "editorialNotice": {
+      "eyebrow": "Dental Safety Boundary · Provisional Relief Only",
+      "body": "Topical diluted clove oil only masks localized discomfort briefly. Do not apply clove oil to infants' or young children's gums, do not swallow concentrated oil, and seek urgent dental or medical care if swelling, fever, or spreading pain is present."
+    },
     "quickAnswer": {
       "eyebrow": "At a Glance · AEO Direct Summary",
       "heading": "Does clove oil actually work for toothache?",
-      "summary": "Yes, it can temporarily numb the area — eugenol (60–95% of clove oil) is a recognised topical anaesthetic. The EMA approves it only as a provisional measure for minor toothache from a cavity. Dilute 1 drop in 1 tsp carrier oil, apply briefly with a cotton bud, do not swallow, and see a dentist within a couple of days. Never use on children's gums.",
+      "summary": "Yes, for short-term numbing — eugenol (60–95% of clove oil) is a recognised topical anaesthetic. The EMA approves it only as a provisional measure for minor toothache from a cavity. Mix 1 drop in 1 tsp carrier oil (1–2%), dab briefly with a cotton bud, spit excess, never swallow, and see a dentist promptly.",
       "points": [
         {
           "label": "Active compound",
@@ -1690,14 +1978,14 @@
         },
         {
           "label": "Hard limits",
-          "value": "Not for children's gums; do not swallow; see dentist if pain persists >2 days"
+          "value": "Never on children's gums; do not swallow; see dentist if pain persists >2 days"
         }
       ]
     },
     "relatedProduct": {
-      "label": "Explore Clove Products",
-      "href": "/shop/herbal-botanicals/",
-      "note": "OPAR's catalogued clove preview with label specifications and batch COA status."
+      "eyebrow": "Future Catalogue Scope · Educational First",
+      "label": "Clove Sourcing Queued · Stage 2",
+      "note": "OPAR holds no clove oil listing yet. Dilution and safety guidance is published ahead of any Stage 2 sourcing and third-party GC-MS review."
     },
     "sections": [
       {
@@ -1705,8 +1993,8 @@
         "tocLabel": "Why clove is in dentistry",
         "heading": "Why Clove Is in the Dental World at All",
         "paragraphs": [
-          "Clove's numbing power comes from eugenol, which makes up 60–95% of clove oil. Eugenol penetrates dental tissue, and dentists have used it for over a century — most famously in zinc oxide–eugenol cement, a filling and socket-care material still referenced in dental practice (a Cochrane review examined its use for dry sockets). A small blinded study also found clove gel numbed the gum before a needle stick roughly as well as benzocaine gel.",
-          "That history is why \"clove for toothache\" is the one clove claim with regulator backing: the EMA recognises clove oil for temporary relief of minor toothache from a cavity, explicitly as a provisional step. The German Commission E lists its use for topical anaesthesia in dentistry. Both stop there deliberately."
+          "Clove's numbing effect comes from eugenol, which accounts for 60–95% of distilled clove oil. Dentists have relied on eugenol for over a century—most famously in zinc oxide–eugenol cement used for temporary restorations and dry-socket dressings (examined in Cochrane dental reviews). A small blinded trial also showed clove gel dulled needle-stick gum pain comparably to benzocaine gel.",
+          "That clinical background explains why toothache comfort is the single clove use backed by regulators: the EMA permits clove oil for temporary relief of minor toothache from a cavity strictly as a provisional step, and Germany's Commission E recognises its topical anaesthetic role in dentistry."
         ]
       },
       {
@@ -1714,22 +2002,97 @@
         "tocLabel": "How to use safely",
         "heading": "How to Use Clove Oil for Toothache, Safely",
         "paragraphs": [
-          "The risk with clove oil is that it works because it's a strong essential oil — strong enough to inflame or burn gum tissue if undiluted or used too long.",
-          "1. Dilute it. Mix one drop of clove oil with a carrier oil (e.g., coconut oil) or apply with a cotton bud soaked only slightly. Undiluted oil straight onto the gum is how you end up with a chemical irritation on top of your toothache.",
-          "2. Apply to the affected area only, briefly. A small amount to the sore spot or the outer tooth, for short intervals.",
-          "3. Do not swallow it. Concentrated clove oil is not something to drink; large oral doses of eugenol are associated with stomach irritation and, at high doses, serious effects.",
-          "4. Time-box it. If the pain is not improving within a couple of days, or it is getting worse, stop relying on the oil — that is a dentist visit, not a clove visit.",
-          "5. Swelling, fever, or spreading pain = see a dentist immediately. Those are signs of infection or a serious underlying problem that topicals will not address.",
-          "6. Never apply clove oil to the gums of small children. Ingesting concentrated eugenol in a child is a real poisoning risk; use children's dental remedies or see a dentist instead.",
-          "For the exact dilution ratios and the food-safe side of things, see our practical guide: How to use clove at home."
-        ]
+          "The central paradox with clove oil is that its potency is also its hazard: undiluted essential oil can chemically burn delicate gum tissue and turn a localized ache into mucosal ulceration. Follow these six guardrails:"
+        ],
+        "lists": [
+          {
+            "title": "Six-Step Safe Application Protocol",
+            "style": "steps",
+            "items": [
+              {
+                "label": "Dilute first (1–2% target)",
+                "detail": "Blend 1 drop of clove oil into 1 teaspoon (~5 mL) of mild carrier oil such as coconut or olive oil before touching oral tissue."
+              },
+              {
+                "label": "Apply lightly to the sore spot",
+                "detail": "Dab a clean cotton bud in the diluted mixture and hold briefly against the affected tooth or outer gum; spit out any pooled saliva."
+              },
+              {
+                "label": "Do not swallow concentrated oil",
+                "detail": "Large oral exposures to eugenol irritate the stomach lining and carry documented organ toxicity risks at overdose levels."
+              },
+              {
+                "label": "Time-box home comfort",
+                "detail": "If discomfort returns repeatedly past 1–2 days, stop relying on home oil applications and book a dental examination."
+              },
+              {
+                "label": "Watch for infection red flags",
+                "detail": "Facial swelling, fever, pus, foul taste, or throbbing pain radiating to the jaw or ear require immediate dental care."
+              },
+              {
+                "label": "Keep away from children's gums",
+                "detail": "Never apply clove oil to infants' or young children's mouths — swallowing even small quantities poses a serious poisoning risk."
+              }
+            ]
+          }
+        ],
+        "productBridge": {
+          "eyebrow": "Safe Dilution & Chemistry",
+          "title": "Check full household dilution ratios and eugenol toxicity curves",
+          "body": "Review exact carrier-oil dilutions for skin versus oral comfort, drug interactions, and why higher concentrations do not produce better relief.",
+          "primaryLink": {
+            "label": "How to Use Clove at Home",
+            "href": "/journal/plants-and-practice/using-clove-safely/"
+          },
+          "secondaryLink": {
+            "label": "Read Eugenol, Explained",
+            "href": "/journal/plants-and-practice/eugenol-explained/"
+          }
+        }
       },
       {
         "id": "sec-wont-do",
         "tocLabel": "What clove oil will not do",
         "heading": "What Clove Oil Will Not Do",
         "paragraphs": [
-          "It will not close a cavity, clear an abscess, or replace a root canal. If the cause is a deep cavity, a crack, or an infection, eugenol's numbing just masks the symptom while the problem continues underneath. The EMA's \"provisional measure, seek dental attention\" wording exists precisely because of this."
+          "Clove oil cannot seal tooth decay, resolve an abscess, reverse pulp inflammation, or substitute for a filling or root canal. When deeper structural or bacterial pathology drives the pain, temporary surface numbing merely quiets the alarm signal while underlying damage progresses."
+        ],
+        "tables": [
+          {
+            "caption": "Provisional comfort boundaries vs symptoms requiring urgent clinical dental care",
+            "headers": [
+              "Situation",
+              "Role of Diluted Clove Oil",
+              "Recommended Action"
+            ],
+            "rows": [
+              [
+                "Mild sensitivity waiting for a scheduled appointment",
+                "Short-term diluted dab (1–2%) may ease gum discomfort",
+                "Keep dental visit; limit use to 1–2 days"
+              ],
+              [
+                "Swelling, fever, or bad-tasting drainage",
+                "Not appropriate — masks infection symptoms",
+                "Urgent dental or medical assessment immediately"
+              ],
+              [
+                "Child tooth pain or teething discomfort",
+                "Unsafe — burn and ingestion toxicity hazard",
+                "Paediatric dentist or age-approved care only"
+              ]
+            ]
+          }
+        ],
+        "links": [
+          {
+            "label": "Return to Clove Complete Guide",
+            "href": "/journal/plants-and-practice/clove-complete-guide/"
+          },
+          {
+            "label": "Inspect All Clove Research Evidence",
+            "href": "/journal/plants-and-practice/clove-research-evidence/"
+          }
         ]
       }
     ],
@@ -1737,23 +2100,23 @@
     "faq": [
       {
         "question": "Does clove oil actually work on a toothache?",
-        "answer": "It can temporarily numb the area, and the numbing effect is real (eugenol's anaesthetic properties are well documented in dentistry). \"Works\" depends on the definition: as a 20-minute comfort measure, yes; as a treatment for the cause, no."
+        "answer": "It can temporarily numb localized gum tissue because eugenol's anaesthetic activity is documented in dentistry. As brief comfort while waiting for a dentist, yes; as a fix for the underlying cause, no."
       },
       {
         "question": "How long does the relief last?",
-        "answer": "Usually an hour or two or less. If you need more than that on a regular basis, the underlying issue needs professional dental care."
+        "answer": "Usually under one to two hours. Repeatedly needing pain relief means the tooth requires professional dental treatment."
       },
       {
         "question": "Is clove oil safe to put in my mouth?",
-        "answer": "In small, diluted, short-term amounts on the gum of an adult, generally yes. Undiluted oil, swallowing it, or applying it to a child's gums are not safe."
+        "answer": "Only when properly diluted (1–2% in carrier oil), applied briefly to an adult gum or tooth, and spat out. Undiluted oil, swallowing it, or using it on children's gums is unsafe."
       },
       {
         "question": "Should I put a whole clove on the sore spot?",
-        "answer": "People traditionally chew or hold a whole clove to the area. It delivers eugenol but much less predictably, and it can injure the gum if you bite down on it. Diluted oil applied with a cotton bud is more controllable."
+        "answer": "Holding a whole clove delivers eugenol inconsistently and can mechanically irritate or crack a sensitive tooth if bitten down. Properly diluted oil on a cotton bud is easier to control."
       },
       {
         "question": "What if the toothache is from an infection or abscess?",
-        "answer": "Go to a dentist. A toothache that comes with swelling, fever, bad taste, or pain that radiates is not a clove situation."
+        "answer": "See a dentist immediately. Swelling, fever, foul drainage, or radiating jaw pain signal an infection that topical clove oil cannot treat."
       }
     ],
     "provenance": {
@@ -1812,8 +2175,8 @@
       "NCBI Bookshelf — Eugenol (Clove Oil) oral dose risks."
     ],
     "seo": {
-      "title": "Clove Oil for Toothache: Safe Use & When to See a Dentist",
-      "description": "How clove oil can give temporary relief for minor toothache, the safe dilution method, and why it is never a substitute for dental care.",
+      "title": "Clove Oil for Toothache: Safe Use & Dentist Limits",
+      "description": "How diluted clove oil gives temporary relief for minor toothache, safe 1–2% carrier-oil ratios, hard safety limits, and when urgent dental care is required.",
       "keywords": [
         "clove oil toothache",
         "eugenol toothache",
@@ -1826,6 +2189,7 @@
   {
     "author": "OPAR Editorial Desk",
     "publishedDate": "2026-11-30",
+    "updatedDate": "2026-11-30",
     "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
     "desk": "plants-and-practice",
     "deskLabel": "Plants & practice",
@@ -1834,16 +2198,21 @@
     "slug": "eugenol-explained",
     "title": "Eugenol, Explained: The Compound Behind Clove's Power",
     "kicker": "Plants & practice · Constituent Deep Dive",
-    "deck": "Eugenol is a natural phenolic compound — the main active ingredient in clove oil, making up roughly 60–95% of it. It is what gives clove its strong scent, its mild numbing effect on gums, and the antioxidant activity seen in lab studies. The one thing to remember: eugenol is dose-dependent. At low doses it acts as an antioxidant and anti-inflammatory; at high concentrations it flips to pro-oxidant. \"More clove\" is not the same as \"more benefit.\"",
+    "deck": "Eugenol is a natural phenolic compound accounting for 60–95% of distilled clove oil. It explains clove's sharp aroma, local gum numbing, and test-tube antioxidant readings — as well as its biphasic dose curve, flipping from low-dose antioxidant to pro-oxidant toxicity at concentrated exposures.",
     "readingMinutes": 6,
+    "showToc": true,
+    "editorialNotice": {
+      "eyebrow": "Phytochemistry Boundary · Mechanistic Review",
+      "body": "Eugenol has no established oral dietary supplement dose for disease prevention or treatment. Laboratory IC₅₀ numbers below summarize in-vitro chemistry and toxicology studies cited in the Tier 1–3 archive."
+    },
     "quickAnswer": {
       "eyebrow": "At a Glance · AEO Direct Summary",
       "heading": "What is eugenol, and what does it do?",
-      "summary": "Eugenol is the main active compound in clove oil (60–95%). It gives clove its scent, numbing effect, and lab-observed antioxidant activity. Crucially, its effects are dose-dependent: low doses show antioxidant/anti-inflammatory activity; high doses flip to pro-oxidant (DNA damage in lab studies). There is no approved \"eugenol health dose\" — regulator uses are narrow (1–5% mouthwash, provisional toothache relief).",
+      "summary": "Eugenol is the primary phenolic constituent of clove oil (60–95%), driving its scent, local numbing effect, and lab-measured antioxidant readings. Crucially, its behaviour is biphasic: low concentrations show antioxidant activity while high concentrations become pro-oxidant and damaging to normal cells in lab assays.",
       "points": [
         {
           "label": "Identity",
-          "value": "Natural phenolic compound; 60–95% of clove oil"
+          "value": "Natural phenolic compound; 60–95% of clove essential oil"
         },
         {
           "label": "Key effects",
@@ -1851,7 +2220,7 @@
         },
         {
           "label": "Dose caveat",
-          "value": "Low dose: antioxidant/anti-inflammatory; High dose: pro-oxidant, DNA damage in lab"
+          "value": "Low concentration: antioxidant/anti-inflammatory; High concentration: pro-oxidant cell damage"
         },
         {
           "label": "Interactions",
@@ -1860,9 +2229,9 @@
       ]
     },
     "relatedProduct": {
-      "label": "Inspect Clove Product",
-      "href": "/shop/herbal-botanicals/",
-      "note": "OPAR's catalogued clove preview with label specifications and batch COA status."
+      "eyebrow": "Future Catalogue Scope · Educational First",
+      "label": "Clove Sourcing Queued · Stage 2",
+      "note": "OPAR documents active constituent ranges transparently before listing botanical oils. Clove product vetting and GC-MS verification belong to Stage 2 sourcing."
     },
     "sections": [
       {
@@ -1870,7 +2239,27 @@
         "tocLabel": "Where eugenol comes from",
         "heading": "Where Eugenol Comes From",
         "paragraphs": [
-          "Eugenol is not unique to clove, but clove is its richest source. It also occurs, in smaller amounts, in bay leaf (laurel), nutmeg and cinnamon, some black and oolong teas, and comfrey. In clove, it is the dominant constituent of the essential oil — the reason clove oil is sometimes called, loosely, \"eugenol oil.\" When research reports \"clove oil did X,\" it is almost always measuring eugenol doing it."
+          "Eugenol is not unique to Syzygium aromaticum, though clove bud oil is its richest everyday source (~60–95% of total oil, with one 2026 GC-MS bud oil analysis measuring ~46.8% free eugenol alongside 26.7% eugenol acetate and 21.8% caryophyllene). When scientific papers test \"clove oil,\" eugenol accounts for most of the measured biological activity."
+        ],
+        "lists": [
+          {
+            "title": "Common Culinary & Botanical Sources of Eugenol",
+            "style": "bullets",
+            "items": [
+              {
+                "label": "Clove (Syzygium aromaticum)",
+                "result": "Primary concentrated source (60–95% of essential oil)"
+              },
+              {
+                "label": "Culinary spices & herbs",
+                "result": "Smaller natural fractions occur in cinnamon leaf/bark, nutmeg, and bay leaf (laurel)"
+              },
+              {
+                "label": "Beverages & traditional herbs",
+                "result": "Trace dietary amounts appear in certain black and oolong teas and comfrey"
+              }
+            ]
+          }
         ]
       },
       {
@@ -1878,12 +2267,56 @@
         "tocLabel": "What eugenol does by evidence tier",
         "heading": "What Eugenol Does, by Evidence Tier",
         "paragraphs": [
-          "• Numbing (topical anaesthesia): regulator-recognised; dental cement use for 100+ years — real, established, this is the core of the toothache claim.",
-          "• Antioxidant: lab (test-tube) assays; e.g. 2026 GC-MS profiles put clove bud oil at ~46.8% eugenol, and assay IC₅₀ values in the single-digit to low-teens µL/mL range — a chemistry measurement, not a proven human benefit.",
-          "• Anti-inflammatory (low dose): lab studies (inhibits nitric oxide and myeloperoxidase production) — early-stage finding.",
-          "• Pro-oxidant (high dose): lab studies — DNA damage in normal cells at high concentration — the dose caveat that caps the \"more is better\" idea.",
-          "• Blood sugar (in-vitro mechanism): test-tube α-glucosidase inhibition (eugenol + clove oil, IC₅₀ ≈ 5 µL/mL) and AGE-product inhibition; animal studies — a mechanism finding, not a treatment; possible interaction with diabetes medication.",
-          "• Antimicrobial (lab): 2024 review of clove oil vs multidrug-resistant organisms (E. coli, P. aeruginosa, S. aureus) in test systems — in-vitro relevance only; not a basis for any home-treatment claim."
+          "Because eugenol appears in dental clinics, food regulation, and cell-culture journals simultaneously, separating each effect by study tier prevents confusing real dental anaesthesia with unproven oral supplement claims."
+        ],
+        "tables": [
+          {
+            "caption": "Eugenol actions mapped by regulatory status, mechanism, and human evidence gap",
+            "headers": [
+              "Measured Action",
+              "Evidence Tier",
+              "Key Quantitative Finding",
+              "Real-World Implication"
+            ],
+            "rows": [
+              [
+                "Topical numbing (local anaesthesia)",
+                "Regulator-recognised",
+                "1–5% oromucosal use (EMA); 100+ years in ZOE dental cement",
+                "Valid basis for provisional adult toothache comfort"
+              ],
+              [
+                "Radical scavenging (antioxidant)",
+                "In-vitro chemistry",
+                "Clove bud oil ABTS IC₅₀ 5.00 µL/mL; DPPH IC₅₀ 12.30 µL/mL",
+                "Bench chemistry marker — not proven systemic human benefit"
+              ],
+              [
+                "Anti-inflammatory mediation (low dose)",
+                "Cell / lab studies",
+                "Inhibits nitric oxide & myeloperoxidase markers in vitro",
+                "Early mechanistic signal requiring clinical study"
+              ],
+              [
+                "Pro-oxidant cellular stress (high dose)",
+                "Toxicology / lab",
+                "DNA damage in normal cells at high assay concentrations",
+                "Refutes 'more oil equals better health' assumptions"
+              ],
+              [
+                "α-Glucosidase & AGE inhibition",
+                "In-vitro & animal",
+                "α-Glucosidase IC₅₀ ≈ 5 µL/mL (4.99 µL/mL reported)",
+                "Not a human treatment; watch additive hypoglycaemia with diabetes meds"
+              ],
+              [
+                "Antimicrobial vs MDR strains",
+                "In-vitro screening",
+                "2024 review vs E. coli, P. aeruginosa & S. aureus plates",
+                "Laboratory hygiene interest only — not personal infection treatment"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -1891,33 +2324,66 @@
         "tocLabel": "Why more is not more benefit",
         "heading": "Why \"More Clove\" Is Not \"More Benefit\"",
         "paragraphs": [
-          "Eugenol's effects curve rather than climb: low dose — antioxidant, anti-inflammatory, gentle topical numbing; high oral dose — stomach irritation documented in animal studies, and in serious overdoses, liver and kidney injury, seizures, and coma; high topical dose — gum burns and chemical irritation, the most common self-inflicted clove mistake, which is why our toothache guide insists on dilution: Clove oil for toothache.",
-          "There is no approved \"eugenol health dose.\" The regulator-approved uses (EMA) are narrow: minor mouth/throat inflammation (about 1–5% oil concentration for mouth use) and provisional toothache relief. Everything broader sits in the \"promising lab finding\" stage, and our full research review covers the detail."
-        ]
+          "Eugenol follows a classic biphasic curve rather than a straight line upward: trace dietary quantities and 1–5% diluted topical applications stay within established safety margins, whereas concentrated or repeated oral exposure crosses rapidly into organ toxicity.",
+          "There is no approved \"eugenol daily health dose.\" Keep therapeutic expectations strictly inside EMA's narrow temporary mouth and dental boundaries."
+        ],
+        "lists": [
+          {
+            "title": "Dose-Response Gradient Across Exposures",
+            "style": "bullets",
+            "items": [
+              {
+                "label": "Culinary & low-dose topical (1–2%)",
+                "detail": "GRAS food baseline in cooking; gentle temporary mucosal numbing when diluted in carrier oil."
+              },
+              {
+                "label": "Undiluted topical contact",
+                "detail": "Local chemical burn, gum tissue irritation, and contact sensitivity — especially in people allergic to cinnamon or Peru balsam."
+              },
+              {
+                "label": "High oral / swallowed oil dose",
+                "detail": "Gastric irritation in animal models and documented liver injury, kidney injury, seizures, and coma in human poisoning case reports."
+              }
+            ]
+          }
+        ],
+        "productBridge": {
+          "eyebrow": "Explore Related Cluster Guides",
+          "title": "See practical dilution limits and the full clove evidence dossier",
+          "body": "Move from eugenol chemistry directly to safe home dilution math or read our complete 4-tier evidence breakdown.",
+          "primaryLink": {
+            "label": "How to Use Clove Safely",
+            "href": "/journal/plants-and-practice/using-clove-safely/"
+          },
+          "secondaryLink": {
+            "label": "Clove Research Evidence",
+            "href": "/journal/plants-and-practice/clove-research-evidence/"
+          }
+        }
       }
     ],
     "faqHeading": "Frequently Asked Questions",
     "faq": [
       {
         "question": "Is eugenol safe?",
-        "answer": "In culinary amounts and in the diluted topical uses above, generally yes — clove bud and clove oil hold GRAS status as food additives in the US. The danger zone is concentrated, swallowed, or high-dose repeated use."
+        "answer": "In culinary spice quantities and properly diluted topical use (1–5%), generally yes — clove bud and oil carry US GRAS food-additive status. Risk comes from concentrated, swallowed, or repeated high-dose exposure."
       },
       {
         "question": "What are common eugenol side effects?",
-        "answer": "Local irritation of gums and skin, allergic reactions in people sensitive to related plants (clove, cinnamon, eucalyptus), and stomach upset with significant oral doses."
+        "answer": "Gum or skin irritation, contact allergic reactions in individuals sensitive to clove, cinnamon, or eucalyptus, and stomach upset if taken orally in significant amounts."
       },
       {
         "question": "Can eugenol interact with medications?",
-        "answer": "The main documented concern is with diabetes medication (possible low blood sugar) and, more cautiously, with blood thinners. Check with a doctor before taking regular clove or eugenol supplements. The full who-should-ask-first list is in How to use clove at home."
+        "answer": "The main documented caution is with diabetes medications (additive low blood sugar risk) and cautiously with blood thinners. Consult a physician before taking regular clove or eugenol supplements."
       },
       {
         "question": "Is eugenol the same as clove?",
-        "answer": "Clove contains eugenol plus smaller amounts of other compounds. Clove oil is roughly 60–95% eugenol, so the two are close but not identical."
+        "answer": "No. Whole clove buds contain eugenol alongside eugenol acetate, beta-caryophyllene, tannins, and structural plant matter; distilled clove essential oil is typically 60–95% eugenol."
       }
     ],
     "provenance": {
-      "verifiedFact": "Eugenol is a phenolic compound comprising 60–95% of clove oil. GC-MS profiles show ~46.8% eugenol, 26.7% eugenol acetate, 21.8% caryophyllene in clove bud oil. Regulator-recognised topical anaesthesia (EMA, German Commission E). Lab assays show antioxidant activity (ABTS IC₅₀ 5.00 µL/mL, DPPH IC₅₀ 12.30 µL/mL), α-glucosidase inhibition (IC₅₀ ≈ 5 µL/mL), pro-oxidant DNA damage at high concentrations, antimicrobial activity vs MDR organisms in vitro.",
-      "attributedTradition": "Eugenol-containing plants (clove, cinnamon, bay leaf, nutmeg) used traditionally for toothache, digestive comfort, and antimicrobial purposes.",
+      "verifiedFact": "Eugenol is a phenolic compound comprising 60–95% of clove oil. GC-MS profiles show ~46.8% eugenol, 26.7% eugenol acetate, 21.8% caryophyllene in clove bud oil. Regulator-recognised topical anaesthesia (EMA, German Commission E). Lab assays show antioxidant activity (ABTS IC₅₀ 5.00 µL/mL, DPPH IC₅₀ 12.30 µL/mL), α-glucosidase inhibition (IC₅₀ ≈ 5 µL/mL), pro-oxidant DNA damage at high concentrations, and antimicrobial activity vs MDR organisms in vitro.",
+      "attributedTradition": "Eugenol-containing plants (clove, cinnamon, bay leaf, nutmeg) used traditionally for toothache, digestive comfort, and oral care.",
       "withheldOutcome": "No approved \"eugenol health dose\" exists. Antioxidant, anti-inflammatory, blood-sugar, and antimicrobial findings are from lab/animal studies only and do not establish human treatment efficacy. High-dose pro-oxidant effects in lab systems caution against \"more is better\" assumptions."
     },
     "sourceArchive": [
@@ -1987,7 +2453,7 @@
     ],
     "seo": {
       "title": "Eugenol Explained: Mechanisms, Dose Curve & Safety",
-      "description": "What eugenol is, where it is found, its lab findings (antioxidant, anti-inflammatory, antimicrobial, antidiabetic mechanisms), its pro-oxidant dose caveat, and why more is not safer.",
+      "description": "What eugenol is, natural food sources, its lab findings (antioxidant, α-glucosidase, antimicrobial), pro-oxidant dose caveats, and safety boundaries.",
       "keywords": [
         "eugenol",
         "eugenol mechanism",
@@ -2001,6 +2467,7 @@
   {
     "author": "OPAR Editorial Desk",
     "publishedDate": "2026-11-30",
+    "updatedDate": "2026-11-30",
     "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
     "desk": "plants-and-practice",
     "deskLabel": "Plants & practice",
@@ -2009,12 +2476,17 @@
     "slug": "using-clove-safely",
     "title": "How to Use Clove at Home: Practical Guide and Safety",
     "kicker": "Plants & practice · Safety & Dilution Reference",
-    "deck": "In the kitchen, clove is safe and flexible — a pinch of whole or ground clove in savoury and sweet dishes, a clove in tea, a slow-brewed clove infusion. The concentrated forms (clove oil, high-dose supplements) are where care is needed: dilute any oil before topical use, keep it away from children's mouths, and talk to a doctor before taking regular clove supplements if you take diabetes or blood-thinning medication, or if you are pregnant.",
-    "readingMinutes": 5,
+    "deck": "In the kitchen, whole or ground clove is safe and flexible — a few buds in stews, spice blends, or tea sit inside GRAS culinary baselines. Concentrated clove oil and supplement capsules require precision: always dilute oils before topical contact, keep oil off children's gums, and check medication interactions first.",
+    "readingMinutes": 6,
+    "showToc": true,
+    "editorialNotice": {
+      "eyebrow": "Home Safety Reference · Dilution & Toxicology Guardrails",
+      "body": "No daily supplement health dose is established for clove oil capsules. Keep essential oils stored out of children's reach and treat accidental swallowing of undiluted clove oil as a potential medical emergency."
+    },
     "quickAnswer": {
       "eyebrow": "At a Glance · AEO Direct Summary",
       "heading": "How do I use clove at home, and what is safe?",
-      "summary": "Culinary clove is safe by default (GRAS status). For clove oil: always dilute — 1 drop per 1 tsp carrier oil (≈1–2%, within EMA 1–5% range) for gum use; never on children's gums; do not swallow. Supplements: no established health dose; talk to a doctor if on diabetes meds, blood thinners, pregnant, or before surgery. Overdose signs: stomach irritation, serious cases liver/kidney injury, seizures, coma — treat swallowed undiluted oil as potential poisoning.",
+      "summary": "Culinary clove is safe by default (GRAS status). For topical oil: mix 1 drop per 1 tsp carrier oil (≈1–2%, within EMA's 1–5% range), keep away from children's mouths, and do not swallow. Supplements carry no proven daily dose and warrant medical review alongside diabetes drugs, blood thinners, pregnancy, or surgery.",
       "points": [
         {
           "label": "Culinary use",
@@ -2030,14 +2502,14 @@
         },
         {
           "label": "Overdose",
-          "value": "Swallowed undiluted oil = potential poisoning (stomach irritation → liver/kidney injury, seizures, coma)"
+          "value": "Swallowed undiluted oil = potential poisoning (stomach irritation → liver/kidney injury, seizures)"
         }
       ]
     },
     "relatedProduct": {
-      "label": "Explore Clove Products",
-      "href": "/shop/herbal-botanicals/",
-      "note": "OPAR's catalogued clove preview with label specifications and batch COA status."
+      "eyebrow": "Future Catalogue Scope · Educational First",
+      "label": "Clove Sourcing Queued · Stage 2",
+      "note": "OPAR has not yet added culinary clove buds or tested essential oils to the shop. Safe dilution and interaction baselines are published ahead of Stage 2 intake."
     },
     "sections": [
       {
@@ -2045,11 +2517,27 @@
         "tocLabel": "Is clove safe to cook with",
         "heading": "Is Clove Safe to Cook With?",
         "paragraphs": [
-          "Yes — this is the low-risk use. The doses in food are tiny, and culinary use is the \"safe by default\" zone.",
-          "• Whole cloves add a deep, warm note to curries, stews, rice dishes, mulled beverages, and baked goods. A few per pot is plenty; they are strong.",
-          "• Ground clove goes in spice blends (including some garam masalas and pumpkin-pie spice). Start with a quarter teaspoon or less per dish and adjust.",
-          "• Clove tea: steep 2–3 whole cloves in hot water for 5–10 minutes. A traditional digestive warm drink.",
-          "Culinary use of clove bud and clove oil holds GRAS status (Generally Recognised As Safe) as a food additive in the US, which is a useful anchor: the amounts in normal cooking are the \"safe by default\" zone."
+          "Yes — kitchen cooking is the low-risk, safe-by-default zone. Culinary clove bud and clove oil carry GRAS (Generally Recognised As Safe) food-additive status in the United States because normal recipe amounts deliver tiny, well-tolerated fractions of eugenol."
+        ],
+        "lists": [
+          {
+            "title": "Everyday Culinary Preparations",
+            "style": "bullets",
+            "items": [
+              {
+                "label": "Whole dried cloves",
+                "detail": "Add a deep, warm aromatic note to curries, rice pilafs, broths, stews, and poached fruit — two to four buds per pot is ample."
+              },
+              {
+                "label": "Ground clove",
+                "detail": "Used in spice blends such as garam masala and baked goods; begin with 1/8 to 1/4 teaspoon per full recipe."
+              },
+              {
+                "label": "Whole-bud clove tea",
+                "detail": "Steep 2–3 whole cloves in hot water for 5–10 minutes for a gentle aromatic infusion without essential-oil concentration."
+              }
+            ]
+          }
         ]
       },
       {
@@ -2057,23 +2545,94 @@
         "tocLabel": "Using clove oil topically",
         "heading": "Using Clove Oil Topically (the Medium-Risk Use)",
         "paragraphs": [
-          "Clove oil is the concentrated form, and its strength is also its hazard. The rule is: always dilute, always short-term, always on the outside, never for children's gums.",
-          "A practical starting dilution for gum use (matching the ~1–5% concentrations the EMA refers to for minor mouth/throat inflammation): mix 1 drop of clove oil into about 1 teaspoon of a carrier oil (coconut, olive, or another mild oil). That is roughly a 1–2% dilution — in the approved range. Soak a cotton bud in the mixture and apply a small amount to the sore spot. Let it sit for a few minutes, then spit out any excess. Do not swallow. Repeat only if needed, and stop if the irritation gets worse or the underlying cause persists.",
-          "If you are using it for minor toothache, this is the provisional-relief step: comfort while you arrange dental care, not a fix. For the full dental-specific version of this: Clove oil for toothache.",
-          "For general skin use (some people apply diluted clove oil to minor aches or for scent), keep it well diluted (2% or less), test a small patch first, and avoid broken skin."
-        ]
+          "Distilled clove essential oil is roughly 60–95% eugenol, so its potency is also its irritation risk. Always follow three rules: dilute into a mild carrier oil, apply externally or briefly to adult oral spots only, and never place it on a child's gums.",
+          "For minor adult tooth discomfort, dilute 1 drop of clove oil into 1 teaspoon (~5 mL) of coconut or olive oil (≈1–2%, sitting comfortably inside the EMA's 1–5% range), dab with a cotton bud for a few minutes, and spit out any residue. For general skin scent or muscle rub, stay at or below 2%, patch-test first, and avoid broken skin."
+        ],
+        "tables": [
+          {
+            "caption": "Practical home dilution reference across culinary, oral-gum, and topical skin applications",
+            "headers": [
+              "Use Context",
+              "Preparation / Dilution Ratio",
+              "Target Concentration",
+              "Safety Rule"
+            ],
+            "rows": [
+              [
+                "Kitchen cooking & tea",
+                "2–3 whole buds or ≤1/4 tsp ground per dish",
+                "Culinary trace (GRAS)",
+                "Safe by default for healthy adults"
+              ],
+              [
+                "Adult gum / toothache comfort",
+                "1 drop clove oil + 1 tsp (~5 mL) carrier oil",
+                "≈1–2% (EMA 1–5% range)",
+                "Short-term cotton-bud dab; spit excess; never swallow"
+              ],
+              [
+                "Adult topical skin patch",
+                "≤1–2 drops per 1 tsp carrier oil",
+                "≤2% dilution",
+                "Patch-test inner arm 24h; avoid broken skin"
+              ],
+              [
+                "Infants & young children",
+                "Do not apply clove essential oil",
+                "0% (contraindicated)",
+                "Severe burn and accidental ingestion poisoning risk"
+              ]
+            ]
+          }
+        ],
+        "productBridge": {
+          "eyebrow": "Dental Cross-Reference",
+          "title": "Need dental red-flag guidance alongside dilution math?",
+          "body": "Read our dedicated toothache checklist covering abscess warning signs, temporary duration limits, and why clove oil never replaces clinical care.",
+          "primaryLink": {
+            "label": "Clove Oil for Toothache",
+            "href": "/journal/plants-and-practice/clove-oil-toothache/"
+          },
+          "secondaryLink": {
+            "label": "Clove Complete Guide",
+            "href": "/journal/plants-and-practice/clove-complete-guide/"
+          }
+        }
       },
       {
         "id": "sec-supplements",
         "tocLabel": "Supplement cautions",
         "heading": "Supplement Doses (the High-Attention Use)",
         "paragraphs": [
-          "Regular clove capsules or \"clove extract\" supplements are a different, less understood category. There is no established health dose, and the evidence for benefits in healthy people is weak. The safety cautions are the important part:",
-          "• Diabetes medication: animal studies suggest eugenol may lower blood sugar; combined with glucose-lowering drugs this can push it too low. Check with a doctor first.",
-          "• Blood thinners / anticoagulants: some traditional use and early evidence suggest a blood-thinning effect; check with a doctor before combining.",
-          "• Pregnancy and breastfeeding: culinary amounts are fine; supplements or concentrated oil should be discussed with a midwife or doctor.",
-          "• Before surgery: stop any herbal supplements a week ahead and tell your surgical team, as eugenol's effects are not fully mapped around anaesthesia.",
-          "• Known sensitivity to clove, cinnamon, or eucalyptus: avoid concentrated oil and supplements; these plants share compounds that trigger skin reactions in sensitive people."
+          "Concentrated clove oil capsules and standardized extracts sit outside ordinary food safety baselines. Because human RCT proof in healthy adults is lacking and eugenol interacts with metabolic and clotting pathways, review these medical cautions before considering concentrated supplements:"
+        ],
+        "lists": [
+          {
+            "title": "Who Must Check With a Clinician First",
+            "style": "bullets",
+            "items": [
+              {
+                "label": "Diabetes medication users",
+                "detail": "Animal studies suggest eugenol may lower blood sugar; combining extracts with glucose-lowering drugs can push blood glucose too low."
+              },
+              {
+                "label": "Blood thinners / anticoagulants",
+                "detail": "Early antiplatelet signals warrant physician review before combining clove supplements with warfarin, aspirin, or direct anticoagulants."
+              },
+              {
+                "label": "Pregnancy & breastfeeding",
+                "detail": "Ordinary kitchen seasoning is fine; concentrated clove oil or oral supplements should be avoided unless cleared by a doctor or midwife."
+              },
+              {
+                "label": "Upcoming surgery",
+                "detail": "Stop concentrated botanical supplements at least 1 week before scheduled surgery and notify your anaesthesia team."
+              },
+              {
+                "label": "Plant allergies (clove, cinnamon, eucalyptus)",
+                "detail": "Avoid concentrated oil and extracts if sensitive to related Myrtaceae or eugenol-containing spices."
+              }
+            ]
+          }
         ]
       },
       {
@@ -2081,7 +2640,18 @@
         "tocLabel": "Overdose signs",
         "heading": "What Overdose of Clove Oil Looks Like",
         "paragraphs": [
-          "Concentrated clove oil or eugenol swallowed in large amounts is the main real risk, especially in children. Documented high-dose effects include stomach irritation, and in serious overdoses, liver and kidney injury, seizures, and coma. If someone (especially a child) swallows a meaningful amount of undiluted clove oil, treat it as a potential poisoning and contact a poison information service or seek medical help."
+          "Accidental ingestion of undiluted clove essential oil — especially by young children — is the primary acute hazard. High oral doses cause severe stomach pain, throat burning, nausea, and in serious poisonings liver injury, kidney injury, metabolic acidosis, seizures, and coma."
+        ],
+        "callout": {
+          "eyebrow": "Poisoning Response",
+          "title": "Treat swallowed undiluted clove oil as an urgent medical event",
+          "text": "Do not wait for symptoms to worsen if someone (especially a child) swallows undiluted clove essential oil. Contact your national poison control service or emergency medical care immediately with the bottle in hand."
+        },
+        "links": [
+          {
+            "label": "Read Eugenol Dose-Response Curves",
+            "href": "/journal/plants-and-practice/eugenol-explained/"
+          }
         ]
       },
       {
@@ -2091,13 +2661,13 @@
         "lists": [
           {
             "title": "Quick reference",
-            "style": "bullets",
+            "style": "checklist",
             "items": [
-              "Kitchen clove: safe, use freely in cooking.",
-              "Diluted clove oil, topical, adult: generally safe in short courses at 1–5% dilution.",
-              "Undiluted clove oil, swallowed: unsafe.",
-              "Clove oil on a child's gums: do not do it — use children's remedies or a dentist.",
-              "Regular clove supplements: talk to a doctor, particularly with diabetes or blood-thinning medication, pregnancy, or upcoming surgery."
+              "Kitchen clove: safe — use freely in normal culinary seasoning and tea.",
+              "Diluted clove oil, topical, adult: generally safe in short courses at 1–2% dilution (inside EMA 1–5% range).",
+              "Undiluted clove oil, swallowed: unsafe — treat accidental ingestion as potential poisoning.",
+              "Clove oil on a child's gums: never use — choose paediatric dental care instead.",
+              "Regular clove supplements: consult a clinician if taking diabetes or blood-thinning meds, pregnant, or pre-surgery."
             ]
           }
         ]
@@ -2107,25 +2677,25 @@
     "faq": [
       {
         "question": "What is a safe clove dosage?",
-        "answer": "In food, a few whole cloves or a small amount of ground clove per dish is the well-understood zone. There is no established health dose for concentrated clove oil or supplements; the dilution rules in this article are the practical reference."
+        "answer": "In food, a few whole cloves or a small pinch of ground spice per dish is safe by default. There is no established health dose for concentrated clove oil or supplements; follow the 1–2% carrier-oil dilution limits for brief adult topical use."
       },
       {
         "question": "Can I eat clove every day?",
-        "answer": "Culinary amounts, yes. Regular clove supplements or oil capsules are a different matter — talk to a doctor first, particularly with diabetes or blood-thinning medication, pregnancy, or upcoming surgery."
+        "answer": "In culinary food quantities, yes. Regular concentrated clove supplements or oil capsules are a separate risk category — speak with your doctor first, especially with diabetes or blood-thinning medication, pregnancy, or surgery."
       },
       {
         "question": "What does clove oil overdose look like?",
-        "answer": "Stomach irritation, and in serious high-dose cases, liver and kidney injury, seizures, and coma. Swallowed undiluted oil, especially in children, should be treated as a potential poisoning — contact a poison information service or seek medical help."
+        "answer": "Severe stomach irritation, throat burning, and in serious poisoning cases liver and kidney injury, seizures, and coma. Treat swallowed undiluted essential oil — especially in children — as an urgent medical poisoning emergency."
       },
       {
         "question": "How do I dilute clove oil?",
-        "answer": "For mouth or gum use: about 1 drop of clove oil per 1 teaspoon of carrier oil (roughly 1–2%, inside the 1–5% range the EMA references for minor mouth/throat inflammation). For general skin use, keep it at 2% or less and patch-test first."
+        "answer": "For brief adult mouth or gum comfort: mix 1 drop of clove oil into 1 teaspoon (~5 mL) of carrier oil (roughly 1–2%, inside the EMA 1–5% range). Keep general skin dilutions at or below 2% and patch-test first."
       }
     ],
     "provenance": {
       "verifiedFact": "Clove bud and clove oil hold GRAS status as food additives (US). EMA monograph defines 1–5% clove oil concentration for minor mouth/throat inflammation. Safe topical dilution: 1 drop per 1 tsp carrier oil ≈ 1–2%. High-dose oral eugenol toxicity: stomach irritation, liver/kidney injury, seizures, coma in serious overdoses (NCBI Bookshelf). Diabetes medication interaction risk from animal studies (Cleveland Clinic).",
       "attributedTradition": "Culinary use of clove as a spice is long-established across global cuisines. Traditional topical use for toothache and minor mouth discomfort recorded in multiple traditional systems.",
-      "withheldOutcome": "No established health dose for concentrated clove oil or supplements exists. Supplement benefit claims in healthy people are not supported by clinical trials. The dilution guidance is for provisional comfort only, not disease treatment. Overdose data is from toxicology case reports, not a therapeutic index."
+      "withheldOutcome": "No established health dose for concentrated clove oil or supplements exists. Supplement benefit claims in healthy people are not supported by clinical trials. Dilution guidance is for provisional comfort only, not disease treatment."
     },
     "sourceArchive": [
       {
@@ -2169,8 +2739,8 @@
       "Syzygium aromaticum review (PMC7072209)."
     ],
     "seo": {
-      "title": "How to Use Clove Safely: Dilution, Supplements & Overdose Signs",
-      "description": "Culinary use (safe by default), topical dilution rules for clove oil, supplement cautions (diabetes medication, blood thinners, pregnancy, surgery, allergies), and overdose signs.",
+      "title": "How to Use Clove Safely: Dilution & Overdose Guide",
+      "description": "Culinary GRAS baselines, safe 1–2% carrier-oil dilution rules for clove oil, medication and pregnancy cautions, and essential-oil overdose warning signs.",
       "keywords": [
         "how to use clove safely",
         "clove oil dilution",

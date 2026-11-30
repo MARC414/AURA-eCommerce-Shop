@@ -1841,9 +1841,91 @@ test('Flagship Ashwagandha guide renders inside Plants & practice with AEO/SEO s
   assert.ok(existsSync(new URL(`../public${guideRoute}index.html`, import.meta.url)), 'Generated flagship Ashwagandha guide HTML exists');
 });
 
+test('Clove botanical cluster removes orphan flat URLs, enforces unlinked sourcing scope, and achieves full Ashwagandha parity', () => {
+  const cloveSlugs = [
+    'clove-complete-guide',
+    'clove-research-evidence',
+    'clove-oil-toothache',
+    'eugenol-explained',
+    'using-clove-safely'
+  ];
 
+  const featuredPlantsEntries = journalEntries.filter(
+    e => e.desk === 'plants-and-practice' && e.featured === true
+  );
+  assert.deepEqual(
+    featuredPlantsEntries.map(e => e.slug),
+    ['ashwagandha-extracts-dosage-safety-guide'],
+    'Only the flagship Ashwagandha guide should be featured inside Plants & practice'
+  );
 
+  for (const slug of cloveSlugs) {
+    const entry = journalEntries.find(e => e.slug === slug);
+    assert.ok(entry, `Clove entry exists: ${slug}`);
+    assert.equal(entry.desk, 'plants-and-practice');
+    assert.equal(Boolean(entry.featured), false);
+    assert.equal(entry.showToc, true);
+    assert.ok((entry.seo?.title || '').length <= 60, `Clove SEO title <= 60 chars for ${slug}`);
+    assert.ok(!entry.relatedProduct?.href, `Clove ${slug} must not link to unready shop room`);
+    validateJournalEntry(entry);
 
+    // Orphan flat route deleted; canonical desk route exists
+    assert.equal(
+      existsSync(new URL(`../public/journal/${slug}/index.html`, import.meta.url)),
+      false,
+      `Orphan duplicate route public/journal/${slug}/index.html must not exist`
+    );
+    const canonicalRoute = journalEntryPath(entry);
+    assert.equal(canonicalRoute, `/journal/plants-and-practice/${slug}/`);
+    assert.ok(
+      existsSync(new URL(`../public${canonicalRoute}index.html`, import.meta.url)),
+      `Canonical Clove route must exist: public${canonicalRoute}index.html`
+    );
 
+    const html = renderJournalEntryPage(entry, journalEntries);
+    const articleHtml = html.match(/<article class="v2-finepress">[\s\S]*?<\/article>/)?.[0] || '';
+    const relationHtml = articleHtml.match(/<aside class="v2-journal-relation[\s\S]*?<\/aside>/)?.[0] || '';
+    const rawDocTitle = html.match(/<title>([\s\S]*?)<\/title>/)?.[1] || '';
+    const docTitle = rawDocTitle.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+    assert.ok(docTitle.length <= 60, `Rendered <title> <= 60 chars (${docTitle.length}) for ${slug}: "${docTitle}"`);
+    assert.match(articleHtml, /class="v2-journal-notice"/);
+    assert.match(articleHtml, /class="v2-journal-quick-answer"/);
+    assert.match(articleHtml, /class="v2-journal-toc"/);
+    assert.match(articleHtml, /class="v2-journal-list/);
+    assert.match(relationHtml, /class="v2-journal-relation v2-journal-relation--scope"/);
+    assert.match(relationHtml, /class="v2-journal-relation__status"/);
+    assert.doesNotMatch(relationHtml, /href="/, `${slug} sourcing scope must stay unlinked without any href`);
+    assert.doesNotMatch(articleHtml, /href="\/shop\/herbal-botanicals\/"/, `${slug} article must not link an unstocked Clove shop route`);
+    assert.doesNotMatch(articleHtml, /<p[^>]*>\s*[•●▪]/, `${slug} must use structured lists instead of raw inline bullet glyphs`);
+    assert.match(articleHtml, /class="(?:content-links|v2-journal-bridge__links)"[\s\S]*?href="\/journal\/plants-and-practice\//, `${slug} must link into the Clove cluster`);
+  }
 
+  // Hub links directly to all four spoken spokes
+  const hubEntry = journalEntries.find(e => e.slug === 'clove-complete-guide');
+  const hubHtml = renderJournalEntryPage(hubEntry, journalEntries);
+  for (const spokeSlug of cloveSlugs.filter(s => s !== 'clove-complete-guide')) {
+    assert.match(hubHtml, new RegExp(`href="/journal/plants-and-practice/${spokeSlug}/"`));
+  }
+});
+
+test('validateJournalEntry enforces Botanical Cluster Blueprint SEO, formatting, and editorial gates', () => {
+  const base = structuredClone(journalEntries.find(e => e.slug === 'clove-complete-guide'));
+  assert.ok(base);
+
+  const longSeo = structuredClone(base);
+  longSeo.seo.title = 'This Botanical Guide Title Is Deliberately Far Too Long For SERPs';
+  assert.throws(() => validateJournalEntry(longSeo), /exceeds 60 chars/);
+
+  const rawBullet = structuredClone(base);
+  rawBullet.sections[0].paragraphs.push('• Raw bullet inside prose paragraph');
+  assert.throws(() => validateJournalEntry(rawBullet), /raw inline bullet characters/);
+
+  const missingNotice = structuredClone(base);
+  delete missingNotice.editorialNotice;
+  assert.throws(() => validateJournalEntry(missingNotice), /editorialNotice/);
+
+  const missingQuickAnswer = structuredClone(base);
+  delete missingQuickAnswer.quickAnswer;
+  assert.throws(() => validateJournalEntry(missingQuickAnswer), /quickAnswer/);
+});
 

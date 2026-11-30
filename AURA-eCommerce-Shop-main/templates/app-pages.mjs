@@ -58,6 +58,40 @@ export function validateJournalEntry(entry) {
       }
     }
   }
+  const seoTitle = String(entry.seo?.title || entry.title || '').trim();
+  if (seoTitle.length > 60) {
+    throw new Error(`Journal entry ${entry.slug} SEO title exceeds 60 chars (${seoTitle.length}): "${seoTitle}".`);
+  }
+  const isBotanicalDossier = entry.desk === 'plants-and-practice'
+    && (Boolean(entry.sourceArchive?.length) || (entry.readingMinutes || 0) >= 5);
+  if (isBotanicalDossier) {
+    if (!entry.quickAnswer?.heading || !entry.quickAnswer?.summary) {
+      throw new Error(`Journal entry ${entry.slug} requires quickAnswer (heading and summary) for botanical guides.`);
+    }
+    if (!entry.editorialNotice?.body) {
+      throw new Error(`Journal entry ${entry.slug} requires editorialNotice for botanical guides.`);
+    }
+  }
+  if (entry.relatedProduct) {
+    if (!entry.relatedProduct.note) {
+      throw new Error(`Journal entry ${entry.slug} relatedProduct requires a note.`);
+    }
+    if (entry.relatedProduct.href && !entry.relatedProduct.href.startsWith('/')) {
+      throw new Error(`Journal entry ${entry.slug} relatedProduct.href must be a site-relative path.`);
+    }
+  }
+  for (const sec of entry.sections) {
+    for (const p of sec.paragraphs || []) {
+      if (/^\s*[•●▪]/.test(String(p))) {
+        throw new Error(`Journal entry ${entry.slug} uses raw inline bullet characters inside paragraphs; use structured lists[] instead.`);
+      }
+    }
+    for (const link of sec.links || []) {
+      if (!link?.href?.startsWith('/') || !link?.label) {
+        throw new Error(`Journal entry ${entry.slug} section link must have label and site-relative href.`);
+      }
+    }
+  }
   const text = [
     entry.title,
     entry.kicker,
@@ -574,6 +608,9 @@ export function renderJournalEntryPage(entry, allEntries = journal, shellOptions
         ${section.callout.title ? `<h3>${escapeHtml(section.callout.title)}</h3>` : ''}
         <p>${escapeHtml(section.callout.text)}</p>
       </aside>` : '';
+    const linksHtml = Array.isArray(section.links) && section.links.length
+      ? `<div class="content-links">${section.links.map(l => `<a class="text-link" href="${escapeHtml(l.href)}">${escapeHtml(l.label)} ${arrow}</a>`).join('')}</div>`
+      : '';
     const bridgeHtml = renderJournalBridge(section.productBridge);
 
     return `
@@ -584,6 +621,7 @@ export function renderJournalEntryPage(entry, allEntries = journal, shellOptions
       ${listsHtml}
       ${tablesHtml}
       ${calloutHtml}
+      ${linksHtml}
       ${bridgeHtml}
     </section>`;
   }).join('');
@@ -601,14 +639,21 @@ export function renderJournalEntryPage(entry, allEntries = journal, shellOptions
       </div>
     </section>` : '';
 
-  const relationHtml = entry.relatedProduct ? `
-    <aside class="v2-journal-relation" aria-label="Related house section">
+  const relationHtml = entry.relatedProduct ? (() => {
+    const hasLink = Boolean(entry.relatedProduct.href);
+    const eyebrow = entry.relatedProduct.eyebrow || (hasLink ? 'House Reference · Invitation only' : 'Future Catalogue Scope · Educational First');
+    const actionHtml = hasLink
+      ? `<a class="text-link" href="${escapeHtml(entry.relatedProduct.href)}">${escapeHtml(entry.relatedProduct.label)} ${arrow}</a>`
+      : (entry.relatedProduct.label ? `<span class="v2-journal-relation__status">${escapeHtml(entry.relatedProduct.label)}</span>` : '');
+    return `
+    <aside class="v2-journal-relation${hasLink ? '' : ' v2-journal-relation--scope'}" aria-label="${hasLink ? 'Related house section' : 'Botanical sourcing scope'}">
       <div>
-        <span class="eyebrow">House Reference · Invitation only</span>
+        <span class="eyebrow">${escapeHtml(eyebrow)}</span>
         <p>${escapeHtml(entry.relatedProduct.note)}</p>
       </div>
-      <a class="text-link" href="${escapeHtml(entry.relatedProduct.href)}">${escapeHtml(entry.relatedProduct.label)} ${arrow}</a>
-    </aside>` : '';
+      ${actionHtml}
+    </aside>`;
+  })() : '';
 
   const totalSourceCount = Array.isArray(entry.sourceArchive)
     ? entry.sourceArchive.reduce((sum, group) => sum + (group.items ? group.items.length : 0), 0)
