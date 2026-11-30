@@ -1,0 +1,228 @@
+{
+  "product": {
+    "brand": "OPAR",
+    "name": "NABAT",
+    "arabicName": "نبات",
+    "subtitle": "HANDMADE BOTANICAL OIL",
+    "bengaliSubtitle": "প্রাকৃতিক ভেষজ তেলের মিশ্রণ",
+    "volume": "15 mL · 0.50 fl oz",
+    "vesselSpec": "15 mL UV Amber Euro-Dropper Glass Bottle · Matte Black Pipette Collar",
+    "labelFinishSpec": "Oil-Resistant Matte Textured BOPP or Matte Varnished Cotton-Touch Stock (100% essential-oil & grease resistant)",
+    "dielineMm": {
+      "totalWidth": 88,
+      "totalHeight": 38,
+      "bleed": 2,
+      "leftWingWidth": 26,
+      "frontFaceWidth": 36,
+      "rightWingWidth": 26,
+      "cornerRadius": 1.5
+    }
+  },
+  "taglines": [
+    {
+      "id": "ritual",
+      "label": "Recommended · Bottle Signature",
+      "text": "Thirteen botanicals, steeped slowly for body, breath, and daily ritual."
+    },
+    {
+      "id": "heritage",
+      "label": "Founder Draft · Heritage Line",
+      "text": "Rooted in Nature, Inspired by Tradition."
+    },
+    {
+      "id": "concise",
+      "label": "Ultra-Compact · Minimal 15 mL",
+      "text": "Small-batch infusion of thirteen whole herbs and spice oils."
+    }
+  ],
+  "palette": [
+    {
+      "role": "Moss Nocturne Ground",
+      "usage": "Dark Label Background (60%) · Backside Print Sheet",
+      "hex": "#2F332B",
+      "rgb": "47, 51, 43",
+      "cmyk": "C62 M48 Y65 K65",
+      "pantone": "Pantone 4485 U / 5743 C"
+    },
+    {
+      "role": "Warm Cotton Paper",
+      "usage": "White Label Background (60%) · Folded Leaflet Paper Stock",
+      "hex": "#F4F2EE",
+      "rgb": "244, 242, 238",
+      "cmyk": "C3 M3 Y5 K0",
+      "pantone": "Warm Gray 1 U (Natural Cotton)"
+    },
+    {
+      "role": "Antique Brass Gold",
+      "usage": "Foil Emblem, Arabic Calligraphy (نبات) & Fine Rules on Dark",
+      "hex": "#C5AD70",
+      "rgb": "197, 173, 112",
+      "cmyk": "C22 M29 Y64 K4 (or Kurz Luxor 352 Matte Gold Foil)",
+      "pantone": "Pantone 872 U Metallic / 4515 C"
+    },
+    {
+      "role": "Sage Mist",
+      "usage": "Ingredient Percentages & Subtle Copy on Dark Moss Label",
+      "hex": "#D0D3C4",
+      "rgb": "208, 211, 196",
+      "cmyk": "C17 M11 Y22 K2",
+      "pantone": "Pantone 7535 U"
+    },
+    {
+      "role": "Herbarium Olive Accent",
+      "usage": "Primary Subtitle & Section Rules on White Warm Paper Label",
+      "hex": "#55632A",
+      "rgb": "85, 99, 42",
+      "cmyk": "C58 M34 Y89 K31",
+      "pantone": "Pantone 575 U"
+    },
+    {
+      "role": "Deep Botanical Ink",
+      "usage": "Leaflet Body Text, Ingredient Ink & Rules on White Label",
+      "hex": "#43463F",
+      "rgb": "67, 70, 63",
+      "cmyk": "C56 M46 Y57 K42",
+      "pantone": "Pantone 447 U"
+    }
+  ],
+  "typography": [
+    {
+      "role": "Brand Lockup & Product Name (OPAR / NABAT)",
+      "font": "Cormorant Garamond",
+      "weight": "400 Regular / 600 SemiBold",
+      "labelSizePt": "OPAR 6.5 pt (+0.18em tracking) · NABAT 14.5 pt",
+      "leafletSizePt": "Title 18 pt · Section Headings 12.5 pt"
+    },
+    {
+      "role": "Arabic Product Script (نبات)",
+      "font": "Amiri / Noto Naskh Arabic",
+      "weight": "400 Regular",
+      "labelSizePt": "10.5 pt centered directly beneath NABAT",
+      "leafletSizePt": "12 pt paired beside NABAT cover mark"
+    },
+    {
+      "role": "English Labels, Tagline & Tabular Metrics",
+      "font": "Manrope",
+      "weight": "500 Medium / 600 SemiBold",
+      "labelSizePt": "5.2 pt – 6 pt (tabular-nums for percentages & 15 mL)",
+      "leafletSizePt": "8.5 pt body / 7.5 pt captions & safety notes"
+    },
+    {
+      "role": "Bengali Ingredient & Leaflet Body",
+      "font": "Noto Serif Bengali + Hind Siliguri",
+      "weight": "400 Regular / 600 SemiBold",
+      "labelSizePt": "5 pt – 5.5 pt crisp sans (Hind Siliguri) on wing",
+      "leafletSizePt": "9.5 pt headings / 8.2 pt dosage tables & usage prose"
+    }
+  ],
+  "ingredients": [
+    { "order": 1, "bn": "এলাচ", "en": "Cardamom", "pct": "10%", "pctBn": "১০%" },
+    { "order": 2, "bn": "লবঙ্গ তেল", "en": "Clove Oil", "pct": "15%", "pctBn": "১৫%" },
+    { "order": 3, "bn": "দারচিনি", "en": "Cinnamon", "pct": "10%", "pctBn": "১০%" },
+    { "order": 4, "bn": "জাইতুন", "en": "Olive", "pct": "5%", "pctBn": "৫%" },
+    { "order": 5, "bn": "নিম", "en": "Neem", "pct": "10%", "pctBn": "১০%" },
+    { "order": 6, "bn": "আদা", "en": "Ginger", "pct": "2%", "pctBn": "২%" },
+    { "order": 7, "bn": "ডালিম", "en": "Pomegranate", "pct": "5%", "pctBn": "৫%" },
+    { "order": 8, "bn": "কালোজিরা", "en": "Black Seed", "pct": "3%", "pctBn": "৩%" },
+    { "order": 9, "bn": "পুদিনা পাতা", "en": "Mint Leaves", "pct": "5%", "pctBn": "৫%" },
+    { "order": 10, "bn": "বাসক", "en": "Vasaka", "pct": "8%", "pctBn": "৮%" },
+    { "order": 11, "bn": "তুলসি পাতা", "en": "Holy Basil Leaves", "pct": "6%", "pctBn": "৬%" },
+    { "order": 12, "bn": "তিশি", "en": "Flaxseed", "pct": "6%", "pctBn": "৬%" },
+    { "order": 13, "bn": "গোল মরিচ", "en": "Black Pepper", "pct": "15%", "pctBn": "১৫%" }
+  ],
+  "leafletSections": [
+    {
+      "id": "pain",
+      "group": "topical",
+      "index": "01",
+      "titleBn": "ব্যথা ও অস্থিসন্ধির যত্ন",
+      "titleEn": "Body, Joint & Bone Discomfort",
+      "scopeBn": "শরীরের বিভিন্ন ধরনের ব্যথা, যেমন বাতের ব্যথা, হাড়ের ক্ষয়জনিত ব্যথা ও ক্যালসিয়ামের ঘাটতিজনিত সমস্যা ইত্যাদি।",
+      "protocolLabelBn": "প্রস্তাবিত সেবনবিধি",
+      "protocolBn": "৪ ফোঁটা করে সকালে ও রাতে ভরা পেটে ৫–৬ মাস।",
+      "extraNoteBn": "বিঃদ্রঃ ব্যথার পরিমাণ বেশি থাকলে সেবনের পাশাপাশি ৭–১০ দিন বাহ্যিকভাবে ব্যবহার এবং ব্যবহারের পর সম্ভব হলে গরম সেঁক দেওয়ার প্রস্তাব রয়েছে।",
+      "cautionBn": null
+    },
+    {
+      "id": "cough",
+      "group": "respiratory",
+      "index": "02",
+      "titleBn": "কাশি ও শ্বাসকষ্ট",
+      "titleEn": "Cough & Respiratory Ritual",
+      "scopeBn": "প্রাপ্তবয়স্কদের জন্য প্রস্তাবিত সেবনের সময়কাল ১ মাস, ভরা পেটে।",
+      "protocolLabelBn": "প্রস্তাবিত সেবনমাত্রা (বয়সভিত্তিক)",
+      "protocolBn": "NABAT হারবাল অয়েল সেবনের ৩০ মিনিট পর্যন্ত পানি পান করা যাবে না। ৩০ মিনিট পর ১ গ্লাস কুসুম গরম পানি অথবা চিনি ছাড়া রং চা পান করার নির্দেশনা রয়েছে।",
+      "table": {
+        "headersBn": ["বয়স", "পরিমাণ", "সেবনের সময়"],
+        "rowsBn": [
+          ["১–৫ বছর", "২ ফোঁটা", "রাতে"],
+          ["৫–১০ বছর", "৩–৪ ফোঁটা", "রাতে"],
+          ["১০–১৫ বছর", "৪–৫ ফোঁটা", "সকালে ও রাতে"],
+          ["১৫ বছরের ঊর্ধ্বে", "৫–৬ ফোঁটা", "সকালে ও রাতে"]
+        ]
+      },
+      "cautionBn": "শিশুদের (১–৫ বছর ও তদূর্ধ্ব) ক্ষেত্রে লবঙ্গ তেল (১৫%), দারচিনি (১০%) ও নিম (১০%) সমৃদ্ধ মিশ্রণ অভ্যন্তরীণ সেবনের পূর্বে নিবন্ধিত চিকিৎসক বা হেকিম/কবিরাজের পরামর্শ গ্রহণ বাধ্যতামূলক।"
+    },
+    {
+      "id": "sinus",
+      "group": "respiratory",
+      "index": "03",
+      "titleBn": "সাইনোসাইটিস ও নাকের সমস্যা",
+      "titleEn": "Sinusitis & Nasal Draft Notes",
+      "scopeBn": "মাইগ্রেনের মাথাব্যথা, নাকের পলিপাস, নাক ডাকা, বারবার হাঁচি, নাক দিয়ে পানি পড়া এবং নাক বন্ধ হয়ে যাওয়া।",
+      "protocolLabelBn": "প্রস্তাবিত ব্যবহারবিধি (মূল খসড়া)",
+      "protocolBn": "মূল লিফলেটে কটনবাডের তুলার অংশ তেলে ভিজিয়ে প্রথম ১০ দিন প্রতিদিন, তারপর এক দিন পরপর ২–৩ মাস শুধু রাতে ব্যবহারের কথা উল্লেখ রয়েছে। নাক ডাকার ক্ষেত্রে ৪ মাস ব্যবহারের কথা বলা হয়েছে।",
+      "cautionBn": "যাচাই ও নিরাপত্তা সতর্কতা: তবে নাকের ভেতরে এই তেল ব্যবহারের নিরাপত্তা যাচাই করা প্রয়োজন। বিশেষজ্ঞের অনুমোদন ছাড়া নাকের ভেতরে ব্যবহার করা উচিত নয়।"
+    },
+    {
+      "id": "dental",
+      "group": "oral",
+      "index": "04",
+      "titleBn": "দাঁতের সমস্যা",
+      "titleEn": "Tooth & Gum Sensitivity",
+      "scopeBn": "দাঁতের ব্যথা, দাঁত শিরশির করা এবং মাড়ি থেকে রক্ত পড়া।",
+      "protocolLabelBn": "প্রস্তাবিত ব্যবহারবিধি (মূল খসড়া)",
+      "protocolBn": "২ ফোঁটা তেল জিহ্বার মাধ্যমে দাঁতের গোড়ায় লাগিয়ে ৫ মিনিট মুখের ভেতর রাখার এবং পরবর্তীতে গিলে ফেলা। ব্যবহারের সময়কাল ২০–২৫ দিন।",
+      "cautionBn": "যাচাই ও নিরাপত্তা সতর্কতা: মুখের ভেতরে ব্যবহার ও গিলে ফেলার নিরাপত্তা এবং এন্টিসেপটিক হিসেবে কার্যকারিতা যাচাই সাপেক্ষে এই নির্দেশনা চূড়ান্ত করতে হবে।"
+    },
+    {
+      "id": "dandruff",
+      "group": "topical",
+      "index": "05",
+      "titleBn": "খুশকি ও কৃমির সমস্যা",
+      "titleEn": "Dandruff & Parasite Notes",
+      "scopeBn": "খুশকি ও কৃমিজনিত সমস্যায় মূল খসড়ায় উল্লিখিত নির্দেশনা।",
+      "protocolLabelBn": "প্রস্তাবিত সেবনবিধি (মূল খসড়া)",
+      "protocolBn": "২–৪ ফোঁটা করে দুই বেলা ভরা পেটে ৫–৬ মাস। মূল লিফলেটে সেবনের পর ৩০ মিনিট পর্যন্ত কোনো খাবার বা পানি গ্রহণ না করার নির্দেশনা রয়েছে।",
+      "cautionBn": "যাচাই ও নিরাপত্তা সতর্কতা: খুশকি ও কৃমি পৃথক ধরনের সমস্যা হওয়ায় উভয় ক্ষেত্রে একই সেবনবিধির কার্যকারিতা যাচাই প্রয়োজন।"
+    },
+    {
+      "id": "smoking",
+      "group": "respiratory",
+      "index": "06",
+      "titleBn": "ধূমপান ও ধুলাবালিজনিত সমস্যা",
+      "titleEn": "Smoke & Dust Exposure",
+      "scopeBn": "যাঁরা ধূমপানে অভ্যস্ত অথবা নিয়মিত ধুলাবালির সংস্পর্শে থাকেন।",
+      "protocolLabelBn": "প্রস্তাবিত সেবনবিধি (মূল খসড়া)",
+      "protocolBn": "যাঁরা ধূমপানে অভ্যস্ত অথবা নিয়মিত ধুলাবালির সংস্পর্শে থাকেন, তাঁদের জন্য প্রতিদিন রাতে ভরা পেটে ৪–৫ ফোঁটা সেবনের প্রস্তাব রয়েছে।",
+      "cautionBn": "যাচাই ও নিরাপত্তা সতর্কতা: তবে NABAT ধূমপানের ক্ষতিকর প্রভাব দূর করে বা ধুলাবালিজনিত রোগ নিরাময় করে—এমন দাবি যাচাই করা হয়নি। সুস্থতার জন্য ধূমপান পরিহার এবং ধুলাবালি থেকে যথাযথ সুরক্ষা গ্রহণ করা গুরুত্বপূর্ণ।"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "print-dieline",
+      "title": "Print Shop & Illustrator / Affinity Die-Line Brief (88 × 38 mm)",
+      "text": "Create a wrap-around bottle label artwork at 88 mm × 38 mm trim size (+2 mm full bleed all around = 92 mm × 42 mm; 1.5 mm rounded corners) for a 15 mL dark amber Euro-dropper glass serum bottle. Material: oil-resistant matte textured BOPP/PP with matte protective varnish (and optional hot-foil gold stamp for Moss Nocturne edition). Set 3 clean column zones separated by 0.5 pt rules: Left Wing 26 mm = Bilingual 13-ingredient percentage table totaling 100% (Cardamom/এলাচ 10%, Clove Oil/লবঙ্গ তেল 15%, Cinnamon/দারচিনি 10%, Olive/জাইতুন 5%, Neem/নিম 10%, Ginger/আদা 2%, Pomegranate/ডালিম 5%, Black Seed/কালোজিরা 3%, Mint Leaves/পুদিনা পাতা 5%, Vasaka/বাসক 8%, Holy Basil Leaves/তুলসি পাতা 6%, Flaxseed/তিশি 6%, Black Pepper/গোল মরিচ 15%); Center Face 36 mm = OPAR Seed-and-Orbit vector emblem + 'OPAR' (Cormorant Garamond, tracked capitals), 'NABAT' + 'نبات' (Amiri/Noto Naskh Arabic), hairline rule, 'HANDMADE BOTANICAL OIL', defining line 'Thirteen botanicals, steeped slowly for body, breath, and daily ritual.', and '15 mL · 0.50 fl oz'; Right Wing 26 mm = Batch/Exp box, storage instructions, enclosed-leaflet direction, and opar.shop URL. Palette 1 (Moss Nocturne): Background #2F332B, Main Ink #F4F2EE, Gold Accent #C5AD70, Mist #D0D3C4, Hairline #4F524A. Palette 2 (Warm Paper): Background #F4F2EE, Main Ink #2F332B, Olive Accent #55632A, Body Ink #43463F, Hairline #CDCCC7."
+    },
+    {
+      "id": "leaflet-brief",
+      "title": "Bilingual Folded Leaflet Spec (A5 / 210 × 148 mm Tri-Fold)",
+      "text": "Design a 6-panel A5 landscape tri-fold apothecary insert printed two-sided on uncoated 100–120 gsm Warm Cotton Paper (#F4F2EE) using Deep Moss Ink (#2F332B), Body Charcoal (#43463F), Olive Accent (#55632A), and 0.5 pt hairline borders (#CDCCC7). Fonts: Cormorant Garamond for English display, Noto Serif Bengali for Bangla headings, Hind Siliguri / Noto Sans Bengali for compact dosage prose & tables, Amiri for 'نبات', and Manrope with tabular numerals. Front cover panel holds only OPAR Seed-and-Orbit mark, 'OPAR — NABAT (نبات)', 'Handmade Botanical Oil · প্রাকৃতিক ভেষজ তেলের মিশ্রণ', and '15 mL Botanical Infusion'. Inside spread maps sections 01–06 cleanly with tabular border rules for the 4-row age-based cough drop schedule, separate warm-water / unsweetened tea post-dose timing notes (30 min wait), highlighted verification-warning callouts enclosed in thin hairline boxes, and the full 13-ingredient 100% Bangla + English ledger on the rear panel."
+    },
+    {
+      "id": "ai-mockup",
+      "title": "Product Photography / 3D Packaging Render Prompt",
+      "text": "Minimalist luxury apothecary studio photograph of a 15 mL dark amber glass serum bottle with a matte black dropper pipette and textured olive-moss green (#2F332B) matte paper wrap label embossed with muted antique gold (#C5AD70) fine-line botanical seed emblem and ivory (#F4F2EE) serif lettering 'OPAR · NABAT · نبات · HANDMADE BOTANICAL OIL · 15 mL'. Positioned upright on dark basalt stone beside whole dried cloves and green cardamom pods, soft diffused window light, shallow depth of field, calm heirloom craft aesthetic."
+    }
+  ]
+}

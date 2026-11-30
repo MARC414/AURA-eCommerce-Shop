@@ -26,6 +26,7 @@ import {
   resolveDocumentSeo,
   auditRenderedPages
 } from '../templates/product-pages.mjs';
+import { renderNabatPackagingPage } from '../templates/nabat-packaging.mjs';
 
 const products = JSON.parse(await readFile(new URL('../data/pilot-products.json', import.meta.url), 'utf8'));
 const site = JSON.parse(await readFile(new URL('../data/site.json', import.meta.url), 'utf8'));
@@ -1928,4 +1929,33 @@ test('validateJournalEntry enforces Botanical Cluster Blueprint SEO, formatting,
   delete missingQuickAnswer.quickAnswer;
   assert.throws(() => validateJournalEntry(missingQuickAnswer), /quickAnswer/);
 });
+
+test('NABAT 15 mL packaging studio sums 13 botanicals to 100%, renders Moss & Paper die-lines, mockups, and bilingual leaflet', async () => {
+  const nabatData = JSON.parse(await readFile(new URL('../data/nabat-packaging.json', import.meta.url), 'utf8'));
+  assert.equal(nabatData.ingredients.length, 13);
+  const pctSum = nabatData.ingredients.reduce((acc, item) => acc + parseFloat(item.pct), 0);
+  assert.equal(pctSum, 100, 'NABAT botanical ratios must total 100%');
+  assert.equal(nabatData.leafletSections.length, 6);
+
+  const html = renderNabatPackagingPage();
+  assert.match(html, /noindex, nofollow/);
+  assert.match(html, /<link rel="canonical" href="[^"]*\/brand-preview\/nabat-packaging\/">/);
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
+  assert.match(html, /NABAT[\s\S]*نبات/);
+  assert.match(html, /\/assets\/brand\/nabat\/nabat-bottle-moss\.jpg/);
+  assert.match(html, /\/assets\/brand\/nabat\/nabat-bottle-paper\.jpg/);
+  assert.match(html, /data-label-stage="moss"/);
+  assert.match(html, /data-label-stage="paper"/);
+  assert.match(html, /#2F332B/);
+  assert.match(html, /#C5AD70/);
+  assert.match(html, /#F4F2EE/);
+  assert.match(html, /লবঙ্গ তেল · Clove Oil/);
+  assert.match(html, /গোল মরিচ · Black Pepper/);
+  assert.match(html, /১–৫ বছর/);
+  assert.match(html, /২ ফোঁটা/);
+  assert.match(html, /data-download-svg="moss"/);
+  assert.match(html, /data-download-svg="paper"/);
+  assert.ok(existsSync(new URL('../public/brand-preview/nabat-packaging/index.html', import.meta.url)), 'Generated NABAT packaging studio exists');
+});
+
 

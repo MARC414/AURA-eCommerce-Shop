@@ -1,0 +1,897 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   OPAR NABAT (15 mL) — Packaging & Folded Leaflet Studio
+   Pure semantic CSS aligned with OPAR Warm Paper & Moss Nocturne tokens.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600&display=swap');
+
+.nabat-studio {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 56px) clamp(18px, 3vw, 40px) 84px;
+  color: var(--paper-ink, #2F332B);
+}
+
+.nabat-studio__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: end;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.nabat-studio__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--opar-accent, #55632A);
+}
+
+.nabat-studio__hero h1 {
+  margin: 12px 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--opar-ground, #2F332B);
+  text-wrap: balance;
+}
+
+.nabat-arabic-inline {
+  font-family: 'Amiri', Georgia, serif;
+  font-weight: 400;
+  font-size: 0.92em;
+  color: var(--opar-accent, #55632A);
+  padding-inline-start: 10px;
+}
+
+.nabat-studio__lede {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--paper-body, #43463F);
+}
+
+.nabat-studio__specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--opar-paper-raised, #E2E1DC);
+  border: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.nabat-studio__specs dt {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--opar-accent, #55632A);
+  font-weight: 600;
+}
+
+.nabat-studio__specs dd {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--opar-ground, #2F332B);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Studio Toolbar Controls ─────────────────────────────────────────────── */
+.nabat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.nabat-toolbar__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nabat-toolbar__label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper-body, #43463F);
+  margin-inline-end: 6px;
+  font-weight: 600;
+}
+
+.nabat-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--opar-paper-raised, #E2E1DC);
+  border: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.nabat-seg-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--paper-body, #43463F);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 8px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.nabat-seg-btn:hover {
+  color: var(--opar-ground, #2F332B);
+}
+
+.nabat-seg-btn[aria-pressed="true"] {
+  background: var(--opar-ground, #2F332B);
+  color: var(--opar-text, #F4F2EE);
+  border-color: var(--opar-ground, #2F332B);
+}
+
+.nabat-seg-btn:focus-visible,
+.nabat-action-btn:focus-visible {
+  outline: 2px solid var(--opar-accent, #55632A);
+  outline-offset: 2px;
+}
+
+.nabat-action-btn {
+  appearance: none;
+  border: 1px solid var(--opar-ground, #2F332B);
+  background: var(--opar-text, #F4F2EE);
+  color: var(--opar-ground, #2F332B);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.nabat-action-btn:hover {
+  background: var(--opar-paper-raised, #E2E1DC);
+}
+
+.nabat-action-btn--primary {
+  background: var(--opar-ground, #2F332B);
+  color: var(--opar-text, #F4F2EE);
+}
+
+.nabat-action-btn--primary:hover {
+  background: var(--opar-accent, #55632A);
+  border-color: var(--opar-accent, #55632A);
+}
+
+/* ── Section Scaffolding ─────────────────────────────────────────────────── */
+.nabat-section {
+  margin-top: clamp(36px, 5vw, 60px);
+}
+
+.nabat-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.nabat-section__head h2 {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 400;
+  color: var(--opar-ground, #2F332B);
+}
+
+.nabat-section__head p {
+  margin: 6px 0 0;
+  max-width: 64ch;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--paper-body, #43463F);
+}
+
+/* ── Bottle Mockup Showcase ──────────────────────────────────────────────── */
+.nabat-mockup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.nabat-mockup-card {
+  margin: 0;
+  border: 1px solid var(--paper-line, #CDCCC7);
+  background: var(--opar-paper-raised, #E2E1DC);
+}
+
+.nabat-mockup-card__media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--opar-well, #292D26);
+}
+
+.nabat-mockup-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nabat-mockup-card figcaption {
+  padding: 16px 20px;
+  border-top: 1px solid var(--paper-line, #CDCCC7);
+  background: var(--opar-text, #F4F2EE);
+}
+
+.nabat-mockup-card__meta {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--opar-accent, #55632A);
+}
+
+.nabat-mockup-card figcaption strong {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--opar-ground, #2F332B);
+}
+
+.nabat-mockup-card figcaption p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--paper-body, #43463F);
+}
+
+/* ── Tagline Selector Strip ──────────────────────────────────────────────── */
+.nabat-tagline-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.nabat-tagline-option {
+  text-align: left;
+  padding: 14px 16px;
+  border: 1px solid var(--paper-line, #CDCCC7);
+  background: var(--opar-text, #F4F2EE);
+  color: var(--opar-ground, #2F332B);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.nabat-tagline-option:hover {
+  background: var(--opar-paper-raised, #E2E1DC);
+}
+
+.nabat-tagline-option[aria-pressed="true"] {
+  border-color: var(--opar-ground, #2F332B);
+  background: var(--opar-accent-soft, #DDE1CE);
+}
+
+.nabat-tagline-option span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--opar-accent, #55632A);
+  font-weight: 700;
+}
+
+.nabat-tagline-option strong {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* ── Wrap-Around Die-Line Specimen Sheets (88 x 38 mm) ───────────────────── */
+.nabat-dielines {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.nabat-dieline-stage {
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--paper-line, #CDCCC7);
+  background: var(--opar-paper-raised, #E2E1DC);
+  overflow-x: auto;
+}
+
+.nabat-dieline-stage[hidden] {
+  display: none;
+}
+
+.nabat-dieline-stage__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.nabat-dieline-stage__title {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  margin: 0;
+  color: var(--opar-ground, #2F332B);
+}
+
+.nabat-dieline-stage__dims {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--paper-body, #43463F);
+  font-variant-numeric: tabular-nums;
+}
+
+.nabat-bleed-frame {
+  position: relative;
+  display: inline-block;
+  padding: 14px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(47, 51, 43, 0.04) 0px,
+    rgba(47, 51, 43, 0.04) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  border: 1px dashed rgba(47, 51, 43, 0.35);
+}
+
+.nabat-label-sheet {
+  width: 880px;
+  min-height: 380px;
+  display: grid;
+  grid-template-columns: 260fr 360fr 260fr;
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  box-shadow: 0 12px 32px rgba(47, 51, 43, 0.14);
+}
+
+.nabat-studio[data-scale="actual"] .nabat-label-sheet {
+  width: 88mm;
+  min-height: 38mm;
+  font-size: 5px;
+}
+
+.nabat-studio[data-scale="actual"] .nabat-label-panel--center .nabat-label-mark {
+  width: 14mm;
+  height: 14mm;
+}
+
+.nabat-studio[data-scale="actual"] .nabat-label-brand {
+  font-size: 7.5pt;
+}
+
+.nabat-studio[data-scale="actual"] .nabat-label-name {
+  font-size: 14pt;
+}
+
+.nabat-studio[data-scale="actual"] .nabat-label-arabic {
+  font-size: 10pt;
+}
+
+.nabat-studio[data-scale="actual"] .nabat-label-subtitle,
+.nabat-studio[data-scale="actual"] .nabat-label-tagline,
+.nabat-studio[data-scale="actual"] .nabat-label-volume,
+.nabat-studio[data-scale="actual"] .nabat-label-ing-head,
+.nabat-studio[data-scale="actual"] .nabat-label-ing-row,
+.nabat-studio[data-scale="actual"] .nabat-label-wing-copy {
+  font-size: 5pt;
+  line-height: 1.2;
+}
+
+/* Theme variants on the label sheet */
+.nabat-label-sheet--moss {
+  background: #2F332B;
+  color: #F4F2EE;
+}
+
+.nabat-label-sheet--moss .nabat-label-panel + .nabat-label-panel {
+  border-inline-start: 1px solid #4F524A;
+}
+
+.nabat-label-sheet--moss .nabat-label-accent {
+  color: #C5AD70;
+}
+
+.nabat-label-sheet--moss .nabat-label-muted {
+  color: #D0D3C4;
+}
+
+.nabat-label-sheet--moss .nabat-label-rule {
+  background: #C5AD70;
+}
+
+.nabat-label-sheet--moss .nabat-label-ing-row {
+  border-bottom-color: rgba(208, 211, 196, 0.16);
+}
+
+.nabat-label-sheet--paper {
+  background: #F4F2EE;
+  color: #2F332B;
+}
+
+.nabat-label-sheet--paper .nabat-label-panel + .nabat-label-panel {
+  border-inline-start: 1px solid #CDCCC7;
+}
+
+.nabat-label-sheet--paper .nabat-label-accent {
+  color: #55632A;
+}
+
+.nabat-label-sheet--paper .nabat-label-muted {
+  color: #43463F;
+}
+
+.nabat-label-sheet--paper .nabat-label-rule {
+  background: #55632A;
+}
+
+.nabat-label-sheet--paper .nabat-label-ing-row {
+  border-bottom-color: #CDCCC7;
+}
+
+.nabat-label-panel {
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.nabat-label-panel--center {
+  align-items: center;
+  text-align: center;
+  padding: 22px 24px;
+}
+
+.nabat-label-mark {
+  width: 52px;
+  height: 52px;
+  display: block;
+}
+
+.nabat-label-brand {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.nabat-label-name {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+.nabat-label-arabic {
+  margin-top: 4px;
+  font-family: 'Amiri', Georgia, serif;
+  font-size: 25px;
+  line-height: 1.25;
+}
+
+.nabat-label-rule {
+  width: 64px;
+  height: 1px;
+  margin: 12px auto;
+  opacity: 0.85;
+}
+
+.nabat-label-subtitle {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.nabat-label-tagline {
+  margin: 8px 0 0;
+  max-width: 28ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13.5px;
+  line-height: 1.38;
+}
+
+.nabat-label-volume {
+  margin-top: 14px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Left Wing 13-Ingredient Bilingual Breakdown */
+.nabat-label-ing-head {
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.nabat-label-ing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nabat-label-ing-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 2.5px 0;
+  border-bottom: 1px solid;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.nabat-label-ing-row--total {
+  border-bottom: 0;
+  padding-top: 5px;
+  font-weight: 700;
+}
+
+.nabat-label-ing-name {
+  font-family: 'Hind Siliguri', var(--sans);
+}
+
+.nabat-label-ing-pct {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Right Wing Care & Batch Panel */
+.nabat-label-wing-copy {
+  font-size: 10.5px;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+.nabat-label-batch {
+  padding-top: 10px;
+  border-top: 1px solid currentColor;
+  opacity: 0.88;
+  font-size: 10px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Palette Swatch & Typography Ledgers ─────────────────────────────────── */
+.nabat-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nabat-swatch-card {
+  border: 1px solid var(--paper-line, #CDCCC7);
+  background: var(--opar-text, #F4F2EE);
+  display: flex;
+  flex-direction: column;
+}
+
+.nabat-swatch-card__chip {
+  height: 76px;
+  border-bottom: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.nabat-swatch-card__body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nabat-swatch-card__body h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.nabat-swatch-card__usage {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--paper-body, #43463F);
+}
+
+.nabat-swatch-codes {
+  margin: 6px 0 4px;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  color: var(--opar-ground, #2F332B);
+}
+
+.nabat-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--paper-line, #CDCCC7);
+  background: var(--opar-text, #F4F2EE);
+}
+
+.nabat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.nabat-table th,
+.nabat-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--paper-line, #CDCCC7);
+  vertical-align: top;
+}
+
+.nabat-table thead th {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--opar-accent, #55632A);
+  background: var(--opar-paper-raised, #E2E1DC);
+}
+
+.nabat-table td.nabat-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── Organized Bilingual Folded Print Leaflet ──────────────────────────────── */
+.nabat-leaflet {
+  border: 1px solid var(--paper-line, #CDCCC7);
+  background: var(--opar-text, #F4F2EE);
+  padding: clamp(22px, 3.2vw, 38px);
+}
+
+.nabat-leaflet__cover {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.nabat-leaflet__cover h3 {
+  margin: 6px 0 4px;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.nabat-leaflet__subtitle-bn {
+  font-family: 'Noto Serif Bengali', serif;
+  font-size: 15px;
+  color: var(--opar-accent, #55632A);
+  margin: 0;
+}
+
+.nabat-leaflet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.nabat-leaflet-card {
+  border: 1px solid var(--paper-line, #CDCCC7);
+  padding: 20px 22px;
+  background: #FAF9F6;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nabat-leaflet-card[hidden] {
+  display: none;
+}
+
+.nabat-leaflet-card__index {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--opar-accent, #55632A);
+}
+
+.nabat-leaflet-card h4 {
+  margin: 0;
+  font-family: 'Noto Serif Bengali', var(--serif), serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--opar-ground, #2F332B);
+}
+
+.nabat-leaflet-card p {
+  margin: 0;
+  font-family: 'Hind Siliguri', var(--sans);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--paper-body, #43463F);
+}
+
+.nabat-leaflet-card__protocol {
+  padding: 12px 14px;
+  background: var(--opar-paper-raised, #E2E1DC);
+  border: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.nabat-leaflet-card__protocol strong {
+  display: block;
+  font-family: 'Hind Siliguri', var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--opar-ground, #2F332B);
+  margin-bottom: 4px;
+}
+
+.nabat-leaflet-card__caution {
+  padding: 12px 14px;
+  border: 1px solid #9A6B2F;
+  background: rgba(197, 173, 112, 0.16);
+  font-family: 'Hind Siliguri', var(--sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--opar-ground, #2F332B);
+}
+
+.nabat-dosage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Hind Siliguri', var(--sans);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.nabat-dosage-table th,
+.nabat-dosage-table td {
+  padding: 7px 10px;
+  border: 1px solid var(--paper-line, #CDCCC7);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.nabat-dosage-table th {
+  background: var(--opar-paper-raised, #E2E1DC);
+  font-weight: 700;
+}
+
+/* ── Prompt & Production Guide Cards ─────────────────────────────────────── */
+.nabat-prompts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.nabat-prompt-card {
+  border: 1px solid var(--paper-line, #CDCCC7);
+  background: var(--opar-text, #F4F2EE);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nabat-prompt-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.nabat-prompt-card pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--paper-body, #43463F);
+  padding: 12px;
+  background: var(--opar-paper-raised, #E2E1DC);
+  border: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.nabat-status-toast {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--opar-accent, #55632A);
+  min-height: 1.4em;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .nabat-studio__hero,
+  .nabat-mockup-grid,
+  .nabat-tagline-bar,
+  .nabat-swatch-grid,
+  .nabat-leaflet-grid,
+  .nabat-prompts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Print Stylesheet (A4 / Letter Clean Label + Leaflet Sheet) ──────────── */
+@media print {
+  .site-header,
+  .site-footer,
+  .brand-preview-notice,
+  .nabat-toolbar,
+  .nabat-tagline-bar,
+  .nabat-action-btn,
+  .nabat-prompts-section {
+    display: none !important;
+  }
+
+  .nabat-studio {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .nabat-dieline-stage,
+  .nabat-leaflet-card,
+  .nabat-swatch-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .nabat-label-sheet {
+    width: 88mm !important;
+    min-height: 38mm !important;
+    box-shadow: none !important;
+  }
+}

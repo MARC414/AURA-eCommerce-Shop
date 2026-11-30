@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MODELS, validateProduct, productPath, renderDropshippingPage, renderAffiliatePage, renderCollection, renderCategoryPage, renderStaticPage, renderHomePage, renderNotFoundPage, journalEntryPath, validateJournalEntry, renderJournalEntryPage, auditRenderedPages } from '../templates/product-pages.mjs';
 import { generateBrandPreview } from './generate-brand-preview.mjs';
+import { renderNabatPackagingPage } from '../templates/nabat-packaging.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const products = JSON.parse(await readFile(join(projectRoot, 'data/pilot-products.json'), 'utf8'));
@@ -238,5 +239,10 @@ console.log('Generated /sitemap.xml');
 // Review documents use explicit specimen options; never add them to customer discovery.
 const brandPreview = await generateBrandPreview(projectRoot);
 console.log(`Generated ${brandPreview.documents.length} noindex brand specimens (excluded from sitemap & search)`);
+
+const nabatStudioDir = join(projectRoot, 'public/brand-preview/nabat-packaging');
+await mkdir(nabatStudioDir, { recursive: true });
+await writeFile(join(nabatStudioDir, 'index.html'), renderNabatPackagingPage(), 'utf8');
+console.log('Generated /brand-preview/nabat-packaging/ (noindex packaging & leaflet studio)');
 
 console.log(`Generated ${pages.length} pages. Browser-local cart, requests and newsletter; no payment calls.`);
