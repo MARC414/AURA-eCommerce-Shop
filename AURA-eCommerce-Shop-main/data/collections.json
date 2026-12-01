@@ -5,8 +5,10 @@
     "eyebrow": "Plants, roots and resins",
     "heading": "Herbal Botanicals",
     "intro": "Plants chosen for daily ritual, described by what is known and what still needs checking.",
-    "description": "Herbal botanicals selected for OPAR: capsules, loose herbs and single-ingredient preparations with a clear source.",
-    "matches": ["Herbal Botanicals"]
+    "description": "Herbal botanicals selected for OPAAR: capsules, loose herbs and single-ingredient preparations with a clear source.",
+    "matches": [
+      "Herbal Botanicals"
+    ]
   },
   {
     "slug": "everyday-care",
@@ -14,8 +16,10 @@
     "eyebrow": "Soap, skin and small rituals",
     "heading": "Everyday Care",
     "intro": "The objects that meet you every morning: cleansing bars, oils and quiet daily care.",
-    "description": "Everyday cleansing and care pieces selected for OPAR, with plain descriptions and no treatment claims.",
-    "matches": ["Everyday Care"]
+    "description": "Everyday cleansing and care pieces selected for OPAAR, with plain descriptions and no treatment claims.",
+    "matches": [
+      "Everyday Care"
+    ]
   },
   {
     "slug": "showpieces",
@@ -23,8 +27,10 @@
     "eyebrow": "Exceptional miscellany",
     "heading": "Showpieces",
     "intro": "Exceptional pieces that don't belong to a single aisle: wooden showpieces, meditative candles, organic ornaments. Chosen one by one, for what they are.",
-    "description": "Showpieces and exceptional miscellany selected for OPAR: wooden showpieces, meditative candles, organic ornaments and other one-of-a-kind objects.",
-    "matches": ["Showpieces"]
+    "description": "Showpieces and exceptional miscellany selected for OPAAR: wooden showpieces, meditative candles, organic ornaments and other one-of-a-kind objects.",
+    "matches": [
+      "Showpieces"
+    ]
   },
   {
     "slug": "yoga-practice",
@@ -33,7 +39,11 @@
     "heading": "Yoga & Practice",
     "intro": "Mats, props and practice objects made to be used, not displayed.",
     "description": "Practice objects for yoga, breath and daily movement.",
-    "matches": ["Yoga & Practice", "Yoga & Sacred Materials", "Yoga & Eastern Wisdom"]
+    "matches": [
+      "Yoga & Practice",
+      "Yoga & Sacred Materials",
+      "Yoga & Eastern Wisdom"
+    ]
   },
   {
     "slug": "art-craft",
@@ -42,7 +52,9 @@
     "heading": "Art & Craft",
     "intro": "Handmade pieces with a visible hand, a named maker and a traceable origin.",
     "description": "Handmade art and craft objects selected for their material honesty.",
-    "matches": ["Art & Craft"]
+    "matches": [
+      "Art & Craft"
+    ]
   },
   {
     "slug": "quiet-living",
@@ -51,6 +63,9 @@
     "heading": "Quiet Living",
     "intro": "Simple objects for a room that asks less of you: stone, linen, wood and light.",
     "description": "Quiet objects for the home, chosen for material and usefulness.",
-    "matches": ["Quiet Living", "Organic Quiet Tech"]
+    "matches": [
+      "Quiet Living",
+      "Organic Quiet Tech"
+    ]
   }
 ]

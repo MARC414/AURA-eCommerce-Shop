@@ -1,5 +1,5 @@
 /**
- * OPAR Core Web Vitals Optimizer:
+ * OPAAR Core Web Vitals Optimizer:
  * - Protects LCP images (product main photo, Shop hero, Homepage hero)
  * - Lazy-loads and pre-decodes non-critical below-the-fold media via IntersectionObserver
  * - Defers non-essential gallery warm-up and secondary scripts to idle frames
@@ -23,7 +23,7 @@
     if (!img) return false;
     if (img.hasAttribute('data-main-image') && !img.hidden) return true;
     if (img.closest('.home-hero__photo, .shop-hero__media')) return true;
-    if (img.closest('.site-header') && img.classList.contains('wordmark-emblem')) return true;
+    if (img.closest('.site-header') && (img.classList.contains('wordmark-emblem') || img.classList.contains('wordmark-lockup'))) return true;
     return false;
   }
 

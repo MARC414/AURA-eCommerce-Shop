@@ -12,54 +12,56 @@ const EMBLEM_PATH_D = emblemPathMatch ? emblemPathMatch[1] : '';
 function renderBottleFitDiagram() {
   const spec = packaging.product.dielineSpec;
   return `
-    <div class="nabat-fit-panel" aria-label="Physical 4 inch bottle and 2 inch label clearance specification">
+    <div class="nabat-fit-panel" aria-label="Physical 3 inch tall by 6.25 inch wide 3-panel bottle label clearance specification">
       <div class="nabat-fit-panel__figure">
-        <svg class="nabat-bottle-diagram" viewBox="0 0 260 220" width="260" height="220" role="img" aria-label="4 inch bottle silhouette showing 3 inch cylindrical body and 2.65 inch portrait label">
+        <svg class="nabat-bottle-diagram" viewBox="0 0 260 220" width="260" height="220" role="img" aria-label="15 mL bottle silhouette showing 3.00 inch tall cylindrical body wrapped by a 6.25 inch 3-panel Warm Ivory label">
           <!-- Dropper bulb & cap (top 1.0 in) -->
           <rect x="112" y="10" width="26" height="26" rx="11" fill="#2F332B" />
           <rect x="105" y="34" width="40" height="16" rx="2" fill="#43463F" />
           <!-- Bottle shoulder curve -->
-          <path d="M105 50 L92 68 L92 198 Q92 206 100 206 L150 206 Q158 206 158 198 L158 68 L145 50 Z" fill="#6F4A26" opacity="0.22" stroke="#2F332B" stroke-width="1.4" />
+          <path d="M105 50 L88 68 L88 198 Q88 206 96 206 L154 206 Q162 206 162 198 L162 68 L145 50 Z" fill="#6F4A26" opacity="0.22" stroke="#2F332B" stroke-width="1.4" />
           <!-- Straight 3.0 in body region (y=68..198) -->
-          <line x1="76" y1="68" x2="90" y2="68" stroke="#55632A" stroke-width="1" />
-          <line x1="76" y1="198" x2="90" y2="198" stroke="#55632A" stroke-width="1" />
-          <line x1="80" y1="68" x2="80" y2="198" stroke="#55632A" stroke-width="1" />
-          <text x="72" y="136" text-anchor="end" font-family="'Manrope', sans-serif" font-size="9.5" font-weight="600" fill="#55632A">3.00" body</text>
+          <line x1="72" y1="68" x2="86" y2="68" stroke="#55632A" stroke-width="1" />
+          <line x1="72" y1="198" x2="86" y2="198" stroke="#55632A" stroke-width="1" />
+          <line x1="76" y1="68" x2="76" y2="198" stroke="#55632A" stroke-width="1" />
+          <text x="68" y="136" text-anchor="end" font-family="'Manrope', sans-serif" font-size="9.5" font-weight="600" fill="#55632A">3.00" body</text>
           <!-- Total 4.0 in callout -->
-          <line x1="166" y1="10" x2="180" y2="10" stroke="#43463F" stroke-width="1" />
-          <line x1="166" y1="206" x2="180" y2="206" stroke="#43463F" stroke-width="1" />
-          <line x1="175" y1="10" x2="175" y2="206" stroke="#43463F" stroke-width="1" />
-          <text x="183" y="112" font-family="'Manrope', sans-serif" font-size="9.5" font-weight="600" fill="#2F332B">4.00" total</text>
-          <!-- Active label band seated cleanly inside 3.0 in body -->
-          <rect x="94" y="77" width="62" height="112" rx="3" fill="#2F332B" data-bottle-label-rect />
-          <text x="125" y="128" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" letter-spacing="1.5" fill="#F4F2EE">NABAT</text>
-          <text x="125" y="143" text-anchor="middle" font-family="'Amiri', Georgia, serif" font-size="12" fill="#C5AD70">نبات</text>
-          <text x="125" y="176" text-anchor="middle" font-family="'Manrope', sans-serif" font-size="7.5" fill="#D0D3C4" data-bottle-label-dim>2.00" × 2.65"</text>
+          <line x1="168" y1="10" x2="182" y2="10" stroke="#43463F" stroke-width="1" />
+          <line x1="168" y1="206" x2="182" y2="206" stroke="#43463F" stroke-width="1" />
+          <line x1="177" y1="10" x2="177" y2="206" stroke="#43463F" stroke-width="1" />
+          <text x="185" y="112" font-family="'Manrope', sans-serif" font-size="9.5" font-weight="600" fill="#2F332B">4.00" total</text>
+          <!-- Warm Ivory Flagship wrap band seated along 3.00 in body -->
+          <rect x="90" y="69" width="70" height="128" rx="2.5" fill="#F4F2EE" stroke="#2F332B" stroke-width="1.1" data-bottle-label-rect />
+          <text x="125" y="96" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="9" letter-spacing="1.2" fill="#2F332B">OPAAR</text>
+          <text x="125" y="124" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="14" letter-spacing="1.5" fill="#2F332B">NABAT</text>
+          <text x="125" y="139" text-anchor="middle" font-family="'Amiri', Georgia, serif" font-size="11.5" fill="#9E8242">نبات</text>
+          <rect x="97" y="148" width="56" height="9" fill="#55632A" />
+          <text x="125" y="182" text-anchor="middle" font-family="'Manrope', sans-serif" font-size="7" font-weight="700" fill="#43463F" data-bottle-label-dim>6.25" × 3.00"</text>
         </svg>
       </div>
       <div class="nabat-fit-panel__metrics">
-        <span class="nabat-studio__kicker">Bottle Engineering &amp; Glue Tolerance</span>
-        <h3>Built Around Your 4" Tall Bottle, 3" Body &amp; 2" Wrap Width</h3>
-        <p>A <strong>2.00 in (50.8 mm)</strong> wide portrait label sits naturally on a tall ~4 in bottle. Reserving the rightmost <strong>0.20 in (5.1 mm)</strong> exclusively for glue overlap leaves <strong>1.80 in (45.7 mm)</strong> of crisp live artwork—while a <strong>2.65 in (67.3 mm)</strong> default height keeps ~4.5 mm clearance from the curved shoulder and bottom heel so matte BOPP never peels.</p>
+        <span class="nabat-studio__kicker">3-Panel Full-Wrap &amp; Glue Seam Architecture</span>
+        <h3>3.00" Tall × 6.25" Wide Wrap (Three 2.00" Panels + 0.25" Glue Area)</h3>
+        <p>Engineered to wrap your 15 mL bottle cleanly without crowded type: the <strong>6.00 in (152.4 mm)</strong> live spread divides evenly into three <strong>2.00 in (50.8 mm)</strong> sections—<em>Left Dual-Language Botanical Formula + Chittagong Unani Research Center</em>, <em>Center OPAAR &amp; NABAT Hero</em>, and <em>Right Care, Dates, MRP &amp; Barcode</em>—plus the dedicated rightmost <strong>0.25 in (6.4 mm)</strong> glue overlap margin.</p>
         <dl class="nabat-fit-stats">
-          <div><dt>Trim Size</dt><dd class="nabat-num" data-readout-trim>2.00" × 2.65" (50.8 × 67.3 mm)</dd></div>
-          <div><dt>Glue Overlap</dt><dd class="nabat-num">${spec.glueOverlapIn.toFixed(2)}" (${spec.glueOverlapMm} mm) seam</dd></div>
-          <div><dt>Body Clearance</dt><dd class="nabat-num" data-readout-clearance>4.5 mm top &amp; bottom</dd></div>
-          <div><dt>Raster Output</dt><dd class="nabat-num" data-readout-px>1294 × 1684 px (600 DPI)</dd></div>
+          <div><dt>Trim Size</dt><dd class="nabat-num" data-readout-trim>6.25" × 3.00" (158.8 × 76.2 mm)</dd></div>
+          <div><dt>3 Live Panels</dt><dd class="nabat-num" data-readout-panel>3 × ${spec.panelWidthIn.toFixed(2)}" (${spec.panelWidthMm} mm)</dd></div>
+          <div><dt>Glue Overlap</dt><dd class="nabat-num" data-readout-glue>${spec.glueOverlapIn.toFixed(2)}" (${spec.glueOverlapMm} mm) seam</dd></div>
+          <div><dt>Raster Output</dt><dd class="nabat-num" data-readout-px>3846 × 1894 px (600 DPI)</dd></div>
         </dl>
       </div>
     </div>`;
 }
 
 function renderDielineCard(variant) {
-  const isMoss = variant === 'moss';
-  const title = isMoss
-    ? 'Flagship Edition 01 · Moss Green + Warm White + Antique Gold'
-    : 'Alternate Edition 02 · Warm Paper + Moss Ink + Olive';
+  const isPaper = variant === 'paper';
+  const title = isPaper
+    ? 'Flagship Edition 01 · Warm Ivory Cotton + Deep Moss + Herbarium Olive + Antique Gold'
+    : 'Companion Edition 02 · Moss Nocturne + Pure White + Antique Gold';
   const defaultSvg = dielineEngine.buildSvg({
     variant,
-    layoutMode: 'wrap-360',
-    heightIn: 2.65,
+    widthIn: 6.25,
+    heightIn: 3.0,
     pressMode: 'digital-bopp',
     includeBleed: true,
     showTrimGuide: true,
@@ -73,11 +75,11 @@ function renderDielineCard(variant) {
   });
 
   return `
-    <section class="nabat-dieline-stage" data-label-stage="${escapeHtml(variant)}"${isMoss ? '' : ' hidden'}>
+    <section class="nabat-dieline-stage" data-label-stage="${escapeHtml(variant)}"${isPaper ? '' : ' hidden'}>
       <div class="nabat-dieline-stage__bar">
         <div>
           <h3 class="nabat-dieline-stage__title">${escapeHtml(title)}</h3>
-          <span class="nabat-dieline-stage__dims" data-stage-dims>2.00" × 2.65" (50.8 × 67.3 mm trim) · +2 mm bleed · 0.20" glue seam · 600 DPI PNG/JPEG</span>
+          <span class="nabat-dieline-stage__dims" data-stage-dims>6.25" × 3.00" (158.8 × 76.2 mm) · 3 × 2.00" panels + 0.25" glue seam · +2 mm bleed · 600 DPI PNG/JPEG</span>
         </div>
         <div class="nabat-export-actions">
           <button type="button" class="nabat-action-btn nabat-action-btn--primary" data-download-png="${escapeHtml(variant)}">Download PNG (600 DPI)</button>
@@ -88,9 +90,9 @@ function renderDielineCard(variant) {
 
       <div class="nabat-ruler" aria-hidden="true">
         <div class="nabat-ruler__bar">
-          <span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50 mm (≈ 2.00")</span>
+          <span>0</span><span>30</span><span>60</span><span>90</span><span>120</span><span>150 mm (≈ 6.00" live + 0.25" glue)</span>
         </div>
-        <span class="nabat-ruler__note">Calibration strip · Switch to 1:1 True Size at 100% browser zoom to measure with a ruler</span>
+        <span class="nabat-ruler__note">Calibration strip · Switch to 1:1 True Size at 100% browser zoom to inspect physical width</span>
       </div>
 
       <div class="nabat-bleed-frame">
@@ -186,14 +188,14 @@ export function renderNabatPackagingPage() {
       <script type="application/json" id="nabat-studio-payload">${studioPayload}</script>
       <header class="nabat-studio__hero">
         <div>
-          <span class="nabat-studio__kicker">OPAR Packaging Studio · Bangladesh D2C &amp; Local Retail Run · Matte BOPP</span>
-          <h1>NABAT <span class="nabat-arabic-inline" lang="ar" dir="rtl">${escapeHtml(packaging.product.arabicName)}</span> — 2" Portrait Label &amp; Print Export Studio</h1>
-          <p class="nabat-studio__lede">True 1:1 portrait label dieline engineered for your <strong>4" tall bottle (~3" body, 2" wrap width including 0.20" glue overlap)</strong>. Built around your flagship <strong>Moss Green (#2F332B) + Warm White (#F4F2EE) + Antique Gold (#C5AD70)</strong> palette with instant <strong>600 DPI PNG</strong>, <strong>600 DPI JPEG</strong>, and <strong>Vector SVG</strong> export.</p>
+          <span class="nabat-studio__kicker">OPAAR Packaging Studio · opaar.shop · Warm Ivory Flagship</span>
+          <h1>NABAT <span class="nabat-arabic-inline" lang="ar" dir="rtl">${escapeHtml(packaging.product.arabicName)}</span> — 3" × 6.25" 3-Panel Botanical Label Studio</h1>
+          <p class="nabat-studio__lede">Full-wrap <strong>Warm Ivory (#F4F2EE)</strong> apothecary dieline framed with soft faded olive-gold corner herbs, exclusively bearing the <strong>OPAAR Antique Gold (#C5AD70) Seed &amp; Orbit emblem</strong>. Structured across <strong>three 2.00" panels + a 0.25" glue seam</strong> with dual-language 13-botanical formula, <strong>Chittagong Unani Research Center</strong> association, Mfg/Exp/MRP, and scannable EAN-13 barcode.</p>
         </div>
         <dl class="nabat-studio__specs">
-          <div><dt>Bottle Dimensions</dt><dd>4.00" Total · ~3.00" Straight Body</dd></div>
-          <div><dt>Portrait Label Trim</dt><dd>2.00" × 2.65" (Incl. 0.20" Glue Seam)</dd></div>
-          <div><dt>Print Stock</dt><dd>Oil-Proof Matte BOPP Digital Print</dd></div>
+          <div><dt>Trim Geometry</dt><dd>6.25" × 3.00" (158.8 × 76.2 mm)</dd></div>
+          <div><dt>Panel Architecture</dt><dd>3 × 2.00" Panels + 0.25" Glue Seam</dd></div>
+          <div><dt>Flagship Palette</dt><dd>Warm Ivory · Deep Moss · Olive · Gold</dd></div>
           <div><dt>Export Formats</dt><dd>600 DPI PNG · 600 DPI JPEG · Vector SVG</dd></div>
         </dl>
       </header>
@@ -202,26 +204,25 @@ export function renderNabatPackagingPage() {
         <div class="nabat-toolbar__group">
           <span class="nabat-toolbar__label">Edition</span>
           <div class="nabat-segmented">
-            <button type="button" class="nabat-seg-btn" data-surface-choice="moss" aria-pressed="true">Moss Green Flagship</button>
-            <button type="button" class="nabat-seg-btn" data-surface-choice="paper" aria-pressed="false">Warm Paper</button>
+            <button type="button" class="nabat-seg-btn" data-surface-choice="paper" aria-pressed="true">Warm Ivory Flagship</button>
+            <button type="button" class="nabat-seg-btn" data-surface-choice="moss" aria-pressed="false">Moss Nocturne</button>
             <button type="button" class="nabat-seg-btn" data-surface-choice="split" aria-pressed="false">Compare Both</button>
           </div>
-          <span class="nabat-toolbar__label">Layout</span>
+          <span class="nabat-toolbar__label">Width</span>
           <div class="nabat-segmented">
-            <button type="button" class="nabat-seg-btn" data-layout-choice="wrap-360" aria-pressed="true">360° Wrap + Glue</button>
-            <button type="button" class="nabat-seg-btn" data-layout-choice="front-stack" aria-pressed="false">Front-Stack Portrait</button>
+            <button type="button" class="nabat-seg-btn" data-width-choice="6.0" aria-pressed="false">6.00"</button>
+            <button type="button" class="nabat-seg-btn" data-width-choice="6.25" aria-pressed="true">6.25" Rec.</button>
+            <button type="button" class="nabat-seg-btn" data-width-choice="6.5" aria-pressed="false">6.50"</button>
           </div>
           <span class="nabat-toolbar__label">Height</span>
           <div class="nabat-segmented">
-            <button type="button" class="nabat-seg-btn" data-height-choice="2.5" aria-pressed="false">2.50"</button>
-            <button type="button" class="nabat-seg-btn" data-height-choice="2.65" aria-pressed="true">2.65" Rec.</button>
             <button type="button" class="nabat-seg-btn" data-height-choice="2.75" aria-pressed="false">2.75"</button>
-            <button type="button" class="nabat-seg-btn" data-height-choice="3.0" aria-pressed="false">3.00"</button>
+            <button type="button" class="nabat-seg-btn" data-height-choice="3.0" aria-pressed="true">3.00" Rec.</button>
           </div>
           <span class="nabat-toolbar__label">Scale</span>
           <div class="nabat-segmented">
-            <button type="button" class="nabat-seg-btn" data-scale-choice="fit" aria-pressed="true">Studio Zoom</button>
-            <button type="button" class="nabat-seg-btn" data-scale-choice="actual" aria-pressed="false">1:1 True 2.00"</button>
+            <button type="button" class="nabat-seg-btn" data-scale-choice="fit" aria-pressed="true">Studio Fit</button>
+            <button type="button" class="nabat-seg-btn" data-scale-choice="actual" aria-pressed="false">1:1 Physical Size</button>
           </div>
         </div>
         <div class="nabat-toolbar__group">
@@ -229,14 +230,14 @@ export function renderNabatPackagingPage() {
         </div>
       </div>
 
-      <p class="nabat-status-toast" data-nabat-toast role="status" aria-live="polite">Flagship 2.00" × 2.65" Moss Green dieline ready · Export 600 DPI PNG, JPEG, or Vector SVG below.</p>
+      <p class="nabat-status-toast" data-nabat-toast role="status" aria-live="polite">Flagship 6.25" × 3.00" Warm Ivory 3-panel dieline ready · Export 600 DPI PNG, JPEG, or Vector SVG below.</p>
 
       <section class="nabat-section" aria-labelledby="nabat-dielines-heading">
         <div class="nabat-section__head">
           <div>
             <span class="nabat-studio__kicker">01 · True 1:1 Vector &amp; 600 DPI Print Studio</span>
-            <h2 id="nabat-dielines-heading">2.00" Portrait Bottle Label — Live Dieline &amp; PNG/JPEG Exporter</h2>
-            <p>Every change to height, tagline, batch/MRP fields, or layout updates both the live vector SVG and the 600 DPI PNG/JPEG raster output identically.</p>
+            <h2 id="nabat-dielines-heading">3-Panel Full-Wrap Bottle Label — Live Dieline &amp; Print Exporter</h2>
+            <p>Adjust dimensions, batch/Mfg/Exp dates, MRP, research credit, glance highlight, or EAN-13 barcode digits below; both the vector SVG and 600 DPI PNG/JPEG downloads update identically.</p>
           </div>
         </div>
 
@@ -246,7 +247,7 @@ export function renderNabatPackagingPage() {
           <div class="nabat-press-checks" role="group" aria-label="Press guides and export options">
             <label><input type="checkbox" data-guide-toggle="trim" checked> Trim &amp; 2mm Bleed</label>
             <label><input type="checkbox" data-guide-toggle="safe" checked> 2mm Safe Zone</label>
-            <label><input type="checkbox" data-guide-toggle="glue" checked> 0.20" Glue Overlap</label>
+            <label><input type="checkbox" data-guide-toggle="glue" checked> 0.25" Glue Seam</label>
             <label><input type="checkbox" data-export-bleed checked> Include Bleed &amp; Crop Marks in Download</label>
           </div>
           <div class="nabat-press-modes">
@@ -261,22 +262,38 @@ export function renderNabatPackagingPage() {
           </div>
         </div>
 
-        <div class="nabat-run-fields" role="group" aria-label="Bangladesh D2C and retail label details">
+        <div class="nabat-run-fields" role="group" aria-label="Handmade batch, Unani research credit, dates, MRP, and barcode details">
           <label>
             <span>Batch Code</span>
             <input type="text" maxlength="28" value="${escapeHtml(packaging.product.runDefaults.batchNo)}" data-run-field="batchNo">
           </label>
           <label>
-            <span>Mfg &amp; Exp Date</span>
-            <input type="text" maxlength="32" value="${escapeHtml(packaging.product.runDefaults.mfgExp)}" data-run-field="mfgExp">
+            <span>Manufacture Date</span>
+            <input type="text" maxlength="24" value="${escapeHtml(packaging.product.runDefaults.mfgDate)}" data-run-field="mfgDate">
+          </label>
+          <label>
+            <span>Expiry Date</span>
+            <input type="text" maxlength="24" value="${escapeHtml(packaging.product.runDefaults.expDate)}" data-run-field="expDate">
           </label>
           <label>
             <span>Retail MRP (BDT ৳)</span>
             <input type="text" maxlength="24" value="${escapeHtml(packaging.product.runDefaults.mrpBdt)}" data-run-field="mrpBdt">
           </label>
           <label>
+            <span>Unani Research Association</span>
+            <input type="text" maxlength="46" value="${escapeHtml(packaging.product.runDefaults.researchCenter)}" data-run-field="researchCenter">
+          </label>
+          <label>
+            <span>One-Glance Highlight Band</span>
+            <input type="text" maxlength="48" value="${escapeHtml(packaging.product.runDefaults.glanceLine)}" data-run-field="glanceLine">
+          </label>
+          <label>
             <span>Origin &amp; Storefront</span>
             <input type="text" maxlength="32" value="${escapeHtml(packaging.product.runDefaults.originLine)}" data-run-field="originLine">
+          </label>
+          <label>
+            <span>EAN-13 Barcode Digits</span>
+            <input type="text" maxlength="13" inputmode="numeric" value="${escapeHtml(packaging.product.runDefaults.barcodeDigits)}" data-run-field="barcodeDigits">
           </label>
         </div>
 
@@ -285,8 +302,8 @@ export function renderNabatPackagingPage() {
         </div>
 
         <div class="nabat-dielines">
-          ${renderDielineCard('moss')}
           ${renderDielineCard('paper')}
+          ${renderDielineCard('moss')}
         </div>
       </section>
 
@@ -294,8 +311,8 @@ export function renderNabatPackagingPage() {
         <div class="nabat-section__head">
           <div>
             <span class="nabat-studio__kicker">02 · Live 360° Bottle Mockup</span>
-            <h2 id="nabat-mockups-heading">15 mL Amber Glass Dropper Bottle — Dual Colorway Study</h2>
-            <p>Your exact <strong>2.00" portrait NABAT label</strong> wrapped live onto studio bottle photography. Rotate or drag horizontally on either bottle to inspect the Front hero (0°), Side divider (90°), 13-herb Back formula (180°), and 0.20" Glue Overlap seam (245°).</p>
+            <h2 id="nabat-mockups-heading">15 mL Amber Glass Dropper Bottle — Warm Ivory Flagship &amp; Companion Wrap</h2>
+            <p>Your exact <strong>3-panel Warm Ivory NABAT label</strong> wrapped live onto studio amber bottle photography. Drag horizontally or select angle presets to inspect Center Hero (0°), Right Care/Dates/Barcode (115°), the Back 0.25" Glue Seam (180°), and Left 13-Herb Formula &amp; Chittagong Unani Research Center attribution (245°).</p>
           </div>
         </div>
 
@@ -303,47 +320,47 @@ export function renderNabatPackagingPage() {
           <div class="nabat-turntable-bar__presets">
             <span class="nabat-toolbar__label">Bottle Angle</span>
             <div class="nabat-segmented">
-              <button type="button" class="nabat-seg-btn" data-rotate-preset="0" aria-pressed="true">Front (0°)</button>
-              <button type="button" class="nabat-seg-btn" data-rotate-preset="90" aria-pressed="false">Side (90°)</button>
-              <button type="button" class="nabat-seg-btn" data-rotate-preset="180" aria-pressed="false">Back Formula (180°)</button>
-              <button type="button" class="nabat-seg-btn" data-rotate-preset="245" aria-pressed="false">Glue Seam (245°)</button>
+              <button type="button" class="nabat-seg-btn" data-rotate-preset="0" aria-pressed="true">Center Hero (0°)</button>
+              <button type="button" class="nabat-seg-btn" data-rotate-preset="115" aria-pressed="false">Right · Dates &amp; Barcode (115°)</button>
+              <button type="button" class="nabat-seg-btn" data-rotate-preset="180" aria-pressed="false">Glue Seam (180°)</button>
+              <button type="button" class="nabat-seg-btn" data-rotate-preset="245" aria-pressed="false">Left · 13 Herbs &amp; Unani (245°)</button>
             </div>
           </div>
           <label class="nabat-turntable-bar__slider">
             <span>Spin 0°–360°</span>
             <input type="range" min="0" max="360" step="1" value="0" data-rotate-slider aria-label="Rotate both 15 mL bottle mockups 0 to 360 degrees">
-            <strong class="nabat-num" data-rotate-readout>0° · Front Hero</strong>
+            <strong class="nabat-num" data-rotate-readout>0° · Center Hero</strong>
           </label>
         </div>
 
         <div class="nabat-mockup-grid">
           <figure class="nabat-mockup-card">
-            <div class="nabat-mockup-card__media" data-mockup-drag="moss" title="Drag left or right to rotate both 15 mL bottles">
-              <img class="nabat-mockup-card__base" data-bottle-base="moss" src="/assets/brand/nabat/nabat-blank-bottle-moss.jpg" alt="OPAR NABAT 15ml amber glass serum dropper bottle with live Moss Green Flagship label on dark stone" width="896" height="1200" loading="eager" referrerpolicy="no-referrer">
-              <canvas class="nabat-mockup-card__canvas" data-bottle-mockup="moss" width="750" height="1000" aria-label="Live interactive 360-degree Moss Green Flagship 15 mL bottle mockup"></canvas>
+            <div class="nabat-mockup-card__media" data-mockup-drag="paper" title="Drag left or right to rotate both 15 mL bottles">
+              <img class="nabat-mockup-card__base" data-bottle-base="paper" src="/assets/brand/nabat/nabat-blank-bottle-paper.jpg" alt="OPAAR NABAT 15ml amber glass serum dropper bottle with live Warm Ivory label on limestone plinth beside folded leaflet" width="896" height="1200" loading="eager" referrerpolicy="no-referrer">
+              <canvas class="nabat-mockup-card__canvas" data-bottle-mockup="paper" width="750" height="1000" aria-label="Live interactive 360-degree Warm Ivory Flagship 15 mL bottle mockup"></canvas>
             </div>
             <figcaption>
-              <span class="nabat-mockup-card__meta">Sample A · Flagship Look · Moss Green + Antique Gold</span>
-              <strong>Deep Moss Green (#2F332B) + Warm White (#F4F2EE) + Gold (#C5AD70)</strong>
-              <p>Live-mapped from Section 01: oil-proof matte BOPP flooded with #2F332B, crisp Warm White 13-herb formula on the back, and Antique Gold accents.</p>
+              <span class="nabat-mockup-card__meta">Sample A · Flagship Look · Warm Ivory + Deep Moss + Antique Gold</span>
+              <strong>Warm Ivory Paper (#F4F2EE) + Deep Moss Ink (#2F332B) + Olive &amp; Gold</strong>
+              <p>Flagship edition: crisp readability across dual-language herbs, faded olive-gold corner sprigs clear of text, and exclusive OPAAR gold crest.</p>
               <div class="nabat-mockup-card__actions">
-                <span class="nabat-mockup-card__spec" data-mockup-spec>2.00" × 2.65" · 360° Wrap</span>
-                <button type="button" class="nabat-action-btn" data-download-mockup="moss">Save Mockup PNG</button>
+                <span class="nabat-mockup-card__spec" data-mockup-spec>6.25" × 3.00" · 3-Panel Wrap</span>
+                <button type="button" class="nabat-action-btn" data-download-mockup="paper">Save Mockup PNG</button>
               </div>
             </figcaption>
           </figure>
           <figure class="nabat-mockup-card">
-            <div class="nabat-mockup-card__media" data-mockup-drag="paper" title="Drag left or right to rotate both 15 mL bottles">
-              <img class="nabat-mockup-card__base" data-bottle-base="paper" src="/assets/brand/nabat/nabat-blank-bottle-paper.jpg" alt="OPAR NABAT 15ml amber glass serum dropper bottle with live Warm Paper label on limestone plinth beside folded leaflet" width="896" height="1200" loading="eager" referrerpolicy="no-referrer">
-              <canvas class="nabat-mockup-card__canvas" data-bottle-mockup="paper" width="750" height="1000" aria-label="Live interactive 360-degree Warm Paper 15 mL bottle mockup"></canvas>
+            <div class="nabat-mockup-card__media" data-mockup-drag="moss" title="Drag left or right to rotate both 15 mL bottles">
+              <img class="nabat-mockup-card__base" data-bottle-base="moss" src="/assets/brand/nabat/nabat-blank-bottle-moss.jpg" alt="OPAAR NABAT 15ml amber glass serum dropper bottle with live Moss Nocturne companion label on dark stone" width="896" height="1200" loading="eager" referrerpolicy="no-referrer">
+              <canvas class="nabat-mockup-card__canvas" data-bottle-mockup="moss" width="750" height="1000" aria-label="Live interactive 360-degree Moss Nocturne 15 mL bottle mockup"></canvas>
             </div>
             <figcaption>
-              <span class="nabat-mockup-card__meta">Sample B · Companion Look · Warm Paper</span>
-              <strong>Warm Cotton Paper (#F4F2EE) + Moss Ink (#2F332B)</strong>
-              <p>Matches the enclosed folded Bengali leaflet stock directly and gives maximum legibility for compact 2-inch wrap labels.</p>
+              <span class="nabat-mockup-card__meta">Sample B · Companion Look · Moss Nocturne + Pure White + Gold</span>
+              <strong>Deep Moss Green (#2F332B) + Pure White (#FFFFFF) + Gold (#C5AD70)</strong>
+              <p>Identical 3-panel proportions in dark Moss Nocturne with Antique Gold olive-foil accents and high-contrast barcode block.</p>
               <div class="nabat-mockup-card__actions">
-                <span class="nabat-mockup-card__spec" data-mockup-spec>2.00" × 2.65" · 360° Wrap</span>
-                <button type="button" class="nabat-action-btn" data-download-mockup="paper">Save Mockup PNG</button>
+                <span class="nabat-mockup-card__spec" data-mockup-spec>6.25" × 3.00" · 3-Panel Wrap</span>
+                <button type="button" class="nabat-action-btn" data-download-mockup="moss">Save Mockup PNG</button>
               </div>
             </figcaption>
           </figure>
@@ -354,8 +371,8 @@ export function renderNabatPackagingPage() {
         <div class="nabat-section__head">
           <div>
             <span class="nabat-studio__kicker">03 · Color &amp; Ink Standards</span>
-            <h2 id="nabat-palette-heading">Exact OPAR Brand Swatches (HEX, RGB, CMYK &amp; Pantone)</h2>
-            <p>Never mix bright greens or pure #FFFFFF/#000000 whites. Use these exact calibrated values across bottle printing, box inserts, and storefront photography.</p>
+            <h2 id="nabat-palette-heading">Exact OPAAR Brand Swatches (HEX, RGB, CMYK &amp; Pantone)</h2>
+            <p>Calibrated for Warm Ivory matte cotton stock, Deep Moss ink, Herbarium Olive accents, and Antique Brass Gold foil.</p>
           </div>
         </div>
         <div class="nabat-swatch-grid">${swatchCardsHtml}</div>
@@ -366,7 +383,7 @@ export function renderNabatPackagingPage() {
           <div>
             <span class="nabat-studio__kicker">04 · Typographic Scale</span>
             <h2 id="nabat-type-heading">Trilingual Font Architecture (English · Arabic · Bengali)</h2>
-            <p>Optical print sizing tuned for a 2.00 in portrait wrap label on a 4 in glass bottle and an A5 folded insert leaflet.</p>
+            <p>Optical print sizing tuned for the 6.25" × 3.00" 3-panel wrap label and enclosed A5 folded insert leaflet.</p>
           </div>
         </div>
         <div class="nabat-table-wrap">
@@ -376,7 +393,7 @@ export function renderNabatPackagingPage() {
                 <th scope="col">Role</th>
                 <th scope="col">Font Family</th>
                 <th scope="col">Weights</th>
-                <th scope="col">2" Portrait Bottle Scale</th>
+                <th scope="col">3-Panel Label Scale</th>
                 <th scope="col">Folded Leaflet Scale</th>
               </tr>
             </thead>
@@ -390,7 +407,7 @@ export function renderNabatPackagingPage() {
           <div>
             <span class="nabat-studio__kicker">05 · Enclosed Printed Insert</span>
             <h2 id="nabat-leaflet-heading">Organized Bilingual Folded Leaflet (Drafted Usage &amp; Safety Matrix)</h2>
-            <p>All six traditional usage categories, age-based drop dosages, post-dose water/tea timing rules, and ingredient percentages organized into clean editorial panels—keeping your exact drafted cautions clearly separated so reviewers can verify medical &amp; legal readiness prior to final print.</p>
+            <p>All six traditional usage categories, age-based drop dosages, post-dose water/tea timing rules, and ingredient percentages organized into clean editorial panels—keeping your exact drafted cautions clearly separated prior to final print verification.</p>
           </div>
           <div class="nabat-segmented" role="group" aria-label="Filter leaflet sections">
             <button type="button" class="nabat-seg-btn" data-leaflet-filter="all" aria-pressed="true">All (6)</button>
@@ -403,13 +420,13 @@ export function renderNabatPackagingPage() {
         <div class="nabat-leaflet">
           <div class="nabat-leaflet__cover">
             <div>
-              <span class="nabat-studio__kicker">OPAR · Enclosed Apothecary Notes</span>
+              <span class="nabat-studio__kicker">OPAAR · Enclosed Apothecary Notes</span>
               <h3>NABAT <span class="nabat-arabic-inline" lang="ar" dir="rtl">${escapeHtml(packaging.product.arabicName)}</span> — প্রাকৃতিক ভেষজ তেলের মিশ্রণ</h3>
-              <p class="nabat-leaflet__subtitle-bn">Rooted in Nature, Inspired by Tradition · 15 mL Small-Batch Botanical Oil</p>
+              <p class="nabat-leaflet__subtitle-bn">Handmade Botanical Oil · In association with Chittagong Unani Research Center · 15 mL</p>
             </div>
             <div>
               <span class="nabat-studio__kicker">Front Cover Spec</span>
-              <p class="nabat-swatch-card__usage">Print on 110 gsm Warm Cotton (#F4F2EE) stock · Matte uncoated touch</p>
+              <p class="nabat-swatch-card__usage">Print on 110 gsm Warm Ivory Cotton (#F4F2EE) stock · Matte uncoated touch</p>
             </div>
           </div>
 
@@ -453,18 +470,18 @@ export function renderNabatPackagingPage() {
     </div>`;
 
   return documentPage({
-    title: 'OPAR NABAT (نبات) — 2" Portrait Bottle Label & 600 DPI Print Studio',
-    description: 'Internal OPAR packaging studio for NABAT 15 mL botanical oil (4" bottle, 3" body, 2" wrap width with glue seam): true 1:1 SVG dieline, 600 DPI PNG and JPEG exports, and organized Bengali leaflet.',
+    title: 'OPAAR NABAT (نبات) — 3" × 6.25" Warm Ivory Bottle Label & 600 DPI Studio',
+    description: 'Internal OPAAR packaging studio for NABAT 15 mL handmade botanical oil (6.25" × 3.00" 3-panel Warm Ivory wrap with 0.25" glue seam): true 1:1 SVG dieline, 600 DPI PNG and JPEG exports, and organized Bengali leaflet.',
     canonical: '/brand-preview/nabat-packaging/',
     theme: 'theme-paper',
     robots: 'noindex, nofollow',
-    previewLabel: 'Design Studio Draft — OPAR NABAT (2.00" × 2.65" Portrait Label & 600 DPI Export).',
+    previewLabel: 'Design Studio Draft — OPAAR NABAT (6.25" × 3.00" Warm Ivory 3-Panel Label & 600 DPI Export).',
     stylesheets: ['/assets/brand-preview.css', '/assets/nabat-studio.css'],
     scripts: ['/assets/nabat-dieline-engine.js', '/assets/nabat-studio.js'],
     bodyClass: 'brand-preview-document nabat-studio-document',
     seo: {
       type: 'page',
-      context: 'OPAR packaging design specimen and print proofing sheet.'
+      context: 'OPAAR NABAT Warm Ivory packaging design specimen and print proofing sheet.'
     },
     content
   });

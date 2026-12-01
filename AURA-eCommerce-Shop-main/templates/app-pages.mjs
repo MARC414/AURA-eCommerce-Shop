@@ -175,7 +175,7 @@ function checkoutSection() {
                   <h2>Reference <span data-checkout-reference data-v2-proforma-ref>—</span></h2>
                   <p class="small-note" data-v2-proforma-recipient></p>
                 </div>
-                ${medallionPictureMarkup('paper', { className: 'v2-proforma__seal', alt: 'OPAR archival seal', width: 64, height: 64 })}
+                ${medallionPictureMarkup('paper', { className: 'v2-proforma__seal', alt: 'OPAAR archival seal', width: 64, height: 64 })}
               </div>
               <p class="v2-proforma__copy" data-checkout-confirmation-copy>Your request is saved in this browser. ${BRAND} replies with a written invoice before anything is paid.</p>
               <p class="small-note" data-checkout-confirmation-method></p>
@@ -226,7 +226,7 @@ function orderSection() {
         <h2 id="order-lookup-heading">Look up a request</h2>
         <form class="order-lookup-form" data-order-form>
           <div class="field-grid">
-            <label class="field"><span>Invoice reference</span><input name="reference" required placeholder="e.g. OPAR-261121-ABCD" autocomplete="off"></label>
+            <label class="field"><span>Invoice reference</span><input name="reference" required placeholder="e.g. OPAAR-261121-ABCD" autocomplete="off"></label>
             <label class="field"><span>Email address used at checkout</span><input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>
           </div>
           <button class="button button-primary button-inline" type="submit">Look up request ${arrow}</button>
@@ -286,7 +286,7 @@ function renderSacredMossPage(page, shellOptions) {
 
   const musicPlate = isMusic ? `
     <section class="v2-listening-plate" aria-labelledby="v2-listening-title">
-      ${medallionPictureMarkup('ground', { className: 'v2-listening-seal', alt: 'OPAR double-ring listening seal', width: 190, height: 190 })}
+      ${medallionPictureMarkup('ground', { className: 'v2-listening-seal', alt: 'OPAAR double-ring listening seal', width: 190, height: 190 })}
       <span class="eyebrow">Dark Linen Acoustic Chamber · Consent-First Plate</span>
       <h2 id="v2-listening-title" class="v2-listening-title">Raga Yaman — Evening Alap Study</h2>
       <p class="v2-listening-credit">Attribution held at source &middot; Artist Channel Embed Slot</p>
@@ -494,7 +494,7 @@ function renderJournalBridge(bridge) {
     links.push(`<a class="text-link" href="${escapeHtml(bridge.secondaryLink.href)}">${escapeHtml(bridge.secondaryLink.label)} ${arrow}</a>`);
   }
   return `
-    <aside class="v2-journal-bridge" aria-label="${escapeHtml(bridge.eyebrow || 'OPAR Product Bridge')}">
+    <aside class="v2-journal-bridge" aria-label="${escapeHtml(bridge.eyebrow || 'OPAAR Product Bridge')}">
       <div class="v2-journal-bridge__copy">
         ${bridge.eyebrow ? `<span class="eyebrow">${escapeHtml(bridge.eyebrow)}</span>` : ''}
         ${bridge.title ? `<h3>${escapeHtml(bridge.title)}</h3>` : ''}
@@ -761,7 +761,7 @@ function renderComplianceFaqSection(page) {
     {
       index: '01 · Supplier verification',
       title: 'Named makers & UK/EU Responsible Persons',
-      body: 'Marketplace listings frequently mask who actually manufactures an item. OPAR traces beyond reseller storefronts to the factory name, country of origin, and statutory Responsible Person—explicitly recording gaps such as malformed EU addresses or missing Great Britain representatives.'
+      body: 'Marketplace listings frequently mask who actually manufactures an item. OPAAR traces beyond reseller storefronts to the factory name, country of origin, and statutory Responsible Person—explicitly recording gaps such as malformed EU addresses or missing Great Britain representatives.'
     },
     {
       index: '02 · INCI ingredient listings',
@@ -1017,7 +1017,7 @@ export function renderStaticPage(page, documentOptions = {}) {
 export function renderNotFoundPage() {
   return documentPage({
     title: 'Page not found (404)',
-    description: 'The requested page could not be found on OPAR. Browse the six shop rooms, discover partner offers, or search the catalogue.',
+    description: 'The requested page could not be found on OPAAR. Browse the six shop rooms, discover partner offers, or search the catalogue.',
     canonical: '/404.html',
     robots: 'noindex, nofollow',
     theme: 'theme-paper',

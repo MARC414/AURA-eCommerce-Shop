@@ -1,5 +1,5 @@
 /**
- * OPAR Progressive Editorial Enhancements (loaded on primary generated pages).
+ * OPAAR Progressive Editorial Enhancements (loaded on primary generated pages).
  * Zero external requests, zero telemetry, safe under prefers-reduced-motion.
  */
 (function () {

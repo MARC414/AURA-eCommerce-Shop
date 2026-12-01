@@ -129,14 +129,14 @@ test('the affiliate action preserves the exact referral token and opens external
   assert.match(action, /target="_blank"/);
   assert.match(action, /rel="sponsored noopener noreferrer"/);
   assert.match(action, /aria-describedby="offer-disclosure"/);
-  assert.match(affiliatePage, /OPAR may earn a commission if you buy through this link/);
+  assert.match(affiliatePage, /OPAAR may earn a commission if you buy through this link/);
 });
 
 test('affiliate pages never contain AURA purchase or quantity controls', () => {
   const main = affiliatePage.slice(affiliatePage.indexOf('<main'), affiliatePage.indexOf('</main>'));
   assert.doesNotMatch(main, /data-quantity-change|data-variant|button-closed|<form\b|\/checkout/);
   assert.match(affiliatePage, /Partner offer/);
-  assert.match(affiliatePage, /No OPAR cart or checkout/);
+  assert.match(affiliatePage, /No OPAAR cart or checkout/);
 });
 
 test('unpriced partner listings defer price to merchant and sample shop pieces never invent ratings or urgency', () => {
@@ -372,10 +372,10 @@ test('the header is one row at every width, with one search control', async () =
   assert.doesNotMatch(css, /:has\(/);
   assert.equal((page.match(/aria-label="Primary navigation"/g) || []).length, 1, 'the nav is duplicated for mobile');
 
-  // 320px still fits: the wordmark drops its text, not its accessible name.
+  // 320px still fits cleanly with the single-image 1.5x Antique Gold lockup and accessible link label.
   assert.match(css, /@media \(max-width: 359px\) \{[\s\S]*?\.wordmark-text \{[^}]*clip: rect\(0, 0, 0, 0\)/);
-  assert.match(page, /<span class="wordmark-text">OPAR<\/span>/);
-  assert.match(page, /aria-label="OPAR home"/);
+  assert.match(page, /class="wordmark-lockup" src="\/assets\/brand\/opaar\/opaar-lockup-paper\.svg"/);
+  assert.match(page, /aria-label="OPAAR home"/);
 });
 
 test('the menu stays small and every published link has a generated page', () => {
@@ -1235,7 +1235,7 @@ test('Phase 6: checkout payment preferences are strictly neutral, WhatsApp discl
   const fakeStorage = {
     getItem: key => key === 'aura_order_requests_v1'
       ? JSON.stringify([{
-          reference: 'OPAR-261121-XK92',
+          reference: 'OPAAR-261121-XK92',
           createdAt: '2026-11-21T06:00:00.000Z',
           subtotal: 34,
           currency: 'GBP',
@@ -1248,14 +1248,14 @@ test('Phase 6: checkout payment preferences are strictly neutral, WhatsApp discl
   const fakeWin = { localStorage: fakeStorage, document: null };
   new Function('window', orderScript)(fakeWin);
   assert.ok(fakeWin.AuraOrderLookup && typeof fakeWin.AuraOrderLookup.getOrder === 'function');
-  const found = fakeWin.AuraOrderLookup.getOrder('opar-261121-xk92', 'BUYER@example.com');
+  const found = fakeWin.AuraOrderLookup.getOrder('opaar-261121-xk92', 'BUYER@example.com');
   assert.ok(found, 'matching reference and email (case-insensitive) should resolve');
   assert.equal(found.status, 'Request received — awaiting confirmation');
   assert.equal(found.paymentMethod, 'Domestic bank transfer after confirmation');
   assert.equal(found.items.length, 1);
-  assert.equal(fakeWin.AuraOrderLookup.getOrder('OPAR-261121-XK92', ''), null, 'blank email must return null');
-  assert.equal(fakeWin.AuraOrderLookup.getOrder('OPAR-261121-XK92', 'other@example.com'), null, 'wrong email must not leak order');
-  assert.equal(fakeWin.AuraOrderLookup.getOrder('OPAR-UNKNOWN', 'buyer@example.com'), null, 'wrong ref returns null');
+  assert.equal(fakeWin.AuraOrderLookup.getOrder('OPAAR-261121-XK92', ''), null, 'blank email must return null');
+  assert.equal(fakeWin.AuraOrderLookup.getOrder('OPAAR-261121-XK92', 'other@example.com'), null, 'wrong email must not leak order');
+  assert.equal(fakeWin.AuraOrderLookup.getOrder('OPAAR-UNKNOWN', 'buyer@example.com'), null, 'wrong ref returns null');
 });
 
 test('F1: static 404 recovery document builds without sitemap or search-index leakage', async () => {
@@ -1304,8 +1304,8 @@ test('remote non-homepage themes, emblems, favicons and showcase survive the fro
   for (const docHtml of paperPages) {
     assert.match(docHtml, /<body class="theme-paper v2-doc">/, 'commerce/about/policy routes render on Warm Paper');
     assert.match(docHtml, /<meta name="theme-color" content="#F4F2EE">/, 'Warm Paper emits paper theme-color');
-    assert.match(docHtml, /<header class="site-header">[\s\S]*src="\/assets\/brand\/web\/opar-mark-green\.svg"/, 'Warm Paper header uses green vector emblem');
-    assert.match(docHtml, /<footer class="site-footer\b[\s\S]*src="\/assets\/OPAR-brand-assets\/opar-mark-main\.svg"/, 'footer everywhere retains light SVG emblem');
+    assert.match(docHtml, /<header class="site-header">[\s\S]*src="\/assets\/brand\/opaar\/opaar-lockup-paper\.svg"/, 'Warm Paper header uses 1.5x Antique Gold + Deep Moss lockup');
+    assert.match(docHtml, /<footer class="site-footer\b[\s\S]*src="\/assets\/brand\/opaar\/opaar-lockup-moss\.svg"/, 'footer everywhere uses 1.5x Antique Gold + White lockup');
   }
 
   // Moss editorial routes retain upgraded branding and split-threshold footer.
@@ -1313,8 +1313,8 @@ test('remote non-homepage themes, emblems, favicons and showcase survive the fro
   for (const docHtml of mossPages) {
     assert.doesNotMatch(docHtml, /<body[^>]*class="theme-paper"/, 'Moss editorial/sanctuary routes stay dark');
     assert.match(docHtml, /<meta name="theme-color" content="#2F332B">/, 'Moss routes emit dark moss theme-color');
-    assert.match(docHtml, /<header class="site-header">[\s\S]*src="\/assets\/OPAR-brand-assets\/opar-mark-main\.svg"/, 'Moss header uses light SVG emblem');
-    assert.match(docHtml, /<footer class="site-footer\b[\s\S]*src="\/assets\/OPAR-brand-assets\/opar-mark-main\.svg"/, 'footer retains light SVG emblem');
+    assert.match(docHtml, /<header class="site-header">[\s\S]*src="\/assets\/brand\/opaar\/opaar-lockup-moss\.svg"/, 'Moss header uses 1.5x Antique Gold + White lockup');
+    assert.match(docHtml, /<footer class="site-footer\b[\s\S]*src="\/assets\/brand\/opaar\/opaar-lockup-moss\.svg"/, 'footer retains 1.5x Antique Gold + White lockup');
   }
 
   // Full favicon suite emitted and backed by real files
@@ -1335,10 +1335,10 @@ test('remote non-homepage themes, emblems, favicons and showcase survive the fro
   assert.equal(existsSync(new URL(`../public${brandJson.logo.assetPathOnDark}`, import.meta.url)), true);
   assert.equal(existsSync(new URL(`../public${brandJson.logo.assetPathOnLight}`, import.meta.url)), true);
 
-  // Promoted root homepage carries unified stylesheet & vector emblem
+  // Promoted root homepage carries unified stylesheet & 1.5x Antique Gold lockup
   assert.match(homePage, /href="\/assets\/non-home-branding\.css"/);
   assert.match(homePage, /href="\/assets\/v2-editorial\.css"/);
-  assert.match(homePage, /src="\/assets\/OPAR-brand-assets\/opar-mark-main\.svg"/);
+  assert.match(homePage, /src="\/assets\/brand\/opaar\/opaar-lockup-moss\.svg"/);
 
   // Non-homepage refinements are isolated from the frozen shared stylesheet.
   const css = await readFile(new URL('../public/assets/non-home-branding.css', import.meta.url), 'utf8');
@@ -1434,8 +1434,8 @@ test('Promoted Herbarium & Apothecary site serves root URLs with Trust & Clarity
   assert.match(aloePage, /<\/article>\s*<section class="v2-monograph-band"/, 'Monograph band sits fixed below top gallery/buy-box pair');
   assert.doesNotMatch(aloePage, /v2-habitat-plate|botanical-archipelago\.jpg/, 'Non-matching product omits generic herb habitat plate');
   assert.match(aloePage, /class="v2-folio-ref"/);
-  assert.match(aloePage, /data-v2-folio-sku[^>]*>OPAR-EC-02A</);
-  assert.match(aloePage, /data-variant-sku="OPAR-EC-02B"/);
+  assert.match(aloePage, /data-v2-folio-sku[^>]*>OPAAR-EC-02A</);
+  assert.match(aloePage, /data-variant-sku="OPAAR-EC-02B"/);
   assert.match(aloePage, /0 of 9 checks verified/);
   assert.match(aloePage, /data-v2-folio-rate[^>]*>£8\.50 GBP</);
   assert.match(aloePage, /data-v2-copy-folio/);
@@ -1573,9 +1573,9 @@ test('Pre-launch Compliance & FAQ section details supplier verification, INCI li
   assert.match(helpPage, /href="\/shop\/aloe-vera-soap\/#compliance-section"/);
   assert.match(helpPage, /href="\/shop\/ashwagandha-with-black-pepper\/#compliance-section"/);
   assert.match(helpPage, /class="faq-list v2-compliance-faq-list"/);
-  assert.match(helpPage, /How does OPAR verify suppliers and manufacturers\?/);
-  assert.match(helpPage, /How does OPAR handle INCI ingredient listings and Supplement Facts\?/);
-  assert.match(helpPage, /How does OPAR manage cosmetic safety reports \(CPSRs\) and batch laboratory testing\?/);
+  assert.match(helpPage, /How does OPAAR verify suppliers and manufacturers\?/);
+  assert.match(helpPage, /How does OPAAR handle INCI ingredient listings and Supplement Facts\?/);
+  assert.match(helpPage, /How does OPAAR manage cosmetic safety reports \(CPSRs\) and batch laboratory testing\?/);
   assert.match(helpPage, /"@type":"FAQPage"/);
 
   // Cross-links across customer journey
@@ -1700,17 +1700,17 @@ test('Standardized SEO service injects unique 120-160 char meta descriptions and
   assert.equal(resolveCanonicalUrl('shop/turmeric-cleansing-soap', { origin: '' }), '/shop/turmeric-cleansing-soap/');
   assert.equal(resolveCanonicalUrl('/404.html', { origin: '' }), '/404.html');
   assert.equal(
-    resolveCanonicalUrl('/shop/turmeric-cleansing-soap', { origin: 'https://opar.shop/' }),
-    'https://opar.shop/shop/turmeric-cleansing-soap/'
+    resolveCanonicalUrl('/shop/turmeric-cleansing-soap', { origin: 'https://opaar.shop/' }),
+    'https://opaar.shop/shop/turmeric-cleansing-soap/'
   );
   const absDoc = resolveDocumentSeo({
     title: 'Turmeric Bar',
     description: 'Clean botanical bar.',
     canonical: '/shop/turmeric-cleansing-soap/',
-    origin: 'https://opar.shop',
-    seo: { context: 'Everyday Care folio at OPAR with invoice-first inquiry.' }
+    origin: 'https://opaar.shop',
+    seo: { context: 'Everyday Care folio at OPAAR with invoice-first inquiry.' }
   });
-  assert.equal(absDoc.canonical, 'https://opar.shop/shop/turmeric-cleansing-soap/');
+  assert.equal(absDoc.canonical, 'https://opaar.shop/shop/turmeric-cleansing-soap/');
   assert.ok(absDoc.description.length >= 120 && absDoc.description.length <= 160);
 
   // 2. Render every customer route + 404 + brand-preview specimens and audit uniqueness & length
@@ -1770,7 +1770,7 @@ test('Standardized SEO service injects unique 120-160 char meta descriptions and
   };
   const noop = () => {};
   const fakeWin = {
-    location: { origin: 'https://opar.shop', pathname: '/shop/turmeric-cleansing-soap/' },
+    location: { origin: 'https://opaar.shop', pathname: '/shop/turmeric-cleansing-soap/' },
     localStorage: { getItem: () => null },
     addEventListener: noop
   };
@@ -1781,11 +1781,11 @@ test('Standardized SEO service injects unique 120-160 char meta descriptions and
     querySelector: sel => sel === 'link[rel="canonical"]' ? canonEl : sel === 'meta[property="og:url"]' ? ogEl : null
   };
   new Function('window', 'document', siteJs)(fakeWin, fakeDoc);
-  assert.equal(canonEl.getAttribute('href'), 'https://opar.shop/shop/turmeric-cleansing-soap/');
-  assert.equal(ogEl.getAttribute('content'), 'https://opar.shop/shop/turmeric-cleansing-soap/');
+  assert.equal(canonEl.getAttribute('href'), 'https://opaar.shop/shop/turmeric-cleansing-soap/');
+  assert.equal(ogEl.getAttribute('content'), 'https://opaar.shop/shop/turmeric-cleansing-soap/');
 });
 
-test('Flagship Ashwagandha guide renders inside Plants & practice with AEO/SEO schema, structured tables, OPAR product bridges, and tiered 32-URL archive', () => {
+test('Flagship Ashwagandha guide renders inside Plants & practice with AEO/SEO schema, structured tables, OPAAR product bridges, and tiered 32-URL archive', () => {
   const guide = journalEntries.find(e => e.slug === 'ashwagandha-extracts-dosage-safety-guide');
   assert.ok(guide, 'flagship Ashwagandha guide exists in journal.json');
   assert.equal(guide.desk, 'plants-and-practice');
@@ -1930,7 +1930,7 @@ test('validateJournalEntry enforces Botanical Cluster Blueprint SEO, formatting,
   assert.throws(() => validateJournalEntry(missingQuickAnswer), /quickAnswer/);
 });
 
-test('NABAT 15 mL portrait packaging studio sums 13 botanicals to 100%, validates 2.00" × 2.65" geometry, and exposes PNG/JPEG/SVG export controls', async () => {
+test('NABAT 15 mL 3-panel Warm Ivory packaging studio sums 13 botanicals to 100%, validates 6.25" × 3.00" geometry, Unani attribution, EAN-13 barcode, and PNG/JPEG/SVG exports', async () => {
   await import('../public/assets/nabat-dieline-engine.js');
   const engine = globalThis.NabatDielineEngine;
 
@@ -1939,28 +1939,44 @@ test('NABAT 15 mL portrait packaging studio sums 13 botanicals to 100%, validate
   const pctSum = nabatData.ingredients.reduce((acc, item) => acc + parseFloat(item.pct), 0);
   assert.equal(pctSum, 100, 'NABAT botanical ratios must total 100%');
   assert.equal(nabatData.leafletSections.length, 6);
-  assert.equal(nabatData.product.dielineSpec.trimWidthIn, 2.0);
-  assert.equal(nabatData.product.dielineSpec.bottleTotalHeightIn, 4.0);
-  assert.equal(nabatData.product.dielineSpec.bottleBodyHeightIn, 3.0);
+  assert.equal(nabatData.product.dielineSpec.trimWidthIn, 6.25);
+  assert.equal(nabatData.product.dielineSpec.trimHeightIn, 3.0);
+  assert.equal(nabatData.product.dielineSpec.glueOverlapIn, 0.25);
+  assert.equal(nabatData.product.dielineSpec.panelsCount, 3);
+  assert.equal(nabatData.product.runDefaults.researchCenter, 'Chittagong Unani Research Center');
 
-  // Verify 600 DPI pixel math for 2.00" × 2.65" + 2mm bleed
-  const metrics = engine.computeMetrics({ heightIn: 2.65, dpi: 600, includeBleed: true });
-  assert.equal(metrics.trimMmW, 50.8);
-  assert.equal(metrics.trimMmH, 67.3);
-  assert.equal(metrics.pxW, 1294);
-  assert.equal(metrics.pxH, 1684);
+  // Verify 600 DPI pixel math for 6.25" × 3.00" + 2mm bleed (158.8 × 76.2 mm trim)
+  const metrics = engine.computeMetrics({ widthIn: 6.25, heightIn: 3.0, dpi: 600, includeBleed: true });
+  assert.equal(metrics.trimMmW, 158.8);
+  assert.equal(metrics.trimMmH, 76.2);
+  assert.equal(metrics.glueIn, 0.25);
+  assert.equal(metrics.pxW, 3846);
+  assert.equal(metrics.pxH, 1894);
 
-  const frontStackSvg = engine.buildSvg({
-    variant: 'moss',
-    layoutMode: 'front-stack',
+  const ean = engine.encodeEan13('8906001015012');
+  assert.equal(ean.digits.length, 13);
+  assert.equal(ean.pattern.length, 95);
+
+  const paperWrapSvg = engine.buildSvg({
+    variant: 'paper',
+    widthIn: 6.25,
     heightIn: 3.0,
     ingredients: nabatData.ingredients,
+    runFields: nabatData.product.runDefaults,
     forExport: true
   });
-  assert.match(frontStackSvg, /height="80\.2mm"/);
-  assert.match(frontStackSvg, /NABAT/);
-  assert.match(frontStackSvg, /লবঙ্গ তেল · Clove Oil/);
-  assert.match(frontStackSvg, /গোল মরিচ · Black Pepper/);
+  assert.match(paperWrapSvg, /width="162\.8mm"/);
+  assert.match(paperWrapSvg, /height="80\.2mm"/);
+  assert.match(paperWrapSvg, /NABAT/);
+  assert.match(paperWrapSvg, /نبات/);
+  assert.match(paperWrapSvg, /Chittagong Unani Research Center/);
+  assert.match(paperWrapSvg, /13 BOTANICALS/);
+  assert.match(paperWrapSvg, /HANDMADE BOTANICAL OIL/);
+  assert.match(paperWrapSvg, /লবঙ্গ তেল/);
+  assert.match(paperWrapSvg, /Clove Oil/);
+  assert.match(paperWrapSvg, /গোল মরিচ/);
+  assert.match(paperWrapSvg, /Black Pepper/);
+  assert.doesNotMatch(paperWrapSvg, /Naturally Derived/i, 'No third-party seals allowed alongside OPAAR');
 
   assert.ok(engine.BOTTLE_CALIBRATION?.moss && engine.BOTTLE_CALIBRATION?.paper, 'Bottle calibration profiles exist');
   assert.ok(engine.BOTTLE_CALIBRATION.moss.bodyX1 > engine.BOTTLE_CALIBRATION.moss.bodyX0);
@@ -1972,16 +1988,20 @@ test('NABAT 15 mL portrait packaging studio sums 13 botanicals to 100%, validate
   assert.match(html, /<link rel="canonical" href="[^"]*\/brand-preview\/nabat-packaging\/">/);
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   assert.match(html, /NABAT[\s\S]*نبات/);
-  assert.match(html, /\/assets\/brand\/nabat\/nabat-blank-bottle-moss\.jpg/);
+  assert.match(html, /Chittagong Unani Research Center/);
+  assert.match(html, /6\.25" × 3\.00"/);
   assert.match(html, /\/assets\/brand\/nabat\/nabat-blank-bottle-paper\.jpg/);
-  assert.match(html, /data-bottle-mockup="moss"/);
+  assert.match(html, /\/assets\/brand\/nabat\/nabat-blank-bottle-moss\.jpg/);
+  assert.match(html, /data-width-choice="6\.25" aria-pressed="true"/);
+  assert.match(html, /data-surface-choice="paper" aria-pressed="true"/);
   assert.match(html, /data-bottle-mockup="paper"/);
+  assert.match(html, /data-bottle-mockup="moss"/);
   assert.match(html, /data-rotate-preset="180"/);
   assert.match(html, /data-rotate-slider/);
-  assert.match(html, /data-download-mockup="moss"/);
   assert.match(html, /data-download-mockup="paper"/);
-  assert.match(html, /data-label-stage="moss"/);
+  assert.match(html, /data-download-mockup="moss"/);
   assert.match(html, /data-label-stage="paper"/);
+  assert.match(html, /data-label-stage="moss" hidden/);
   assert.match(html, /#2F332B/);
   assert.match(html, /#C5AD70/);
   assert.match(html, /#F4F2EE/);
@@ -1989,13 +2009,61 @@ test('NABAT 15 mL portrait packaging studio sums 13 botanicals to 100%, validate
   assert.match(html, /গোল মরিচ[\s\S]*?Black Pepper/);
   assert.match(html, /১–৫ বছর/);
   assert.match(html, /২ ফোঁটা/);
-  assert.match(html, /data-download-png="moss"/);
-  assert.match(html, /data-download-jpg="moss"/);
-  assert.match(html, /data-download-svg="moss"/);
   assert.match(html, /data-download-png="paper"/);
   assert.match(html, /data-download-jpg="paper"/);
   assert.match(html, /data-download-svg="paper"/);
+  assert.match(html, /data-download-png="moss"/);
+  assert.match(html, /data-download-jpg="moss"/);
+  assert.match(html, /data-download-svg="moss"/);
   assert.ok(existsSync(new URL('../public/brand-preview/nabat-packaging/index.html', import.meta.url)), 'Generated NABAT packaging studio exists');
 });
+
+test('OPAAR gold identity specimen renders smooth Cormorant Garamond Bezier lockups, transparent gold favicons, and opaar.shop previews cleanly', async () => {
+  await import('../public/assets/opaar-lockup-engine.js');
+  const lockupEngine = globalThis.OpaarLockupEngine;
+  const { renderOpaarRebrandPage } = await import('../templates/opaar-rebrand.mjs');
+
+  assert.equal(lockupEngine.GOLD_HEX, '#C5AD70');
+  for (const ch of ['O', 'P', 'A', 'R']) {
+    const g = lockupEngine.CORMORANT_OPAR.glyphs[ch];
+    assert.ok(g && g.d.includes('Q '), `Missing quadratic Bezier curves for glyph ${ch}`);
+  }
+
+  assert.equal(lockupEngine.DEFAULT_TRACKING, 75);
+  const horizontalMoss = lockupEngine.buildLockupSpec({ layout: 'horizontal', textColor: '#FFFFFF' });
+  const stackedPaper = lockupEngine.buildLockupSpec({ layout: 'stacked', textColor: '#2F332B' });
+  const wordmarkGold = lockupEngine.buildLockupSpec({ layout: 'wordmark', textColor: '#C5AD70' });
+
+  const capPx = lockupEngine.CORMORANT_OPAR.capHeight * horizontalMoss.scale;
+  const markRatio = horizontalMoss.markBox.h / capPx;
+  assert.ok(markRatio >= 1.48 && markRatio <= 1.54, `Expected ~1.5x mark-to-letter height ratio, got ${markRatio.toFixed(2)}`);
+  assert.ok(horizontalMoss.width > 1600 && horizontalMoss.height === 480, 'Horizontal lockup uses high-res 1.5x coordinate space');
+  assert.match(horizontalMoss.svg, /fill="#FFFFFF"/);
+  assert.match(horizontalMoss.svg, /fill-rule="nonzero"/);
+  assert.match(stackedPaper.svg, /fill="#2F332B"/);
+  assert.doesNotMatch(wordmarkGold.svg, /<image\b/);
+
+  const html = renderOpaarRebrandPage();
+  assert.match(html, /noindex, nofollow/);
+  assert.match(html, /<link rel="canonical" href="[^"]*\/brand-preview\/opaar-rebrand\/">/);
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
+  assert.match(html, /opaar\.shop/);
+  assert.match(html, /hello@opaar\.shop/);
+  assert.doesNotMatch(html, /opaar\.co\.uk|Original · OPAR|opar\.shop/);
+  assert.match(html, /data-tracking-slider/);
+  assert.match(html, /data-ink-choice="flagship"/);
+  assert.match(html, /data-ink-choice="ivory"/);
+  assert.match(html, /data-ink-choice="sage"/);
+  assert.match(html, /data-download-svg="moss"/);
+  assert.match(html, /data-download-png="paper"/);
+  assert.ok(existsSync(new URL('../public/brand-preview/opaar-rebrand/index.html', import.meta.url)), 'Generated OPAAR specimen exists');
+  assert.ok(existsSync(new URL('../public/assets/brand/opaar/opaar-lockup-moss.svg', import.meta.url)), 'Static OPAAR moss lockup SVG exists');
+  assert.ok(existsSync(new URL('../public/assets/brand/opaar/opaar-lockup-paper.svg', import.meta.url)), 'Static OPAAR paper lockup SVG exists');
+  assert.ok(existsSync(new URL('../public/assets/brand/opaar/opaar-wordmark-white.svg', import.meta.url)), 'Static OPAAR pure white wordmark SVG exists');
+  assert.ok(existsSync(new URL('../public/assets/brand/opaar/opaar-mark-gold-2400.png', import.meta.url)), '2400px Antique Gold symbol exists');
+  assert.ok(existsSync(new URL('../public/assets/brand/opaar/favicon/favicon.ico', import.meta.url)), 'Live transparent gold favicon.ico exists');
+  assert.ok(existsSync(new URL('../public/assets/brand/opaar/favicon/favicon-180.png', import.meta.url)), 'Live transparent gold 180px icon exists');
+});
+
 
 

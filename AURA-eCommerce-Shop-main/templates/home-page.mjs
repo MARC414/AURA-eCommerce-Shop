@@ -1,5 +1,5 @@
 /**
- * OPAR Homepage (/) — Moss Nocturne threshold, pressed specimen front shelf,
+ * OPAAR Homepage (/) — Moss Nocturne threshold, pressed specimen front shelf,
  * 6 studio room medallions, full 3-plate botanical atlas, Perennis & Journal
  * archipelago, and local letter subscription.
  */

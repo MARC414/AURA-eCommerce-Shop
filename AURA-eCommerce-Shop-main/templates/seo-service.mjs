@@ -1,5 +1,5 @@
 /**
- * Standardized SEO Service for OPAR.
+ * Standardized SEO Service for OPAAR.
  *
  * Centralizes dynamic resolution of:
  * - Unique, 120–160 character meta descriptions (never duplicating across routes or fabricating claims)
@@ -152,7 +152,7 @@ export function resolveDocumentSeo({
   description,
   canonical = null,
   route = null,
-  brandName = 'OPAR',
+  brandName = 'OPAAR',
   keywords = null,
   image = null,
   robots = null,

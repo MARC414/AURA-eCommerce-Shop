@@ -17,9 +17,9 @@
   }
 
   const state = {
-    edition: 'moss',
-    layoutMode: 'wrap-360',
-    heightIn: 2.65,
+    edition: 'paper',
+    widthIn: 6.25,
+    heightIn: 3.0,
     scale: 'fit',
     pressMode: 'digital-bopp',
     dpi: 600,
@@ -31,26 +31,31 @@
     tagline: payload.defaultTagline,
     runFields: {
       batchNo: payload.runDefaults?.batchNo || 'Batch: NB-01',
-      mfgExp: payload.runDefaults?.mfgExp || 'Mfg 11/26 · Exp 11/28',
+      mfgDate: payload.runDefaults?.mfgDate || 'Mfg: 11/2026',
+      expDate: payload.runDefaults?.expDate || 'Exp: 11/2028',
       mrpBdt: payload.runDefaults?.mrpBdt || 'MRP ৳ ____',
-      originLine: payload.runDefaults?.originLine || 'OPAR · Dhaka · opar.shop'
+      researchCenter: payload.runDefaults?.researchCenter || 'Chittagong Unani Research Center',
+      originLine: payload.runDefaults?.originLine || 'OPAAR · Dhaka · opaar.shop',
+      glanceLine: payload.runDefaults?.glanceLine || '13 BOTANICALS · HAND-BLENDED · UNANI CRAFT',
+      barcodeDigits: payload.runDefaults?.barcodeDigits || '8906001015012'
     }
   };
 
   const toast = studio.querySelector('[data-nabat-toast]');
-  const mossStage = studio.querySelector('[data-label-stage="moss"]');
   const paperStage = studio.querySelector('[data-label-stage="paper"]');
-  const mossHost = studio.querySelector('[data-dieline-svg-host="moss"]');
+  const mossStage = studio.querySelector('[data-label-stage="moss"]');
   const paperHost = studio.querySelector('[data-dieline-svg-host="paper"]');
+  const mossHost = studio.querySelector('[data-dieline-svg-host="moss"]');
   const bottleRect = studio.querySelector('[data-bottle-label-rect]');
   const bottleDimText = studio.querySelector('[data-bottle-label-dim]');
   const readoutTrim = studio.querySelector('[data-readout-trim]');
-  const readoutClearance = studio.querySelector('[data-readout-clearance]');
+  const readoutPanel = studio.querySelector('[data-readout-panel]');
+  const readoutGlue = studio.querySelector('[data-readout-glue]');
   const readoutPx = studio.querySelector('[data-readout-px]');
-  const mossBottleImg = studio.querySelector('[data-bottle-base="moss"]');
   const paperBottleImg = studio.querySelector('[data-bottle-base="paper"]');
-  const mossBottleCanvas = studio.querySelector('[data-bottle-mockup="moss"]');
+  const mossBottleImg = studio.querySelector('[data-bottle-base="moss"]');
   const paperBottleCanvas = studio.querySelector('[data-bottle-mockup="paper"]');
+  const mossBottleCanvas = studio.querySelector('[data-bottle-mockup="moss"]');
   const rotateSlider = studio.querySelector('[data-rotate-slider]');
   const rotateReadout = studio.querySelector('[data-rotate-readout]');
   const rotatePresets = [...studio.querySelectorAll('[data-rotate-preset]')];
@@ -60,12 +65,29 @@
 
   const angleLabelFor = deg => {
     const d = Math.round(((deg % 360) + 360) % 360);
-    if (d <= 25 || d >= 335) return `${d}° · Front Hero`;
-    if (d >= 65 && d <= 115) return `${d}° · Side Seam & Divider`;
-    if (d >= 150 && d <= 210) return `${d}° · Back 13-Herb Formula`;
-    if (d >= 220 && d <= 280) return `${d}° · 0.20" Glue Overlap`;
+    if (d <= 28 || d >= 332) return `${d}° · Center Hero`;
+    if (d >= 85 && d <= 145) return `${d}° · Right · Dates & Barcode`;
+    if (d >= 155 && d <= 205) return `${d}° · Back · 0.25" Glue Seam`;
+    if (d >= 215 && d <= 280) return `${d}° · Left · 13-Herb Formula`;
     return `${d}° · Custom Angle`;
   };
+
+  const buildVariantState = (variant, forExport = false) => ({
+    variant,
+    widthIn: state.widthIn,
+    heightIn: state.heightIn,
+    pressMode: state.pressMode,
+    dpi: state.dpi,
+    includeBleed: state.includeBleed,
+    showTrimGuide: state.showTrimGuide,
+    showSafeGuide: state.showSafeGuide,
+    showGlueGuide: state.showGlueGuide,
+    tagline: state.tagline,
+    runFields: state.runFields,
+    emblemD: payload.emblemD,
+    ingredients: payload.ingredients,
+    forExport
+  });
 
   const scheduleMockupRender = () => {
     if (mockupRafPending) return;
@@ -75,16 +97,16 @@
       const seq = ++mockupRenderSeq;
       const renderPair = async () => {
         if (typeof engine.renderBottleMockup !== 'function') return;
-        if (mossBottleCanvas) {
-          await engine.renderBottleMockup(mossBottleCanvas, mossBottleImg, {
-            ...buildVariantState('moss', true),
+        if (paperBottleCanvas) {
+          await engine.renderBottleMockup(paperBottleCanvas, paperBottleImg, {
+            ...buildVariantState('paper', true),
             rotationDeg: state.rotationDeg
           });
         }
         if (seq !== mockupRenderSeq) return;
-        if (paperBottleCanvas) {
-          await engine.renderBottleMockup(paperBottleCanvas, paperBottleImg, {
-            ...buildVariantState('paper', true),
+        if (mossBottleCanvas) {
+          await engine.renderBottleMockup(mossBottleCanvas, mossBottleImg, {
+            ...buildVariantState('moss', true),
             rotationDeg: state.rotationDeg
           });
         }
@@ -113,23 +135,6 @@
     setTimeout(() => URL.revokeObjectURL(url), 1200);
   };
 
-  const buildVariantState = (variant, forExport = false) => ({
-    variant,
-    layoutMode: state.layoutMode,
-    heightIn: state.heightIn,
-    pressMode: state.pressMode,
-    dpi: state.dpi,
-    includeBleed: state.includeBleed,
-    showTrimGuide: state.showTrimGuide,
-    showSafeGuide: state.showSafeGuide,
-    showGlueGuide: state.showGlueGuide,
-    tagline: state.tagline,
-    runFields: state.runFields,
-    emblemD: payload.emblemD,
-    ingredients: payload.ingredients,
-    forExport
-  });
-
   const syncTurntableControls = () => {
     const deg = Math.round(((state.rotationDeg % 360) + 360) % 360);
     if (rotateSlider) rotateSlider.value = String(deg);
@@ -142,22 +147,22 @@
 
   const syncUi = () => {
     const m = engine.computeMetrics({
+      widthIn: state.widthIn,
       heightIn: state.heightIn,
       dpi: state.dpi,
       includeBleed: state.includeBleed
     });
 
-    if (mossHost) {
-      mossHost.innerHTML = engine.buildSvg(buildVariantState('moss', false));
-    }
     if (paperHost) {
       paperHost.innerHTML = engine.buildSvg(buildVariantState('paper', false));
     }
+    if (mossHost) {
+      mossHost.innerHTML = engine.buildSvg(buildVariantState('moss', false));
+    }
 
-    if (mossStage) mossStage.hidden = state.edition === 'paper';
     if (paperStage) paperStage.hidden = state.edition === 'moss';
+    if (mossStage) mossStage.hidden = state.edition === 'paper';
 
-    // Update 4-inch bottle silhouette diagram (body spans y=68..198 = 130 px for 3.00 in)
     if (bottleRect) {
       const bodyHeightPx = 130;
       const labelPx = Math.round((m.heightIn / 3.0) * bodyHeightPx);
@@ -166,29 +171,28 @@
       bottleRect.setAttribute('height', String(labelPx));
     }
     if (bottleDimText) {
-      bottleDimText.textContent = `2.00" × ${m.heightIn.toFixed(2)}"`;
+      bottleDimText.textContent = `${m.widthIn.toFixed(2)}" × ${m.heightIn.toFixed(2)}"`;
     }
     if (readoutTrim) {
-      readoutTrim.textContent = `2.00" × ${m.heightIn.toFixed(2)}" (${m.trimMmW} × ${m.trimMmH} mm)`;
+      readoutTrim.textContent = `${m.widthIn.toFixed(2)}" × ${m.heightIn.toFixed(2)}" (${m.trimMmW} × ${m.trimMmH} mm)`;
     }
-    if (readoutClearance) {
-      readoutClearance.textContent = m.clearanceEachMm > 0
-        ? `${m.clearanceEachMm} mm top & bottom`
-        : '0.0 mm (full 3.00" body)';
+    if (readoutPanel) {
+      readoutPanel.textContent = `3 × ${m.panelIn.toFixed(2)}" (${m.panelMm} mm)`;
+    }
+    if (readoutGlue) {
+      readoutGlue.textContent = `${m.glueIn.toFixed(2)}" (${m.glueMm} mm) seam`;
     }
     if (readoutPx) {
       readoutPx.textContent = `${m.pxW} × ${m.pxH} px (${m.dpi} DPI)`;
     }
 
-    const seamNote = state.layoutMode === 'wrap-360' ? '0.20" glue seam' : '0.15" edge seams';
     const bleedNote = state.includeBleed ? '+2 mm bleed' : 'trim only';
     studio.querySelectorAll('[data-stage-dims]').forEach(el => {
-      el.textContent = `2.00" × ${m.heightIn.toFixed(2)}" (${m.trimMmW} × ${m.trimMmH} mm) · ${bleedNote} · ${seamNote} · ${m.dpi} DPI: ${m.pxW} × ${m.pxH} px`;
+      el.textContent = `${m.widthIn.toFixed(2)}" × ${m.heightIn.toFixed(2)}" (${m.trimMmW} × ${m.trimMmH} mm) · 3 × ${m.panelIn.toFixed(2)}" panels + ${m.glueIn.toFixed(2)}" glue seam · ${bleedNote} · ${m.dpi} DPI: ${m.pxW} × ${m.pxH} px`;
     });
 
-    const layoutLabel = state.layoutMode === 'wrap-360' ? '360° Wrap' : 'Front-Stack';
     studio.querySelectorAll('[data-mockup-spec]').forEach(el => {
-      el.textContent = `2.00" × ${m.heightIn.toFixed(2)}" · ${layoutLabel}`;
+      el.textContent = `${m.widthIn.toFixed(2)}" × ${m.heightIn.toFixed(2)}" · 3-Panel Wrap`;
     });
 
     studio.querySelectorAll('[data-download-png]').forEach(btn => {
@@ -209,7 +213,7 @@
         const val = btn.getAttribute(attr);
         if (!val) return;
         buttons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-        state[key] = key === 'heightIn' || key === 'dpi' ? Number(val) : val;
+        state[key] = (key === 'widthIn' || key === 'heightIn' || key === 'dpi') ? Number(val) : val;
         if (onChange) onChange(state[key]);
         syncUi();
       });
@@ -217,20 +221,20 @@
   };
 
   bindSegmented('data-surface-choice', 'edition', val => {
-    announce(`Showing ${val === 'split' ? 'both Moss Green Flagship and Warm Paper' : val === 'moss' ? 'Moss Green Flagship label' : 'Warm Paper alternate label'}.`);
+    announce(`Showing ${val === 'split' ? 'both Warm Ivory Flagship and Moss Nocturne' : val === 'paper' ? 'Warm Ivory Flagship 3-panel label' : 'Moss Nocturne companion label'}.`);
   });
 
-  bindSegmented('data-layout-choice', 'layoutMode', val => {
-    announce(`Switched portrait label geometry to ${val === 'wrap-360' ? '360° Wrap (Front + Back + 0.20" Glue Seam)' : 'Front-Stacked Portrait'}.`);
+  bindSegmented('data-width-choice', 'widthIn', val => {
+    announce(`Updated wrap width to ${val.toFixed(2)}" (3 equal panels + right glue seam).`);
   });
 
   bindSegmented('data-height-choice', 'heightIn', val => {
-    announce(`Updated label height to ${val.toFixed(2)}" on your 3.00" bottle body.`);
+    announce(`Updated label height to ${val.toFixed(2)}" along the 3.00" bottle body.`);
   });
 
   bindSegmented('data-scale-choice', 'scale', val => {
     studio.setAttribute('data-scale', val);
-    announce(val === 'actual' ? 'Scaled to true 2.00" physical width (verify against the 50 mm ruler at 100% browser zoom).' : 'Scaled to Studio Zoom.');
+    announce(val === 'actual' ? `Scaled to true ${state.widthIn.toFixed(2)}" × ${state.heightIn.toFixed(2)}" physical size at 100% browser zoom.` : 'Scaled to Studio Fit.');
   });
 
   bindSegmented('data-press-choice', 'pressMode', val => {
@@ -257,7 +261,7 @@
     bleedToggle.addEventListener('change', () => {
       state.includeBleed = bleedToggle.checked;
       syncUi();
-      announce(state.includeBleed ? 'Downloads will include 2 mm bleed and crop marks.' : 'Downloads set to exact 2.00" trim size.');
+      announce(state.includeBleed ? 'Downloads will include 2 mm bleed and crop marks.' : 'Downloads set to exact trim size.');
     });
   }
 
@@ -280,13 +284,12 @@
     });
   });
 
-  // Exports: Vector SVG, 600 DPI PNG, 600 DPI JPEG
   studio.querySelectorAll('[data-download-svg]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const variant = btn.getAttribute('data-download-svg') || 'moss';
+      const variant = btn.getAttribute('data-download-svg') || 'paper';
       const svgMarkup = engine.buildSvg(buildVariantState(variant, true));
       const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
-      const filename = `opar-nabat-${variant}-2x${state.heightIn.toFixed(2)}in.svg`;
+      const filename = `opaar-nabat-${variant}-${state.widthIn.toFixed(2)}x${state.heightIn.toFixed(2)}in.svg`;
       triggerBlobDownload(blob, filename);
       announce(`Downloaded Vector SVG (${filename}).`);
     });
@@ -304,7 +307,7 @@
           announce(`Could not encode ${ext.toUpperCase()} file in this browser.`);
           return;
         }
-        const filename = `opar-nabat-${variant}-2x${metrics.heightIn.toFixed(2)}in-${metrics.dpi}dpi.${ext}`;
+        const filename = `opaar-nabat-${variant}-${metrics.widthIn.toFixed(2)}x${metrics.heightIn.toFixed(2)}in-${metrics.dpi}dpi.${ext}`;
         triggerBlobDownload(blob, filename);
         announce(`Downloaded ${metrics.dpi} DPI ${ext.toUpperCase()} (${metrics.pxW} × ${metrics.pxH} px) — ${filename}.`);
       }, mime, format === 'jpg' ? 0.98 : undefined);
@@ -314,14 +317,13 @@
   };
 
   studio.querySelectorAll('[data-download-png]').forEach(btn => {
-    btn.addEventListener('click', () => exportRaster(btn.getAttribute('data-download-png') || 'moss', 'png'));
+    btn.addEventListener('click', () => exportRaster(btn.getAttribute('data-download-png') || 'paper', 'png'));
   });
 
   studio.querySelectorAll('[data-download-jpg]').forEach(btn => {
-    btn.addEventListener('click', () => exportRaster(btn.getAttribute('data-download-jpg') || 'moss', 'jpg'));
+    btn.addEventListener('click', () => exportRaster(btn.getAttribute('data-download-jpg') || 'paper', 'jpg'));
   });
 
-  // Leaflet section filter
   const leafletFilterButtons = [...studio.querySelectorAll('[data-leaflet-filter]')];
   const leafletCards = [...studio.querySelectorAll('[data-leaflet-card]')];
   leafletFilterButtons.forEach(btn => {
@@ -343,12 +345,10 @@
     });
   });
 
-  // Print sheet button
   studio.querySelectorAll('[data-print-sheet]').forEach(btn => {
     btn.addEventListener('click', () => window.print());
   });
 
-  // Clipboard copy handlers
   const copyText = async (text, label) => {
     try {
       if (navigator.clipboard?.writeText) {
@@ -376,7 +376,6 @@
     });
   });
 
-  // 360-degree bottle turntable presets, slider, horizontal drag-to-spin & PNG snapshot
   const setRotation = (deg, shouldAnnounce = false) => {
     state.rotationDeg = ((Number(deg) || 0) % 360 + 360) % 360;
     syncTurntableControls();
@@ -431,7 +430,7 @@
     surface.addEventListener('pointercancel', endDrag);
   });
 
-  [mossBottleImg, paperBottleImg].forEach(img => {
+  [paperBottleImg, mossBottleImg].forEach(img => {
     if (!img) return;
     img.addEventListener('load', () => scheduleMockupRender());
     img.addEventListener('error', () => scheduleMockupRender());
@@ -439,9 +438,9 @@
 
   studio.querySelectorAll('[data-download-mockup]').forEach(btn => {
     btn.addEventListener('click', async () => {
-      const variant = btn.getAttribute('data-download-mockup') === 'paper' ? 'paper' : 'moss';
-      const canvas = variant === 'paper' ? paperBottleCanvas : mossBottleCanvas;
-      const img = variant === 'paper' ? paperBottleImg : mossBottleImg;
+      const variant = btn.getAttribute('data-download-mockup') === 'moss' ? 'moss' : 'paper';
+      const canvas = variant === 'moss' ? mossBottleCanvas : paperBottleCanvas;
+      const img = variant === 'moss' ? mossBottleImg : paperBottleImg;
       if (!canvas) return;
       if (typeof engine.renderBottleMockup === 'function') {
         await engine.renderBottleMockup(canvas, img, {
@@ -455,7 +454,7 @@
           return;
         }
         const deg = Math.round(((state.rotationDeg % 360) + 360) % 360);
-        const filename = `opar-nabat-bottle-${variant}-${state.heightIn.toFixed(2)}in-${deg}deg.png`;
+        const filename = `opaar-nabat-bottle-${variant}-${state.widthIn.toFixed(2)}x${state.heightIn.toFixed(2)}in-${deg}deg.png`;
         triggerBlobDownload(blob, filename);
         announce(`Saved live 15 mL bottle mockup PNG (${filename}).`);
       }, 'image/png');

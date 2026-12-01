@@ -1,7 +1,7 @@
 {
   "brand": {
-    "name": "OPAR",
-    "wordmark": "OPAR",
+    "name": "OPAAR",
+    "wordmark": "OPAAR",
     "note": "",
     "homeHref": "/",
     "description": "Objects and knowledge for a slower, more sensory life.",
@@ -12,11 +12,11 @@
     "label": "International · GBP"
   },
   "contact": {
-    "email": "hello@opar.example",
+    "email": "hello@opaar.shop",
     "whatsappNumber": "+447700900412",
     "whatsappUrl": "https://wa.me/447700900412",
     "whatsappPlaceholder": true,
-    "whatsappDisclosure": "Construction placeholder number — WhatsApp is a third-party messaging service (Meta); opening this link leaves OPAR.",
+    "whatsappDisclosure": "Construction placeholder number — WhatsApp is a third-party messaging service (Meta); opening this link leaves OPAAR.",
     "responseTime": "within two working days"
   },
   "utility": {
@@ -153,7 +153,7 @@
         ]
       }
     ],
-    "note": "OPAR is an international house for mind, body and earth. Prices are confirmed on invoice before payment. No card details are collected on this site.",
+    "note": "OPAAR is an international house for mind, body and earth. Prices are confirmed on invoice before payment. No card details are collected on this site.",
     "signature": "Worldly and divine, in one house."
   }
 }

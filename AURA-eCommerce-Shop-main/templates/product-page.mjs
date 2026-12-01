@@ -155,7 +155,7 @@ export function botanicalBinomial(product) {
 }
 
 export function specimenPlateMarkup(product, index = 0) {
-  const code = product.sourceSku || `OPAR-${String(index + 1).padStart(2, '0')}`;
+  const code = product.sourceSku || `OPAAR-${String(index + 1).padStart(2, '0')}`;
   const latin = botanicalBinomial(product);
   const sub = product.format || product.cardLine || product.tagline;
   const origin = product.specifications?.find(s => /origin|manufacturing|country/i.test(s.label))?.value || product.sourceName;
@@ -623,7 +623,7 @@ function folioDetails(product, complianceRecord) {
           <div class="v2-monograph-aside">
             ${product.careGuide ? `<div class="care-callout"><span class="eyebrow">Care &amp; handling</span><p>${escapeHtml(product.careGuide)}</p></div>` : ''}
             <div class="v2-censor-stamp">
-              <span class="v2-censor-stamp__seal">What OPAR Will Not Claim</span>
+              <span class="v2-censor-stamp__seal">What OPAAR Will Not Claim</span>
               <p>${escapeHtml(complianceRecord?.publicSummary || 'Unverified treatment, brightening, cure, or unsubstantiated certification copy is stripped from this folio.')}</p>
             </div>
           </div>

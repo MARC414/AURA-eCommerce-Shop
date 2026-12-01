@@ -1,7 +1,40 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   OPAR — "The Double-Sided Herbarium & Apothecary"
+   OPAAR — "The Double-Sided Herbarium & Apothecary"
    Loaded alongside product-pages.css and non-home-branding.css.
    ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 0. Live Header & Footer 1.5x Antique Gold Lockup Proportions ──────────── */
+.site-header .wordmark-lockup {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 196px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.footer-brand .wordmark-lockup--footer {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (max-width: 760px) {
+  .site-header .wordmark-lockup {
+    height: 34px;
+    max-width: 162px;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-header .wordmark-lockup {
+    height: 29px;
+    max-width: 138px;
+  }
+}
 
 /* ── 1. Cross-the-Threshold Split Footer ─────────────────────────────────── */
 .v2-split-band {

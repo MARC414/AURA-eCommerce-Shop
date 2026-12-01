@@ -1,5 +1,5 @@
 /**
- * OPAR's dependency-free HTML templates entry point.
+ * OPAAR's dependency-free HTML templates entry point.
  */
 export {
   MODELS,

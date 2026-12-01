@@ -1,36 +1,44 @@
 {
   "product": {
-    "brand": "OPAR",
+    "brand": "OPAAR",
     "name": "NABAT",
     "arabicName": "نبات",
     "subtitle": "HANDMADE BOTANICAL OIL",
     "bengaliSubtitle": "প্রাকৃতিক ভেষজ তেলের মিশ্রণ",
+    "glanceLine": "13 BOTANICALS · HAND-BLENDED · UNANI CRAFT",
+    "researchCenter": "Chittagong Unani Research Center",
     "volume": "15 mL · 0.50 fl oz",
-    "vesselSpec": "4.0 in Tall (~101.6 mm) Amber Dropper Bottle · ~3.0 in (76.2 mm) Body · 15 mL",
-    "labelFinishSpec": "Oil-Resistant Matte White BOPP + Matte Anti-Oil Protective Lamination (Digital Print Ready)",
+    "vesselSpec": "3.00\" Tall × 6.25\" Full-Wrap Apothecary Label (3 × 2.00\" Live Panels + 0.25\" Glue Seam) · 15 mL Amber Bottle",
+    "labelFinishSpec": "Warm Ivory Matte BOPP / Textured Cotton Stock with Anti-Oil Matte Lamination (Digital Print & Optional Foil)",
     "dielineSpec": {
       "unit": "in",
       "bottleTotalHeightIn": 4.0,
       "bottleBodyHeightIn": 3.0,
-      "trimWidthIn": 2.0,
-      "trimHeightIn": 2.65,
-      "trimWidthMm": 50.8,
-      "trimHeightMm": 67.3,
-      "glueOverlapIn": 0.2,
-      "glueOverlapMm": 5.1,
-      "liveWidthIn": 1.8,
-      "liveWidthMm": 45.7,
-      "frontWidthMm": 26.0,
-      "backWidthMm": 19.7,
+      "trimWidthIn": 6.25,
+      "trimHeightIn": 3.0,
+      "trimWidthMm": 158.8,
+      "trimHeightMm": 76.2,
+      "glueOverlapIn": 0.25,
+      "glueOverlapMm": 6.4,
+      "liveWidthIn": 6.0,
+      "liveWidthMm": 152.4,
+      "panelWidthIn": 2.0,
+      "panelWidthMm": 50.8,
+      "panelsCount": 3,
       "bleedMm": 2.0,
       "cornerRadiusMm": 1.5,
-      "heightPresetsIn": [2.5, 2.65, 2.75, 3.0]
+      "widthPresetsIn": [6.0, 6.25, 6.5],
+      "heightPresetsIn": [2.75, 3.0]
     },
     "runDefaults": {
       "batchNo": "Batch: NB-01",
-      "mfgExp": "Mfg 11/26 · Exp 11/28",
+      "mfgDate": "Mfg: 11/2026",
+      "expDate": "Exp: 11/2028",
       "mrpBdt": "MRP ৳ ____",
-      "originLine": "OPAR · Dhaka · opar.shop"
+      "researchCenter": "Chittagong Unani Research Center",
+      "originLine": "OPAAR · Dhaka · opaar.shop",
+      "glanceLine": "13 BOTANICALS · HAND-BLENDED · UNANI CRAFT",
+      "barcodeDigits": "8906001015012"
     }
   },
   "taglines": [
@@ -46,87 +54,87 @@
     },
     {
       "id": "concise",
-      "label": "Ultra-Compact · Minimal 15 mL",
-      "text": "Small-batch infusion of thirteen whole herbs and spice oils."
+      "label": "Editorial Glance · Unani Craft",
+      "text": "Small-batch handmade infusion of thirteen whole herbs and spice oils."
     }
   ],
   "palette": [
     {
-      "role": "Moss Nocturne Ground",
-      "usage": "Dark Label Background (60%) · Backside Print Sheet",
-      "hex": "#2F332B",
-      "rgb": "47, 51, 43",
-      "cmyk": "C62 M48 Y65 K65",
-      "pantone": "Pantone 4485 U / 5743 C"
-    },
-    {
-      "role": "Warm Cotton Paper",
-      "usage": "White Label Background (60%) · Folded Leaflet Paper Stock",
+      "role": "Warm Ivory Cotton Paper",
+      "usage": "Flagship Label Background (65%) · Folded Leaflet Paper Stock",
       "hex": "#F4F2EE",
       "rgb": "244, 242, 238",
       "cmyk": "C3 M3 Y5 K0",
       "pantone": "Warm Gray 1 U (Natural Cotton)"
     },
     {
+      "role": "Deep Moss Ink",
+      "usage": "Primary OPAAR Wordmark, NABAT Display & Body Copy on Flagship Label",
+      "hex": "#2F332B",
+      "rgb": "47, 51, 43",
+      "cmyk": "C62 M48 Y65 K65",
+      "pantone": "Pantone 4485 U / 5743 C"
+    },
+    {
       "role": "Antique Brass Gold",
-      "usage": "Foil Emblem, Arabic Calligraphy (نبات) & Fine Rules on Dark",
+      "usage": "Exclusive OPAAR Seed & Orbit Symbol, Arabic Script (نبات) & Corner Botanicals",
       "hex": "#C5AD70",
       "rgb": "197, 173, 112",
       "cmyk": "C22 M29 Y64 K4 (or Kurz Luxor 352 Matte Gold Foil)",
       "pantone": "Pantone 872 U Metallic / 4515 C"
     },
     {
-      "role": "Sage Mist",
-      "usage": "Ingredient Percentages & Subtle Copy on Dark Moss Label",
-      "hex": "#D0D3C4",
-      "rgb": "208, 211, 196",
-      "cmyk": "C17 M11 Y22 K2",
-      "pantone": "Pantone 7535 U"
-    },
-    {
       "role": "Herbarium Olive Accent",
-      "usage": "Primary Subtitle & Section Rules on White Warm Paper Label",
+      "usage": "One-Glance Highlight Band, Section Headers & Corner Botanical Linework",
       "hex": "#55632A",
       "rgb": "85, 99, 42",
       "cmyk": "C58 M34 Y89 K31",
       "pantone": "Pantone 575 U"
     },
     {
-      "role": "Deep Botanical Ink",
-      "usage": "Leaflet Body Text, Ingredient Ink & Rules on White Label",
+      "role": "Deep Botanical Charcoal",
+      "usage": "Ingredient Details, Unani Research Line & Care Instructions",
       "hex": "#43463F",
       "rgb": "67, 70, 63",
       "cmyk": "C56 M46 Y57 K42",
       "pantone": "Pantone 447 U"
+    },
+    {
+      "role": "Sage Mist",
+      "usage": "Secondary Metadata on Companion Dark Moss Nocturne Edition",
+      "hex": "#D0D3C4",
+      "rgb": "208, 211, 196",
+      "cmyk": "C17 M11 Y22 K2",
+      "pantone": "Pantone 7535 U"
     }
   ],
   "typography": [
     {
-      "role": "Brand Lockup & Product Name (OPAR / NABAT)",
+      "role": "Brand Lockup & Product Name (OPAAR / NABAT)",
       "font": "Cormorant Garamond",
-      "weight": "400 Regular / 600 SemiBold",
-      "labelSizePt": "OPAR 6.5 pt (+0.26em tracking) · NABAT 15.5 pt",
+      "weight": "400 Regular / 500 Medium",
+      "labelSizePt": "OPAAR 8 pt (+0.18em optical) · NABAT 17 pt",
       "leafletSizePt": "Title 18 pt · Section Headings 12.5 pt"
     },
     {
       "role": "Arabic Product Script (نبات)",
       "font": "Amiri / Noto Naskh Arabic",
       "weight": "400 Regular",
-      "labelSizePt": "11 pt centered directly beneath NABAT",
+      "labelSizePt": "11.5 pt centered directly beneath NABAT in Antique Gold",
       "leafletSizePt": "12 pt paired beside NABAT cover mark"
     },
     {
-      "role": "English Labels, Tagline & Tabular Metrics",
+      "role": "Glance Bar, Care Copy, Dates, MRP & Barcode",
       "font": "Manrope",
-      "weight": "500 Medium / 600 SemiBold",
-      "labelSizePt": "4.8 pt – 6 pt (tabular-nums for percentages & 15 mL)",
+      "weight": "500 Medium / 700 Bold",
+      "labelSizePt": "5.2 pt – 7 pt (tabular-nums for percentages, dates, MRP & EAN-13)",
       "leafletSizePt": "8.5 pt body / 7.5 pt captions & safety notes"
     },
     {
-      "role": "Bengali Ingredient & Leaflet Body",
+      "role": "Bengali Formula & Leaflet Prose",
       "font": "Noto Serif Bengali + Hind Siliguri",
       "weight": "400 Regular / 600 SemiBold",
-      "labelSizePt": "4.8 pt – 5.2 pt crisp sans (Hind Siliguri) on back/lower panel",
+      "labelSizePt": "5.5 pt – 6.2 pt crisp sans (Hind Siliguri) in Left Formula Panel",
       "leafletSizePt": "9.5 pt headings / 8.2 pt dosage tables & usage prose"
     }
   ],
@@ -226,18 +234,18 @@
   "prompts": [
     {
       "id": "print-dieline",
-      "title": "Print Shop & Digital BOPP Die-Line Brief (2.00\" × 2.65\" Portrait)",
-      "text": "Create a portrait wrap-around bottle label at 2.00 in × 2.65 in (50.8 mm × 67.3 mm) trim size (+2 mm full bleed all around; 1.5 mm rounded corners) engineered for a 4.00 in tall bottle with a ~3.00 in straight cylindrical body (leaving top shoulder and bottom heel clearance against peeling). Reserve the rightmost 0.20 in (5.1 mm) of the 2.00 in width as a dedicated Glue Overlap Margin free of vital typography. Print stock: oil-resistant matte white BOPP with anti-oil matte lamination for digital print (600 DPI PNG/JPEG or vector SVG). Live 1.80 in (45.7 mm) width splits into Front Hero Face (26.0 mm: OPAR Seed-and-Orbit emblem, 'OPAR', 'NABAT', 'نبات', hairline rule, 'HANDMADE BOTANICAL OIL', defining tagline, '15 mL · 0.50 fl oz') and Back Formula Panel (19.7 mm: Bilingual 13-ingredient formula totaling 100%, storage note, enclosed leaflet direction, Batch No., Mfg/Exp, MRP ৳, and OPAR · Dhaka · opar.shop). Flagship Palette: Background #2F332B Moss Green, Crisp Copy #F4F2EE Warm White, Mist #D0D3C4, Focal Accents #C5AD70 Antique Gold."
+      "title": "Print Shop & 3-Panel BOPP Die-Line Brief (6.25\" × 3.00\")",
+      "text": "Create a 3-panel full-wrap apothecary bottle label at 6.25 in × 3.00 in (158.8 mm × 76.2 mm) trim size (+2 mm full bleed all around; 1.5 mm rounded corners) with the rightmost 0.25 in (6.4 mm) reserved strictly as a Glue Overlap Margin. Divide the 6.00 in (152.4 mm) live face cleanly into three 2.00 in (50.8 mm) panels: Left Panel holds the dual-language (Bengali + English) 13-herb botanical ledger totaling 100% plus 'In association with Chittagong Unani Research Center'; Center Hero Panel showcases ONLY the exclusive OPAAR Antique Gold Seed-and-Orbit symbol above tight Cormorant Garamond 'OPAAR', 'HANDMADE BOTANICAL OIL', 'NABAT', Arabic 'نبات', a crisp Herbarium Olive instant-glance ribbon ('13 BOTANICALS · HAND-BLENDED · UNANI CRAFT'), tagline, and '15 mL · 0.50 fl oz'; Right Panel holds usage & storage directions, 3 minimal hairline botanical craft notes (no circular seals), Batch No., Mfg Date, Exp Date, MRP ৳, 'OPAAR · Dhaka · opaar.shop', and a crisp scannable EAN-13 barcode. Flagship Palette: Warm Ivory (#F4F2EE) stock, Deep Moss (#2F332B) typography, Herbarium Olive (#55632A) highlights & corner botanical sprigs faded softly into outer margins clear of all copy, and Antique Gold (#C5AD70) exclusively for OPAAR emblem & Arabic script."
     },
     {
       "id": "leaflet-brief",
       "title": "Bilingual Folded Leaflet Spec (A5 / 210 × 148 mm Tri-Fold)",
-      "text": "Design a 6-panel A5 landscape tri-fold apothecary insert printed two-sided on uncoated 100–120 gsm Warm Cotton Paper (#F4F2EE) using Deep Moss Ink (#2F332B), Body Charcoal (#43463F), Olive Accent (#55632A), and 0.5 pt hairline borders (#CDCCC7). Fonts: Cormorant Garamond for English display, Noto Serif Bengali for Bangla headings, Hind Siliguri / Noto Sans Bengali for compact dosage prose & tables, Amiri for 'نبات', and Manrope with tabular numerals. Front cover panel holds only OPAR Seed-and-Orbit mark, 'OPAR — NABAT (نبات)', 'Handmade Botanical Oil · প্রাকৃতিক ভেষজ তেলের মিশ্রণ', and '15 mL Botanical Infusion'. Inside spread maps sections 01–06 cleanly with tabular border rules for the 4-row age-based cough drop schedule, separate warm-water / unsweetened tea post-dose timing notes (30 min wait), highlighted verification-warning callouts enclosed in thin hairline boxes, and the full 13-ingredient 100% Bangla + English ledger on the rear panel."
+      "text": "Design a 6-panel A5 landscape tri-fold apothecary insert printed two-sided on uncoated 100–120 gsm Warm Cotton Paper (#F4F2EE) using Deep Moss Ink (#2F332B), Body Charcoal (#43463F), Olive Accent (#55632A), and 0.5 pt hairline borders (#CDCCC7). Fonts: Cormorant Garamond for English display, Noto Serif Bengali for Bangla headings, Hind Siliguri / Noto Sans Bengali for compact dosage prose & tables, Amiri for 'نبات', and Manrope with tabular numerals. Front cover panel holds only OPAAR Seed-and-Orbit mark, 'OPAAR — NABAT (نبات)', 'Handmade Botanical Oil · প্রাকৃতিক ভেষজ তেলের মিশ্রণ', 'In association with Chittagong Unani Research Center', and '15 mL Botanical Infusion'. Inside spread maps sections 01–06 cleanly with tabular border rules for the 4-row age-based cough drop schedule, separate warm-water / unsweetened tea post-dose timing notes (30 min wait), highlighted verification-warning callouts enclosed in thin hairline boxes, and the full 13-ingredient 100% Bangla + English ledger on the rear panel."
     },
     {
       "id": "ai-mockup",
       "title": "Product Photography / 3D Packaging Render Prompt",
-      "text": "Minimalist luxury apothecary studio photograph of a slender 4-inch tall 15 mL dark amber glass dropper bottle with a matte black dropper pipette and a tall portrait olive-moss green (#2F332B) matte BOPP wrap label featuring muted antique gold (#C5AD70) botanical seed emblem and Arabic script نبات with warm ivory (#F4F2EE) serif lettering 'OPAR · NABAT · HANDMADE BOTANICAL OIL · 15 mL'. Positioned upright on dark basalt stone beside whole dried cloves and green cardamom pods, soft diffused window light, shallow depth of field, calm heirloom craft aesthetic."
+      "text": "Minimalist luxury apothecary studio photograph of a slender 15 mL dark amber glass dropper bottle with a matte black dropper pipette and a textured Warm Ivory cotton-matte (#F4F2EE) wrap label featuring soft faded olive-gold herb sprigs in the outer corners, exclusive Antique Gold (#C5AD70) OPAAR seed-and-orbit symbol, Deep Moss (#2F332B) Cormorant Garamond lettering 'OPAAR · NABAT', Arabic script نبات in gold, an olive highlight band, dual-language Bengali/English botanical list, Unani Research attribution, dates, MRP, and crisp retail barcode. Positioned upright on warm limestone beside whole dried cloves and green cardamom pods, soft diffused window light, shallow depth of field."
     }
   ]
 }

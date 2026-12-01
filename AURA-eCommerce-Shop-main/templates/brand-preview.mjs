@@ -10,9 +10,9 @@ export const previewIdentity = {
   assetPathOnDark: '/assets/brand/web/opar-mark-ivory.svg',
   assetPathOnLight: '/assets/brand/web/opar-mark-green.svg',
   icons: [
-    { rel: 'icon', href: `${KIT}/favicon.ico` },
-    { rel: 'icon', type: 'image/png', sizes: '32x32', href: `${KIT}/favicon-32.png` },
-    { rel: 'apple-touch-icon', sizes: '180x180', href: `${KIT}/favicon-180.png` }
+    { rel: 'icon', href: '/assets/brand/opaar/favicon/favicon.ico' },
+    { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/assets/brand/opaar/favicon/favicon-32.png' },
+    { rel: 'apple-touch-icon', sizes: '180x180', href: '/assets/brand/opaar/favicon/favicon-180.png' }
   ]
 };
 
@@ -111,7 +111,7 @@ export function renderBrandPreviewDocuments(products, pages) {
     <div class="brand-review-pair">
       ${[documents[0], documents[4]].map(sample => `<article class="brand-review-sample"><h3>${escapeHtml(sample.label)}</h3><p>${link(sample)}</p><iframe src="/brand-preview/${sample.file}" title="${escapeHtml(sample.label)} interactive specimen" loading="lazy" width="720" height="620"></iframe></article>`).join('')}
     </div>
-    <nav class="brand-review-links" aria-label="Full-size theme samples">${documents.map(link).join('')}<a class="text-link" href="/brand-preview/nabat-packaging/" target="_blank" rel="noopener">Open NABAT 15 mL Packaging Studio <span class="sr-only">in a new tab</span></a></nav>
+    <nav class="brand-review-links" aria-label="Full-size theme samples">${documents.map(link).join('')}<a class="text-link" href="/brand-preview/nabat-packaging/" target="_blank" rel="noopener">Open NABAT 15 mL Packaging Studio <span class="sr-only">in a new tab</span></a><a class="text-link" href="/brand-preview/opaar-rebrand/" target="_blank" rel="noopener">Open OPAAR Gold Identity &amp; opaar.shop Specimen <span class="sr-only">in a new tab</span></a></nav>
     <div class="brand-review-heading"><span class="eyebrow">Separate watermark study · not the template hero layers</span><h3>Plain, subtle or stronger.</h3><p>One unbaked vector mask, applied at exactly 0%, 5% or 10%. These studies are separate from the supplied backgrounds used in the revised heroes.</p></div>
     <div class="brand-review-watermarks">${panels}</div>
     <div class="brand-review-heading"><span class="eyebrow">Identity devices</span><h3>An emblem for navigation; a medallion for a pause.</h3><p>The new header marks are outlined vector derivatives. These supplied double-ring medallions are decorative brand devices, not verification seals.</p></div>

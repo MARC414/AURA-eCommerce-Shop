@@ -1,0 +1,583 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   OPAAR High-Resolution Brand Lockup & Transparent Gold Favicon Specimen
+   Aligned cleanly with Moss Nocturne, Warm Paper & Antique Gold tokens.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.opaar-studio {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 56px) clamp(18px, 3vw, 40px) 84px;
+  color: var(--paper-ink, #2F332B);
+}
+
+.opaar-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: end;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.opaar-kicker {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--opar-accent, #55632A);
+}
+
+.opaar-hero h1 {
+  margin: 10px 0 12px;
+  font-family: var(--serif);
+  font-size: clamp(2.15rem, 3.6vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--opar-ground, #2F332B);
+  text-wrap: balance;
+}
+
+.opaar-bengali-inline {
+  font-size: 0.8em;
+  color: var(--opar-accent, #55632A);
+  padding-inline-start: 8px;
+}
+
+.opaar-lede {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--paper-body, #43463F);
+}
+
+.opaar-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--opar-paper-raised, #E2E1DC);
+  border: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.opaar-specs dt {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--opar-accent, #55632A);
+}
+
+.opaar-specs dd {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--opar-ground, #2F332B);
+}
+
+.opaar-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Controls & Tracking Strip ───────────────────────────────────────────── */
+.opaar-toolbar,
+.opaar-kerning-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.opaar-kerning-bar {
+  padding: 14px 18px;
+  margin-top: 16px;
+  background: var(--opar-paper-raised, #E2E1DC);
+  border: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.opaar-toolbar__group,
+.opaar-kerning-bar__presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.opaar-toolbar__label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--paper-body, #43463F);
+}
+
+.opaar-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--opar-paper-raised, #E2E1DC);
+  border: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.opaar-kerning-bar .opaar-segmented {
+  background: var(--opar-text, #F4F2EE);
+}
+
+.opaar-seg-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--paper-body, #43463F);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.opaar-seg-btn:hover {
+  color: var(--opar-ground, #2F332B);
+}
+
+.opaar-seg-btn[aria-pressed="true"] {
+  background: var(--opar-ground, #2F332B);
+  color: var(--opar-text, #F4F2EE);
+  border-color: var(--opar-ground, #2F332B);
+}
+
+.opaar-seg-btn:focus-visible,
+.opaar-btn:focus-visible {
+  outline: 2px solid var(--opar-accent, #55632A);
+  outline-offset: 2px;
+}
+
+.opaar-kerning-bar__slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--opar-ground, #2F332B);
+}
+
+.opaar-kerning-bar__slider span {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--opar-accent, #55632A);
+  white-space: nowrap;
+}
+
+.opaar-kerning-bar__slider input[type="range"] {
+  width: clamp(130px, 16vw, 200px);
+  accent-color: var(--opar-ground, #2F332B);
+  cursor: pointer;
+}
+
+.opaar-kerning-bar__slider strong {
+  min-width: 145px;
+  white-space: nowrap;
+}
+
+.opaar-toast {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--opar-accent, #55632A);
+  min-height: 1.4em;
+}
+
+/* ── Sections ────────────────────────────────────────────────────────────── */
+.opaar-section {
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.opaar-section__head h2 {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 2.4vw, 2.2rem);
+  font-weight: 400;
+  color: var(--opar-ground, #2F332B);
+  text-wrap: balance;
+}
+
+.opaar-section__head p {
+  margin: 8px 0 22px;
+  max-width: 65ch;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--paper-body, #43463F);
+}
+
+/* ── Lockup Specimen Cards ───────────────────────────────────────────────── */
+.opaar-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.opaar-specimen-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.opaar-specimen-card--wide {
+  grid-column: 1 / -1;
+}
+
+.opaar-specimen-card--moss {
+  background: var(--opar-ground, #2F332B);
+  color: var(--opar-text, #F4F2EE);
+  border-color: #464B41;
+}
+
+.opaar-specimen-card--moss .opaar-kicker {
+  color: var(--opar-gold, #C5AD70);
+}
+
+.opaar-specimen-card--paper {
+  background: var(--opar-text, #F4F2EE);
+  color: var(--opar-ground, #2F332B);
+}
+
+.opaar-specimen-card__head h3 {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.opaar-compare-row {
+  padding: 24px 20px;
+  border: 1px solid rgba(128, 130, 120, 0.25);
+}
+
+.opaar-compare-row--featured {
+  border-color: rgba(197, 173, 112, 0.55);
+}
+
+.opaar-compare-label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+.opaar-svg-stage svg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(58px, 6.4vw, 82px);
+}
+
+.opaar-svg-stage--lg svg {
+  height: clamp(68px, 7.2vw, 92px);
+}
+
+.opaar-studio[data-layout-mode="stacked"] .opaar-svg-stage svg {
+  height: clamp(110px, 12vw, 150px);
+}
+
+.opaar-scale-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(128, 130, 120, 0.25);
+}
+
+.opaar-scale-strip span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.opaar-scale-sample--34 svg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 36px;
+}
+
+.opaar-scale-sample--28 svg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 28px;
+}
+
+.opaar-studio[data-layout-mode="stacked"] .opaar-scale-sample--34 svg {
+  height: 58px;
+}
+
+.opaar-studio[data-layout-mode="stacked"] .opaar-scale-sample--28 svg {
+  height: 46px;
+}
+
+.opaar-specimen-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(128, 130, 120, 0.25);
+}
+
+.opaar-btn {
+  appearance: none;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.opaar-specimen-card--moss .opaar-btn--primary {
+  background: var(--opar-text, #F4F2EE);
+  color: var(--opar-ground, #2F332B);
+  border-color: var(--opar-text, #F4F2EE);
+}
+
+.opaar-specimen-card--paper .opaar-btn--primary {
+  background: var(--opar-ground, #2F332B);
+  color: var(--opar-text, #F4F2EE);
+  border-color: var(--opar-ground, #2F332B);
+}
+
+.opaar-btn:hover {
+  opacity: 0.85;
+}
+
+/* Surface filter modes */
+.opaar-studio[data-surface-filter="moss"] [data-surface-card]:not([data-surface-card="moss"]),
+.opaar-studio[data-surface-filter="paper"] [data-surface-card]:not([data-surface-card="paper"]),
+.opaar-studio[data-surface-filter="gold"] [data-surface-card]:not([data-surface-card="gold"]) {
+  display: none;
+}
+
+/* ── Live Transparent Gold Favicon Verification Grid ─────────────────────── */
+.opaar-fav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.opaar-fav-tile {
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--paper-line, #CDCCC7);
+  background: var(--opar-paper-raised, #E2E1DC);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.opaar-fav-mounts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.opaar-fav-mount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: 10px;
+  border: 1px solid rgba(47, 51, 43, 0.14);
+}
+
+.opaar-fav-mount img {
+  display: block;
+  object-fit: contain;
+}
+
+.opaar-fav-mount--moss {
+  background: #2F332B;
+}
+
+.opaar-fav-mount--paper {
+  background: #F4F2EE;
+}
+
+.opaar-fav-mount--checker {
+  background-color: #E7E5E0;
+  background-image:
+    linear-gradient(45deg, rgba(47, 51, 43, 0.08) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(47, 51, 43, 0.08) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(47, 51, 43, 0.08) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(47, 51, 43, 0.08) 75%);
+  background-size: 14px 14px;
+  background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+}
+
+.opaar-fav-tile figcaption {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--opar-ground, #2F332B);
+}
+
+/* ── Simulated Header / Footer & NABAT Preview ───────────────────────────── */
+.opaar-chrome-sim {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.opaar-sim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 28px;
+  padding: 16px 24px;
+  border: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.opaar-sim-bar--moss {
+  background: var(--opar-ground, #2F332B);
+  color: var(--opar-text, #F4F2EE);
+  border-color: #464B41;
+}
+
+.opaar-sim-bar--paper {
+  background: var(--opar-text, #F4F2EE);
+  color: var(--opar-ground, #2F332B);
+}
+
+.opaar-sim-bar__logo svg {
+  display: block;
+  width: auto;
+  height: 36px;
+}
+
+.opaar-sim-bar__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.opaar-sim-bar__action {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.opaar-context-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.opaar-sim-footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  padding: 24px;
+  background: var(--opar-paper-raised, #E2E1DC);
+  border: 1px solid var(--paper-line, #CDCCC7);
+}
+
+.opaar-sim-footer p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--paper-body, #43463F);
+}
+
+.opaar-nabat-tile {
+  margin: 0;
+  padding: 22px;
+  border: 1px solid var(--paper-line, #CDCCC7);
+  background: var(--opar-paper-raised, #E2E1DC);
+  text-align: center;
+}
+
+.opaar-nabat-tile figcaption {
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--opar-ground, #2F332B);
+}
+
+.opaar-nabat-tile svg {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 10px 26px rgba(47, 51, 43, 0.14);
+}
+
+.opaar-ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.opaar-ledger-card {
+  padding: 22px 24px;
+  border: 1px solid var(--paper-line, #CDCCC7);
+  background: var(--opar-text, #F4F2EE);
+}
+
+.opaar-ledger-card h3 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--opar-ground, #2F332B);
+}
+
+.opaar-ledger-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--paper-body, #43463F);
+}
+
+@media (max-width: 960px) {
+  .opaar-hero,
+  .opaar-card-grid,
+  .opaar-context-split,
+  .opaar-ledger-grid,
+  .opaar-scale-strip {
+    grid-template-columns: 1fr;
+  }
+}

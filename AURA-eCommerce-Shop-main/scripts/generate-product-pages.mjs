@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { MODELS, validateProduct, productPath, renderDropshippingPage, renderAffiliatePage, renderCollection, renderCategoryPage, renderStaticPage, renderHomePage, renderNotFoundPage, journalEntryPath, validateJournalEntry, renderJournalEntryPage, auditRenderedPages } from '../templates/product-pages.mjs';
 import { generateBrandPreview } from './generate-brand-preview.mjs';
 import { renderNabatPackagingPage } from '../templates/nabat-packaging.mjs';
+import { getOpaarVectorAssets, renderOpaarRebrandPage } from '../templates/opaar-rebrand.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const products = JSON.parse(await readFile(join(projectRoot, 'data/pilot-products.json'), 'utf8'));
@@ -244,5 +245,15 @@ const nabatStudioDir = join(projectRoot, 'public/brand-preview/nabat-packaging')
 await mkdir(nabatStudioDir, { recursive: true });
 await writeFile(join(nabatStudioDir, 'index.html'), renderNabatPackagingPage(), 'utf8');
 console.log('Generated /brand-preview/nabat-packaging/ (noindex packaging & leaflet studio)');
+
+const opaarAssetsDir = join(projectRoot, 'public/assets/brand/opaar');
+await mkdir(opaarAssetsDir, { recursive: true });
+for (const [assetName, svgMarkup] of getOpaarVectorAssets()) {
+  await writeFile(join(opaarAssetsDir, assetName), svgMarkup, 'utf8');
+}
+const opaarPreviewDir = join(projectRoot, 'public/brand-preview/opaar-rebrand');
+await mkdir(opaarPreviewDir, { recursive: true });
+await writeFile(join(opaarPreviewDir, 'index.html'), renderOpaarRebrandPage(), 'utf8');
+console.log('Generated /brand-preview/opaar-rebrand/ (noindex OPAAR gold identity & opaar.shop specimen)');
 
 console.log(`Generated ${pages.length} pages. Browser-local cart, requests and newsletter; no payment calls.`);

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "lastReviewed": "2026-11-06",
-  "purpose": "A single register of every claim OPAR makes and the evidence behind it. A product may only be sold, and a claim may only be published, when the matching record is 'verified'. Missing evidence is recorded as missing, never implied.",
+  "purpose": "A single register of every claim OPAAR makes and the evidence behind it. A product may only be sold, and a claim may only be published, when the matching record is 'verified'. Missing evidence is recorded as missing, never implied.",
   "statusMeaning": {
     "verified": "Evidence held, checked against the exact product and edition, and in date. The claim may be published.",
     "pending": "Evidence requested or expected but not yet received. No claim may be published.",
@@ -26,36 +26,120 @@
       "productId": "aliexpress-1005007532901889",
       "productName": "Turmeric Cleansing Soap",
       "riskTier": "regulated",
-      "riskReason": "A cosmetic applied to skin. Selling it in the UK or EU creates labelling, responsible-person, and claims obligations that OPAR has not yet met.",
+      "riskReason": "A cosmetic applied to skin. Selling it in the UK or EU creates labelling, responsible-person, and claims obligations that OPAAR has not yet met.",
       "responsiblePerson": null,
       "items": [
-        { "id": "ts-safety", "category": "product-safety", "label": "Cosmetic product safety report", "status": "not-provided", "note": "Required before any sale into the UK or EU. Not requested from the supplier yet." },
-        { "id": "ts-inci", "category": "labelling", "label": "Full INCI ingredient list", "status": "not-provided", "note": "The listing names some ingredients but does not provide an ordered INCI list." },
-        { "id": "ts-rp", "category": "labelling", "label": "Responsible person and label review", "status": "not-provided", "note": "No responsible person has been confirmed for this item." },
-        { "id": "ts-claims", "category": "claims", "label": "Claim substantiation", "status": "not-provided", "note": "No efficacy claim will be published. OPAR will not repeat supplier claims." },
-        { "id": "ts-lab", "category": "lab-test", "label": "Microbiological and heavy-metal testing", "status": "not-provided", "note": "No laboratory report held." },
-        { "id": "ts-origin", "category": "origin", "label": "Country of manufacture", "status": "pending", "note": "Listing states a Chinese origin. Manufacturer identity not yet confirmed." },
-        { "id": "ts-image", "category": "image-rights", "label": "Permission to use supplier photographs", "status": "not-provided", "note": "Image is used in a local mockup only." }
+        {
+          "id": "ts-safety",
+          "category": "product-safety",
+          "label": "Cosmetic product safety report",
+          "status": "not-provided",
+          "note": "Required before any sale into the UK or EU. Not requested from the supplier yet."
+        },
+        {
+          "id": "ts-inci",
+          "category": "labelling",
+          "label": "Full INCI ingredient list",
+          "status": "not-provided",
+          "note": "The listing names some ingredients but does not provide an ordered INCI list."
+        },
+        {
+          "id": "ts-rp",
+          "category": "labelling",
+          "label": "Responsible person and label review",
+          "status": "not-provided",
+          "note": "No responsible person has been confirmed for this item."
+        },
+        {
+          "id": "ts-claims",
+          "category": "claims",
+          "label": "Claim substantiation",
+          "status": "not-provided",
+          "note": "No efficacy claim will be published. OPAAR will not repeat supplier claims."
+        },
+        {
+          "id": "ts-lab",
+          "category": "lab-test",
+          "label": "Microbiological and heavy-metal testing",
+          "status": "not-provided",
+          "note": "No laboratory report held."
+        },
+        {
+          "id": "ts-origin",
+          "category": "origin",
+          "label": "Country of manufacture",
+          "status": "pending",
+          "note": "Listing states a Chinese origin. Manufacturer identity not yet confirmed."
+        },
+        {
+          "id": "ts-image",
+          "category": "image-rights",
+          "label": "Permission to use supplier photographs",
+          "status": "not-provided",
+          "note": "Image is used in a local mockup only."
+        }
       ],
-      "blockedClaims": ["Treats or prevents acne", "Reduces spots", "Skin lightening or whitening", "Clinically proven", "Dermatologist approved", "Handmade"],
-      "publicSummary": "This is a cosmetic. OPAR holds no safety report, no full ingredient list, and no image permission for it, so it is shown as a preview and cannot be sold."
+      "blockedClaims": [
+        "Treats or prevents acne",
+        "Reduces spots",
+        "Skin lightening or whitening",
+        "Clinically proven",
+        "Dermatologist approved",
+        "Handmade"
+      ],
+      "publicSummary": "This is a cosmetic. OPAAR holds no safety report, no full ingredient list, and no image permission for it, so it is shown as a preview and cannot be sold."
     },
     {
       "id": "cmp-cleansing-pads",
       "productId": "cj-2114448810729783298",
       "productName": "Turmeric Cleansing Pads",
       "riskTier": "regulated",
-      "riskReason": "A cosmetic sold by a third party. OPAR is not the seller, so the merchant carries the product obligations, but OPAR still may not publish unverified claims.",
+      "riskReason": "A cosmetic sold by a third party. OPAAR is not the seller, so the merchant carries the product obligations, but OPAAR still may not publish unverified claims.",
       "responsiblePerson": null,
       "items": [
-        { "id": "cp-identity", "category": "origin", "label": "Confirmed listing identity", "status": "not-provided", "note": "CJ requires human verification; the title is a draft taken from the URL." },
-        { "id": "cp-inci", "category": "labelling", "label": "Ingredient and quantity confirmation", "status": "not-provided", "note": "Not read from the live listing." },
-        { "id": "cp-claims", "category": "claims", "label": "Claim substantiation", "status": "not-applicable", "note": "OPAR publishes no claim about a partner product. Descriptions link to the merchant." },
-        { "id": "cp-commission", "category": "ethical", "label": "Referral commission eligibility", "status": "pending", "note": "The supplied token may be a merchant referral rather than a product-sale commission. Unverified." },
-        { "id": "cp-image", "category": "image-rights", "label": "Permission to use supplier photographs", "status": "not-provided", "note": "A labelled illustration is used instead." }
+        {
+          "id": "cp-identity",
+          "category": "origin",
+          "label": "Confirmed listing identity",
+          "status": "not-provided",
+          "note": "CJ requires human verification; the title is a draft taken from the URL."
+        },
+        {
+          "id": "cp-inci",
+          "category": "labelling",
+          "label": "Ingredient and quantity confirmation",
+          "status": "not-provided",
+          "note": "Not read from the live listing."
+        },
+        {
+          "id": "cp-claims",
+          "category": "claims",
+          "label": "Claim substantiation",
+          "status": "not-applicable",
+          "note": "OPAAR publishes no claim about a partner product. Descriptions link to the merchant."
+        },
+        {
+          "id": "cp-commission",
+          "category": "ethical",
+          "label": "Referral commission eligibility",
+          "status": "pending",
+          "note": "The supplied token may be a merchant referral rather than a product-sale commission. Unverified."
+        },
+        {
+          "id": "cp-image",
+          "category": "image-rights",
+          "label": "Permission to use supplier photographs",
+          "status": "not-provided",
+          "note": "A labelled illustration is used instead."
+        }
       ],
-      "blockedClaims": ["Any efficacy claim", "Any price claim", "Any delivery promise", "Any stock statement"],
-      "publicSummary": "OPAR is not the seller. The page introduces the listing, links out, and makes no claim about the product."
+      "blockedClaims": [
+        "Any efficacy claim",
+        "Any price claim",
+        "Any delivery promise",
+        "Any stock statement"
+      ],
+      "publicSummary": "OPAAR is not the seller. The page introduces the listing, links out, and makes no claim about the product."
     },
     {
       "id": "cmp-aloe-soap",
@@ -71,15 +155,69 @@
         "note": "Recorded as the supplier states it. The address as displayed (‘CASTELLANA 9141, 28046 Madrid’) looks malformed and must be verified before it is relied on. A UK responsible person is a separate requirement and is not covered by an EU appointment."
       },
       "items": [
-        { "id": "as-inci", "category": "labelling", "label": "Full INCI ingredient list", "status": "not-provided", "note": "The listing names niacinamide, tea tree oil, vitamin E, vitamin B5, aloe vera and plant oils. That is a marketing summary, not an ordered INCI list." },
-        { "id": "as-safety", "category": "product-safety", "label": "Cosmetic product safety report", "status": "not-provided", "note": "The supplier names an EU responsible person, which implies a file exists. OPAR has not seen it." },
-        { "id": "as-label", "category": "labelling", "label": "Label and batch coding", "status": "not-provided", "note": "PAO of 12 months and shelf life of 36 months are stated. The physical label has not been inspected." },
-        { "id": "as-claims", "category": "claims", "label": "Claim substantiation", "status": "not-provided", "note": "Supplier claims include anti-acne and brightening. Neither will be published." },
-        { "id": "as-lab", "category": "lab-test", "label": "Third-party laboratory report", "status": "not-provided", "note": "No report held for composition, microbiology, or heavy metals." },
-        { "id": "as-uk-rp", "category": "labelling", "label": "UK responsible person", "status": "not-provided", "note": "Only an EU appointment is stated. Selling into Great Britain needs a UK-based responsible person." },
-        { "id": "as-origin", "category": "origin", "label": "Manufacturer identity and country", "status": "pending", "note": "Supplier states Yihai boshi (Guangzhou) Trading Co., Ltd, Guangdong, China. Not independently checked." },
-        { "id": "as-image", "category": "image-rights", "label": "Permission to use supplier photographs", "status": "not-provided", "note": "Image is used in a local mockup only." },
-        { "id": "as-maxqty", "category": "ethical", "label": "Resale permission and order limits", "status": "not-provided", "note": "Listing states a maximum of one piece per shopper at the displayed price. Resale terms unknown." }
+        {
+          "id": "as-inci",
+          "category": "labelling",
+          "label": "Full INCI ingredient list",
+          "status": "not-provided",
+          "note": "The listing names niacinamide, tea tree oil, vitamin E, vitamin B5, aloe vera and plant oils. That is a marketing summary, not an ordered INCI list."
+        },
+        {
+          "id": "as-safety",
+          "category": "product-safety",
+          "label": "Cosmetic product safety report",
+          "status": "not-provided",
+          "note": "The supplier names an EU responsible person, which implies a file exists. OPAAR has not seen it."
+        },
+        {
+          "id": "as-label",
+          "category": "labelling",
+          "label": "Label and batch coding",
+          "status": "not-provided",
+          "note": "PAO of 12 months and shelf life of 36 months are stated. The physical label has not been inspected."
+        },
+        {
+          "id": "as-claims",
+          "category": "claims",
+          "label": "Claim substantiation",
+          "status": "not-provided",
+          "note": "Supplier claims include anti-acne and brightening. Neither will be published."
+        },
+        {
+          "id": "as-lab",
+          "category": "lab-test",
+          "label": "Third-party laboratory report",
+          "status": "not-provided",
+          "note": "No report held for composition, microbiology, or heavy metals."
+        },
+        {
+          "id": "as-uk-rp",
+          "category": "labelling",
+          "label": "UK responsible person",
+          "status": "not-provided",
+          "note": "Only an EU appointment is stated. Selling into Great Britain needs a UK-based responsible person."
+        },
+        {
+          "id": "as-origin",
+          "category": "origin",
+          "label": "Manufacturer identity and country",
+          "status": "pending",
+          "note": "Supplier states Yihai boshi (Guangzhou) Trading Co., Ltd, Guangdong, China. Not independently checked."
+        },
+        {
+          "id": "as-image",
+          "category": "image-rights",
+          "label": "Permission to use supplier photographs",
+          "status": "not-provided",
+          "note": "Image is used in a local mockup only."
+        },
+        {
+          "id": "as-maxqty",
+          "category": "ethical",
+          "label": "Resale permission and order limits",
+          "status": "not-provided",
+          "note": "Listing states a maximum of one piece per shopper at the displayed price. Resale terms unknown."
+        }
       ],
       "blockedClaims": [
         "Treats or prevents acne",
@@ -92,7 +230,7 @@
         "Handmade",
         "Natural or chemical-free"
       ],
-      "publicSummary": "The supplier makes claims OPAR will not repeat. Without a full ingredient list, a safety report, and a UK responsible person, this bar cannot be sold."
+      "publicSummary": "The supplier makes claims OPAAR will not repeat. Without a full ingredient list, a safety report, and a UK responsible person, this bar cannot be sold."
     },
     {
       "id": "cmp-ashwagandha-black-pepper",
@@ -102,16 +240,77 @@
       "riskReason": "An ingestible supplement. The finished-product label, formulation, batch evidence, and intended selling markets still need review.",
       "responsiblePerson": null,
       "items": [
-        { "id": "abp-identity", "category": "origin", "label": "Manufacturer and exact-product identity", "status": "pending", "note": "The supplier states USA manufacture. The label artwork names Vendercart, but does not show CJ SKU CJHP232030301AZ or a batch number. Confirm the manufacturer and exact-product link." },
-        { "id": "abp-format", "category": "labelling", "label": "Capsule format and pack measurements", "status": "pending", "note": "Description and label state 60 capsules; CJ’s Powder attribute conflicts. The 113 g figure is gross package weight. The listed 57 × 1 × 98 mm dimensions need confirmation." },
-        { "id": "abp-label", "category": "labelling", "label": "Supplement Facts and physical-pack label", "status": "pending", "reference": "Owner-supplied Ashwagandha label artwork, reviewed locally on 2026-11-06; original not hosted", "note": "One-page PDF read: 2 capsules per serving, 30 servings, 1,300 mg Ashwagandha root and 10 mg black pepper fruit per serving, with pullulan capsules. Artwork is not a laboratory report. Physical-pack photographs, batch linkage, expiry, and final label review are outstanding." },
-        { "id": "abp-lab", "category": "lab-test", "label": "Batch-specific laboratory report / certificate of analysis", "status": "not-provided", "note": "No batch-linked test results supplied for ingredient identity, stated amounts, microbiology, or contaminants. Laboratory identity, methods, results, and the tested batch are needed for review." },
-        { "id": "abp-food", "category": "food-safety", "label": "Manufacturing, traceability, and destination review", "status": "not-provided", "note": "Manufacturing evidence and an intended-market review have not been supplied. A US-to-US shipping quote does not establish suitability for sale in other countries." },
-        { "id": "abp-organic", "category": "accreditation", "label": "Organic certification", "status": "not-provided", "note": "The supplier copy and label use organic. The supplied PDF is label artwork, not an organic certificate. Certificate issuer, validity, scope, and product linkage remain unverified." },
-        { "id": "abp-free-from", "category": "labelling", "label": "Allergen, vegan, and free-from evidence", "status": "not-provided", "note": "The supplier lists several free-from and vegan features. Supporting ingredient, manufacturing, and allergen documentation has not been supplied." },
-        { "id": "abp-claims", "category": "claims", "label": "Product-claim review", "status": "not-provided", "note": "Supplier benefit copy is not adopted by OPAR. No substantiation for the exact finished formulation has been supplied. Label artwork alone does not substantiate a health claim." },
-        { "id": "abp-image", "category": "image-rights", "label": "Product photography and publication permission", "status": "not-provided", "note": "No product photograph or permission has been supplied for this entry. A labelled placeholder is used; the PDF artwork is not republished." },
-        { "id": "abp-terms", "category": "ethical", "label": "Supply and selling terms", "status": "not-provided", "note": "The supplied listing describes domestic US fulfilment. OPAR’s supply agreement, destinations, charges, and return arrangements remain unconfirmed." }
+        {
+          "id": "abp-identity",
+          "category": "origin",
+          "label": "Manufacturer and exact-product identity",
+          "status": "pending",
+          "note": "The supplier states USA manufacture. The label artwork names Vendercart, but does not show CJ SKU CJHP232030301AZ or a batch number. Confirm the manufacturer and exact-product link."
+        },
+        {
+          "id": "abp-format",
+          "category": "labelling",
+          "label": "Capsule format and pack measurements",
+          "status": "pending",
+          "note": "Description and label state 60 capsules; CJ’s Powder attribute conflicts. The 113 g figure is gross package weight. The listed 57 × 1 × 98 mm dimensions need confirmation."
+        },
+        {
+          "id": "abp-label",
+          "category": "labelling",
+          "label": "Supplement Facts and physical-pack label",
+          "status": "pending",
+          "reference": "Owner-supplied Ashwagandha label artwork, reviewed locally on 2026-11-06; original not hosted",
+          "note": "One-page PDF read: 2 capsules per serving, 30 servings, 1,300 mg Ashwagandha root and 10 mg black pepper fruit per serving, with pullulan capsules. Artwork is not a laboratory report. Physical-pack photographs, batch linkage, expiry, and final label review are outstanding."
+        },
+        {
+          "id": "abp-lab",
+          "category": "lab-test",
+          "label": "Batch-specific laboratory report / certificate of analysis",
+          "status": "not-provided",
+          "note": "No batch-linked test results supplied for ingredient identity, stated amounts, microbiology, or contaminants. Laboratory identity, methods, results, and the tested batch are needed for review."
+        },
+        {
+          "id": "abp-food",
+          "category": "food-safety",
+          "label": "Manufacturing, traceability, and destination review",
+          "status": "not-provided",
+          "note": "Manufacturing evidence and an intended-market review have not been supplied. A US-to-US shipping quote does not establish suitability for sale in other countries."
+        },
+        {
+          "id": "abp-organic",
+          "category": "accreditation",
+          "label": "Organic certification",
+          "status": "not-provided",
+          "note": "The supplier copy and label use organic. The supplied PDF is label artwork, not an organic certificate. Certificate issuer, validity, scope, and product linkage remain unverified."
+        },
+        {
+          "id": "abp-free-from",
+          "category": "labelling",
+          "label": "Allergen, vegan, and free-from evidence",
+          "status": "not-provided",
+          "note": "The supplier lists several free-from and vegan features. Supporting ingredient, manufacturing, and allergen documentation has not been supplied."
+        },
+        {
+          "id": "abp-claims",
+          "category": "claims",
+          "label": "Product-claim review",
+          "status": "not-provided",
+          "note": "Supplier benefit copy is not adopted by OPAAR. No substantiation for the exact finished formulation has been supplied. Label artwork alone does not substantiate a health claim."
+        },
+        {
+          "id": "abp-image",
+          "category": "image-rights",
+          "label": "Product photography and publication permission",
+          "status": "not-provided",
+          "note": "No product photograph or permission has been supplied for this entry. A labelled placeholder is used; the PDF artwork is not republished."
+        },
+        {
+          "id": "abp-terms",
+          "category": "ethical",
+          "label": "Supply and selling terms",
+          "status": "not-provided",
+          "note": "The supplied listing describes domestic US fulfilment. OPAAR’s supply agreement, destinations, charges, and return arrangements remain unconfirmed."
+        }
       ],
       "blockedClaims": [
         "Stress, anxiety, sleep, or cognitive benefits",
@@ -125,10 +324,40 @@
     }
   ],
   "storeLevel": [
-    { "id": "store-entity", "category": "labelling", "label": "Trading entity, address, and contact details", "status": "not-provided", "note": "Needed on every invoice, returns page, and legal notice. Bangladesh trade licence, TIN, and BIN are the near-term blockers." },
-    { "id": "store-food", "category": "food-safety", "label": "Supplement / food operations and allergen review", "status": "pending", "note": "A herbal-supplement preview has been added. Seller, destination-specific requirements, traceability, and allergen handling must be reviewed before sales are enabled. OPAR is not accepting orders for it." },
-    { "id": "store-health", "category": "medical-report", "label": "Health-claim policy", "status": "verified", "note": "OPAR does not publish treatment, cure, or prevention claims. Any future health-adjacent product needs its own evidence file before a claim is written." },
-    { "id": "store-accreditation", "category": "accreditation", "label": "Certificate register", "status": "not-provided", "note": "No organic, fair-trade, or quality certificates are held. No certificate badge will appear on the site until one is verified." },
-    { "id": "store-image", "category": "image-rights", "label": "Photography rights register", "status": "not-provided", "note": "Tracks written permission per image. Supplier photographs are currently mockup-only." }
+    {
+      "id": "store-entity",
+      "category": "labelling",
+      "label": "Trading entity, address, and contact details",
+      "status": "not-provided",
+      "note": "Needed on every invoice, returns page, and legal notice. Bangladesh trade licence, TIN, and BIN are the near-term blockers."
+    },
+    {
+      "id": "store-food",
+      "category": "food-safety",
+      "label": "Supplement / food operations and allergen review",
+      "status": "pending",
+      "note": "A herbal-supplement preview has been added. Seller, destination-specific requirements, traceability, and allergen handling must be reviewed before sales are enabled. OPAAR is not accepting orders for it."
+    },
+    {
+      "id": "store-health",
+      "category": "medical-report",
+      "label": "Health-claim policy",
+      "status": "verified",
+      "note": "OPAAR does not publish treatment, cure, or prevention claims. Any future health-adjacent product needs its own evidence file before a claim is written."
+    },
+    {
+      "id": "store-accreditation",
+      "category": "accreditation",
+      "label": "Certificate register",
+      "status": "not-provided",
+      "note": "No organic, fair-trade, or quality certificates are held. No certificate badge will appear on the site until one is verified."
+    },
+    {
+      "id": "store-image",
+      "category": "image-rights",
+      "label": "Photography rights register",
+      "status": "not-provided",
+      "note": "Tracks written permission per image. Supplier photographs are currently mockup-only."
+    }
   ]
 }

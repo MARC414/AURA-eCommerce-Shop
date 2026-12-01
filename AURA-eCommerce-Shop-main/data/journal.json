@@ -8,7 +8,7 @@
     "title": "Reading a botanical label: whole root, extract ratios, and missing batches",
     "kicker": "Plants & practice · Botanical provenance",
     "deck": "Why net capsule weight, supplier listing attributes, and laboratory Certificates of Analysis must be read as three separate facts.",
-    "author": "OPAR Editorial Desk",
+    "author": "OPAAR Editorial Desk",
     "publishedDate": "2026-11-26",
     "readingMinutes": 4,
     "provenanceBasis": "House Herbarium Note · Label Audit",
@@ -23,7 +23,7 @@
         "heading": "Gross weight is not active botanical weight",
         "paragraphs": [
           "Across wholesale listings, one of the most frequent reading errors starts at the top of a specification table. Automated marketplace metadata routinely merges container mass with fill weight: a bottle described as 113 g at shipping is counting amber HDPE or glass, desiccant, cap, and outer capsule shells alongside the ground root inside.",
-          "Before any botanical item enters OPAR's Herbal Botanicals shelf, the packing weight is separated from the Supplement Facts or INCI declaration. Both numbers stay visible side by side so a reader knows whether a figure belongs to a parcel carrier or to the plant itself."
+          "Before any botanical item enters OPAAR's Herbal Botanicals shelf, the packing weight is separated from the Supplement Facts or INCI declaration. Both numbers stay visible side by side so a reader knows whether a figure belongs to a parcel carrier or to the plant itself."
         ]
       },
       {
@@ -36,7 +36,7 @@
       {
         "heading": "What stays on the shelf while paperwork catches up",
         "paragraphs": [
-          "Where a label artwork PDF names a serving amount (for instance, two pullulan capsules listing 1,300 mg ashwagandha root and 10 mg black pepper fruit) but has not yet supplied a matching batch Certificate of Analysis, OPAR lists the figure explicitly as label-stated rather than verified, and opens no live payment checkout until independent documentation closes the file."
+          "Where a label artwork PDF names a serving amount (for instance, two pullulan capsules listing 1,300 mg ashwagandha root and 10 mg black pepper fruit) but has not yet supplied a matching batch Certificate of Analysis, OPAAR lists the figure explicitly as label-stated rather than verified, and opens no live payment checkout until independent documentation closes the file."
         ]
       }
     ],
@@ -46,12 +46,12 @@
       "withheldOutcome": "No claims regarding serum cortisol, stress relief, sleep depth, cognitive endurance, immunity, or organic certification are made or implied on this house desk."
     },
     "citations": [
-      "OPAR Product Intake & Label Audit Record: cmp-ashwagandha-black-pepper (reviewed November 2026).",
+      "OPAAR Product Intake & Label Audit Record: cmp-ashwagandha-black-pepper (reviewed November 2026).",
       "Classical attribution reference: Charaka Samhita, Chikitsasthana 1.1 (Rasayana chapters) — historical materia medica classification only."
     ],
     "seo": {
       "title": "Reading a botanical label: whole root & batch paperwork",
-      "description": "How OPAR separates gross parcel weight, supplier category metadata, and label-stated botanical serving figures during intake review.",
+      "description": "How OPAAR separates gross parcel weight, supplier category metadata, and label-stated botanical serving figures during intake review.",
       "keywords": [
         "botanical label reading",
         "whole root vs extract",
@@ -69,7 +69,7 @@
     "title": "Paced attention, quiet rooms, and leaving medicine out of prose",
     "kicker": "Mind & body · Daily discipline",
     "deck": "How ordinary intervals of breath, morning light, and reduced sensory clutter are recorded without medicalising everyday rest.",
-    "author": "OPAR Editorial Desk",
+    "author": "OPAAR Editorial Desk",
     "publishedDate": "2026-11-26",
     "readingMinutes": 3,
     "provenanceBasis": "House Practice Note · Non-Clinical",
@@ -100,7 +100,7 @@
       "withheldOutcome": "Makes no diagnostic claim regarding insomnia, anxiety, depression, cortisol, blood pressure, or clinical recovery."
     },
     "citations": [
-      "OPAR Editorial Publishing Charter: separation of practice writing from medical advice."
+      "OPAAR Editorial Publishing Charter: separation of practice writing from medical advice."
     ],
     "seo": {
       "title": "Paced attention and leaving medicine out of practice prose",
@@ -121,7 +121,7 @@
     "title": "Objects made to be used, not performed",
     "kicker": "Worldly & divine · Material ethics",
     "deck": "Why plain cleansing bars, carved timber vessels, and a free public library belong under the same quiet roof.",
-    "author": "OPAR Editorial Desk",
+    "author": "OPAAR Editorial Desk",
     "publishedDate": "2026-11-26",
     "readingMinutes": 3,
     "provenanceBasis": "House Charter · Material Study",
@@ -142,21 +142,21 @@
       {
         "heading": "Two rooms side by side",
         "paragraphs": [
-          "OPAR keeps the library and the shop clearly partitioned so neither has to mimic the other. Perennis preserves texts and classical acoustic recordings where attribution and rights are clean, free to read without a basket nearby. The shop catalogues tactile objects slowly—waiting on real makers, real photographs, and confirmed shipping invoices before asking anyone to settle."
+          "OPAAR keeps the library and the shop clearly partitioned so neither has to mimic the other. Perennis preserves texts and classical acoustic recordings where attribution and rights are clean, free to read without a basket nearby. The shop catalogues tactile objects slowly—waiting on real makers, real photographs, and confirmed shipping invoices before asking anyone to settle."
         ]
       }
     ],
     "provenance": {
-      "verifiedFact": "Documents OPAR's structural separation between no-charge library/editorial preservation (Moss Nocturne) and invoice-confirmed commercial folios (Warm Paper).",
+      "verifiedFact": "Documents OPAAR's structural separation between no-charge library/editorial preservation (Moss Nocturne) and invoice-confirmed commercial folios (Warm Paper).",
       "attributedTradition": "Informed by South Asian and monastic household traditions where practical craft utility and contemplative study occupy adjacent rooms rather than opposing worlds.",
       "withheldOutcome": "Contains no sustainability certifications, carbon-offset claims, or unverified artisan guild badges."
     },
     "citations": [
-      "OPAR Architectural House Split Charter & Sourcing Standards (/about/sourcing/)."
+      "OPAAR Architectural House Split Charter & Sourcing Standards (/about/sourcing/)."
     ],
     "seo": {
       "title": "Objects made to be used, not performed · Worldly & divine",
-      "description": "Why domestic utility objects and free cultural reading live together under clear boundaries inside OPAR.",
+      "description": "Why domestic utility objects and free cultural reading live together under clear boundaries inside OPAAR.",
       "keywords": [
         "conscious objects",
         "quiet living material honesty",
@@ -172,8 +172,8 @@
     "deskHref": "/journal/plants-and-practice/",
     "title": "Ashwagandha Extracts, Dosage & Safety: KSM-66 vs Sensoril vs Shoden vs Zenroot",
     "kicker": "Plants & practice · Complete Extract & Safety Dossier",
-    "deck": "A 15-part buyer and clinical research synthesis comparing major Withania somnifera extracts against 2024–2025 pharmacokinetic data, dosage protocols by goal, hepatotoxicity case reports, third-party lab testing failures, and OPAR's catalogued root-capsule preview.",
-    "author": "OPAR Editorial Desk",
+    "deck": "A 15-part buyer and clinical research synthesis comparing major Withania somnifera extracts against 2024–2025 pharmacokinetic data, dosage protocols by goal, hepatotoxicity case reports, third-party lab testing failures, and OPAAR's catalogued root-capsule preview.",
+    "author": "OPAAR Editorial Desk",
     "publishedDate": "2026-11-27",
     "updatedDate": "2026-11-27",
     "readingMinutes": 16,
@@ -182,7 +182,7 @@
     "showToc": true,
     "editorialNotice": {
       "eyebrow": "Editorial Scope · Educational Research Synthesis",
-      "body": "Clinical percentages, hormone figures, and dosing schedules below summarize published third-party studies and regulatory advisories cited in the Tier 1–5 Source Archive. OPAR makes no medical claims and holds no batch laboratory certificate for its Ashwagandha preview listing; consult a qualified clinician before starting or stopping any supplement."
+      "body": "Clinical percentages, hormone figures, and dosing schedules below summarize published third-party studies and regulatory advisories cited in the Tier 1–5 Source Archive. OPAAR makes no medical claims and holds no batch laboratory certificate for its Ashwagandha preview listing; consult a qualified clinician before starting or stopping any supplement."
     },
     "quickAnswer": {
       "eyebrow": "At a Glance · AEO Direct Summary",
@@ -210,7 +210,7 @@
     "relatedProduct": {
       "label": "Inspect Ashwagandha with Black Pepper",
       "href": "/shop/ashwagandha-with-black-pepper/",
-      "note": "Review OPAR's catalogued 60-capsule whole-root + black pepper folio, full label specifications, and pending batch COA status before ordering anywhere."
+      "note": "Review OPAAR's catalogued 60-capsule whole-root + black pepper folio, full label specifications, and pending batch COA status before ordering anywhere."
     },
     "sections": [
       {
@@ -351,9 +351,9 @@
           }
         ],
         "productBridge": {
-          "eyebrow": "OPAR Catalogued Ashwagandha · Root-Capsule Comparison",
-          "title": "See how OPAR's catalogued Ashwagandha with Black Pepper compares",
-          "body": "OPAR previews a 60-capsule pack listing 1,300 mg Withania somnifera whole root plus 10 mg black pepper fruit per 2-capsule serving (distinct from standardized trademarked extracts above), with label discrepancies and batch COA status documented openly before live sales.",
+          "eyebrow": "OPAAR Catalogued Ashwagandha · Root-Capsule Comparison",
+          "title": "See how OPAAR's catalogued Ashwagandha with Black Pepper compares",
+          "body": "OPAAR previews a 60-capsule pack listing 1,300 mg Withania somnifera whole root plus 10 mg black pepper fruit per 2-capsule serving (distinct from standardized trademarked extracts above), with label discrepancies and batch COA status documented openly before live sales.",
           "primaryLink": {
             "label": "Inspect Ashwagandha with Black Pepper",
             "href": "/shop/ashwagandha-with-black-pepper/"
@@ -501,9 +501,9 @@
         "productBridge": {
           "eyebrow": "Companion Reading · Label Weight vs Active Botanical Mass",
           "title": "Why wholesale bottle weight rarely equals net botanical fill",
-          "body": "Compare OPAR's label-reading field note on separating 113 g gross bottle weight from per-serving capsule mass and conflicting supplier feed attributes.",
+          "body": "Compare OPAAR's label-reading field note on separating 113 g gross bottle weight from per-serving capsule mass and conflicting supplier feed attributes.",
           "primaryLink": {
-            "label": "Read OPAR's botanical label audit",
+            "label": "Read OPAAR's botanical label audit",
             "href": "/journal/plants-and-practice/reading-botanical-labels-whole-root-and-rhizome/"
           },
           "secondaryLink": {
@@ -854,15 +854,15 @@
           "text": "Example: A $30 bottle with 60 capsules of 300 mg standardized to 5% withanolides (15 mg active per capsule) costs $0.50 per capsule, or $0.33 per 30 mg of labeled withanolides—making transparent standardization effortless to compare across prices."
         },
         "productBridge": {
-          "eyebrow": "OPAR Pre-Launch Standards · Supplier & COA Verification",
-          "title": "How OPAR verifies INCI lists, safety files & batch COAs",
-          "body": "Read OPAR's live Compliance & Verification Register to see exactly which checks remain open on catalogued soaps and supplements before orders open.",
+          "eyebrow": "OPAAR Pre-Launch Standards · Supplier & COA Verification",
+          "title": "How OPAAR verifies INCI lists, safety files & batch COAs",
+          "body": "Read OPAAR's live Compliance & Verification Register to see exactly which checks remain open on catalogued soaps and supplements before orders open.",
           "primaryLink": {
             "label": "Open Compliance & FAQ",
             "href": "/help/#compliance-faq"
           },
           "secondaryLink": {
-            "label": "Read OPAR Health Disclaimer",
+            "label": "Read OPAAR Health Disclaimer",
             "href": "/policies/health-disclaimer/"
           }
         }
@@ -911,11 +911,11 @@
           }
         ],
         "productBridge": {
-          "eyebrow": "Explore OPAR Shop & Partner Offers",
+          "eyebrow": "Explore OPAAR Shop & Partner Offers",
           "title": "Compare house preview folios and external partner listings",
-          "body": "Browse OPAR's Ashwagandha whole-root capsule preview, inspect other rooms across the house shop, or view externally fulfilled listings in Partner Offers.",
+          "body": "Browse OPAAR's Ashwagandha whole-root capsule preview, inspect other rooms across the house shop, or view externally fulfilled listings in Partner Offers.",
           "primaryLink": {
-            "label": "Shop all OPAR pieces",
+            "label": "Shop all OPAAR pieces",
             "href": "/shop/"
           },
           "secondaryLink": {
@@ -1058,7 +1058,7 @@
     "provenance": {
       "verifiedFact": "Synthesizes 32 cited clinical trials, 2024–2025 pharmacokinetic crossover studies (WS-35, WS-10, WS-5, Zenroot), ConsumerLab 2024–2025 assay results (5/13 passed), and NIH/BfR/LiverTox safety advisories stored in the archive below.",
       "attributedTradition": "Draws historical context from Ayurvedic rasayana classification of Withania somnifera dried root (ashwa + gandha) as a gentle rejuvenative botanical rather than an acute stimulant or sedative.",
-      "withheldOutcome": "OPAR publishes zero medical diagnoses, disease cures, or product efficacy promises for its own catalogued Ashwagandha with Black Pepper preview, which remains unverified pending third-party batch COA submission."
+      "withheldOutcome": "OPAAR publishes zero medical diagnoses, disease cures, or product efficacy promises for its own catalogued Ashwagandha with Black Pepper preview, which remains unverified pending third-party batch COA submission."
     },
     "sourceArchive": [
       {
@@ -1233,13 +1233,13 @@
       }
     ],
     "citations": [
-      "OPAR Product Intake & Compliance Record: cmp-ashwagandha-black-pepper (/help/#compliance-faq).",
-      "Companion OPAR Field Note: Reading a botanical label (/journal/plants-and-practice/reading-botanical-labels-whole-root-and-rhizome/).",
+      "OPAAR Product Intake & Compliance Record: cmp-ashwagandha-black-pepper (/help/#compliance-faq).",
+      "Companion OPAAR Field Note: Reading a botanical label (/journal/plants-and-practice/reading-botanical-labels-whole-root-and-rhizome/).",
       "Full 32-URL verification dossier stored in the expandable Tiered Source & Verification URL Archive above."
     ],
     "seo": {
       "title": "Ashwagandha: KSM-66 vs Sensoril vs Shoden & Safety",
-      "description": "Compare KSM-66, Sensoril, Shoden, Zenroot & root powder on 2024–2025 PK data, clinical doses, safety risks, lab seals, and OPAR's Ashwagandha preview.",
+      "description": "Compare KSM-66, Sensoril, Shoden, Zenroot & root powder on 2024–2025 PK data, clinical doses, safety risks, lab seals, and OPAAR's Ashwagandha preview.",
       "keywords": [
         "ashwagandha extracts",
         "ksm-66 vs sensoril vs shoden",
@@ -1251,7 +1251,7 @@
     }
   },
   {
-    "author": "OPAR Editorial Desk",
+    "author": "OPAAR Editorial Desk",
     "publishedDate": "2026-11-30",
     "updatedDate": "2026-11-30",
     "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
@@ -1268,7 +1268,7 @@
     "showToc": true,
     "editorialNotice": {
       "eyebrow": "Editorial Scope · Educational Research Synthesis",
-      "body": "Regulatory boundaries, dilution ranges, and mechanistic summaries below reflect official monographs (EMA, WHO, German Commission E) and peer-reviewed studies in the Tier 1–4 Source Archive. OPAR holds no clove inventory or batch laboratory COA yet and makes no disease treatment claims."
+      "body": "Regulatory boundaries, dilution ranges, and mechanistic summaries below reflect official monographs (EMA, WHO, German Commission E) and peer-reviewed studies in the Tier 1–4 Source Archive. OPAAR holds no clove inventory or batch laboratory COA yet and makes no disease treatment claims."
     },
     "quickAnswer": {
       "eyebrow": "At a Glance · AEO Direct Summary",
@@ -1296,7 +1296,7 @@
     "relatedProduct": {
       "eyebrow": "Future Catalogue Scope · Educational First",
       "label": "Clove Sourcing Queued · Stage 2",
-      "note": "OPAR is publishing evidence and dilution protocols first. No clove product or batch COA is currently catalogued; vetted whole buds and tested oils are scoped for Stage 2 intake."
+      "note": "OPAAR is publishing evidence and dilution protocols first. No clove product or batch COA is currently catalogued; vetted whole buds and tested oils are scoped for Stage 2 intake."
     },
     "sections": [
       {
@@ -1337,7 +1337,7 @@
         "tocLabel": "What the research says",
         "heading": "What Does the Research Say About Clove Benefits?",
         "paragraphs": [
-          "To keep health communication honest, OPAR separates regulator-recognised indications, limited human clinical findings, mechanistic laboratory/animal assays, and traditional use. Never read a test-tube IC₅₀ figure as proof of human benefit."
+          "To keep health communication honest, OPAAR separates regulator-recognised indications, limited human clinical findings, mechanistic laboratory/animal assays, and traditional use. Never read a test-tube IC₅₀ figure as proof of human benefit."
         ],
         "tables": [
           {
@@ -1603,7 +1603,7 @@
     }
   },
   {
-    "author": "OPAR Editorial Desk",
+    "author": "OPAAR Editorial Desk",
     "publishedDate": "2026-11-30",
     "updatedDate": "2026-11-30",
     "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
@@ -1619,7 +1619,7 @@
     "showToc": true,
     "editorialNotice": {
       "eyebrow": "Editorial Scope · Evidence Hierarchy Audit",
-      "body": "This dossier separates formal regulatory monographs (EMA, German Commission E, WHO) from test-tube and animal findings. OPAR omits speculative anti-cancer or disease-cure claims from consumer education and retains all primary citations in the archive below."
+      "body": "This dossier separates formal regulatory monographs (EMA, German Commission E, WHO) from test-tube and animal findings. OPAAR omits speculative anti-cancer or disease-cure claims from consumer education and retains all primary citations in the archive below."
     },
     "quickAnswer": {
       "eyebrow": "At a Glance · AEO Direct Summary",
@@ -1647,7 +1647,7 @@
     "relatedProduct": {
       "eyebrow": "Future Catalogue Scope · Educational First",
       "label": "Clove Sourcing Queued · Stage 2",
-      "note": "No clove product is currently listed in OPAR's catalogue. Any future Stage 2 clove offering will carry verified label specifications and batch testing before sales open."
+      "note": "No clove product is currently listed in OPAAR's catalogue. Any future Stage 2 clove offering will carry verified label specifications and batch testing before sales open."
     },
     "sections": [
       {
@@ -1655,7 +1655,7 @@
         "tocLabel": "How to read clove claims",
         "heading": "How to Read Clove Claims (Evidence Tiers)",
         "paragraphs": [
-          "Marketing headlines frequently blur a petri-dish antioxidant reading into a human health promise. OPAR sorts every published claim about Syzygium aromaticum into four distinct evidence weights before deciding what belongs on a reader page."
+          "Marketing headlines frequently blur a petri-dish antioxidant reading into a human health promise. OPAAR sorts every published claim about Syzygium aromaticum into four distinct evidence weights before deciding what belongs on a reader page."
         ],
         "tables": [
           {
@@ -1941,7 +1941,7 @@
     }
   },
   {
-    "author": "OPAR Editorial Desk",
+    "author": "OPAAR Editorial Desk",
     "publishedDate": "2026-11-30",
     "updatedDate": "2026-11-30",
     "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
@@ -1985,7 +1985,7 @@
     "relatedProduct": {
       "eyebrow": "Future Catalogue Scope · Educational First",
       "label": "Clove Sourcing Queued · Stage 2",
-      "note": "OPAR holds no clove oil listing yet. Dilution and safety guidance is published ahead of any Stage 2 sourcing and third-party GC-MS review."
+      "note": "OPAAR holds no clove oil listing yet. Dilution and safety guidance is published ahead of any Stage 2 sourcing and third-party GC-MS review."
     },
     "sections": [
       {
@@ -2187,7 +2187,7 @@
     }
   },
   {
-    "author": "OPAR Editorial Desk",
+    "author": "OPAAR Editorial Desk",
     "publishedDate": "2026-11-30",
     "updatedDate": "2026-11-30",
     "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
@@ -2231,7 +2231,7 @@
     "relatedProduct": {
       "eyebrow": "Future Catalogue Scope · Educational First",
       "label": "Clove Sourcing Queued · Stage 2",
-      "note": "OPAR documents active constituent ranges transparently before listing botanical oils. Clove product vetting and GC-MS verification belong to Stage 2 sourcing."
+      "note": "OPAAR documents active constituent ranges transparently before listing botanical oils. Clove product vetting and GC-MS verification belong to Stage 2 sourcing."
     },
     "sections": [
       {
@@ -2465,7 +2465,7 @@
     }
   },
   {
-    "author": "OPAR Editorial Desk",
+    "author": "OPAAR Editorial Desk",
     "publishedDate": "2026-11-30",
     "updatedDate": "2026-11-30",
     "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
@@ -2509,7 +2509,7 @@
     "relatedProduct": {
       "eyebrow": "Future Catalogue Scope · Educational First",
       "label": "Clove Sourcing Queued · Stage 2",
-      "note": "OPAR has not yet added culinary clove buds or tested essential oils to the shop. Safe dilution and interaction baselines are published ahead of Stage 2 intake."
+      "note": "OPAAR has not yet added culinary clove buds or tested essential oils to the shop. Safe dilution and interaction baselines are published ahead of Stage 2 intake."
     },
     "sections": [
       {

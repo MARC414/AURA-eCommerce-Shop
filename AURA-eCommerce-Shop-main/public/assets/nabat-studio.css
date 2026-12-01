@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   OPAR NABAT (15 mL) — Packaging & Folded Leaflet Studio
-   Pure semantic CSS aligned with OPAR Warm Paper & Moss Nocturne tokens.
+   OPAAR NABAT (15 mL) — 3-Panel Packaging & Folded Leaflet Studio
+   Pure semantic CSS aligned with OPAAR Warm Ivory & Moss Nocturne tokens.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600&display=swap');
@@ -533,7 +533,7 @@
   outline-offset: 1px;
 }
 
-/* ── Portrait Vector Die-Line Stage (2.00" × 2.50"–3.00") ───────────────── */
+/* ── 3-Panel Full-Wrap Die-Line Stage (6.00"–6.50" × 2.75"–3.00") ──────── */
 .nabat-dielines {
   display: grid;
   grid-template-columns: 1fr;
@@ -586,11 +586,11 @@
 }
 
 .nabat-ruler__bar {
-  width: 50mm;
+  width: 150mm;
+  max-width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding-bottom: 4px;
   border-bottom: 2px solid var(--opar-ground, #2F332B);
   background-image: repeating-linear-gradient(
     to right,
@@ -618,7 +618,8 @@
 
 .nabat-bleed-frame {
   position: relative;
-  display: inline-block;
+  display: block;
+  overflow-x: auto;
   padding: 16px;
   background: repeating-linear-gradient(
     -45deg,
@@ -637,13 +638,17 @@
 
 .nabat-svg-host svg {
   display: block;
-  width: clamp(320px, 44vw, 490px);
+  width: 100%;
+  max-width: 1080px;
+  min-width: 680px;
   height: auto;
   box-shadow: 0 14px 34px rgba(47, 51, 43, 0.16);
 }
 
 .nabat-studio[data-scale="actual"] .nabat-svg-host svg {
-  width: 54.8mm;
+  width: 162.8mm;
+  max-width: none;
+  min-width: 0;
   height: auto;
 }
 
@@ -942,7 +947,8 @@
   }
 
   .nabat-svg-host svg {
-    width: 54.8mm !important;
+    width: 162.8mm !important;
+    min-width: 0 !important;
     height: auto !important;
     box-shadow: none !important;
   }

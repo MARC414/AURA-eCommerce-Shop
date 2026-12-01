@@ -6,39 +6,136 @@
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   const BLEED_UNITS = 20; // 2.0 mm in 0.1 mm units
-  const TRIM_WIDTH_UNITS = 508; // 2.00 in = 50.8 mm
-  const GLUE_SEAM_WRAP_UNITS = 51; // 0.20 in = 5.08 mm
-  const EDGE_SEAM_STACK_UNITS = 38; // 0.15 in = 3.81 mm
+  const GLUE_SEAM_UNITS = 64; // 0.25 in = 6.35 mm (~6.4 mm)
+
+  const WIDTH_PRESETS = {
+    '6.0': { widthIn: 6.0, trimW: 1524, glueW: 60, label: '6.00"' },
+    '6.25': { widthIn: 6.25, trimW: 1588, glueW: 64, label: '6.25"' },
+    '6.5': { widthIn: 6.5, trimW: 1651, glueW: 64, label: '6.50"' }
+  };
 
   const HEIGHT_PRESETS = {
-    '2.5': { heightIn: 2.5, trimH: 635, label: '2.50"' },
-    '2.65': { heightIn: 2.65, trimH: 673, label: '2.65"' },
     '2.75': { heightIn: 2.75, trimH: 699, label: '2.75"' },
     '3.0': { heightIn: 3.0, trimH: 762, label: '3.00"' }
   };
 
   const PALETTES = {
-    moss: {
-      name: 'Moss Nocturne',
-      bg: '#2F332B',
-      ink: '#F4F2EE',
-      accent: '#C5AD70',
-      muted: '#D0D3C4',
-      divider: '#4F524A',
-      glueBg: 'rgba(197, 173, 112, 0.14)',
-      glueStroke: '#C5AD70'
-    },
     paper: {
-      name: 'Warm Paper',
+      name: 'Warm Ivory Flagship',
       bg: '#F4F2EE',
+      panelSoft: '#ECEAE3',
       ink: '#2F332B',
-      accent: '#55632A',
+      olive: '#55632A',
+      oliveText: '#F4F2EE',
+      gold: '#C5AD70',
+      goldInk: '#9E8242',
       muted: '#43463F',
       divider: '#CDCCC7',
-      glueBg: 'rgba(85, 99, 42, 0.10)',
-      glueStroke: '#55632A'
+      herbOlive: '#55632A',
+      herbGold: '#C5AD70',
+      glueBg: 'rgba(85, 99, 42, 0.09)',
+      glueStroke: '#55632A',
+      barcodeBg: '#FFFFFF',
+      barcodeInk: '#1E201C'
+    },
+    moss: {
+      name: 'Moss Nocturne Companion',
+      bg: '#2F332B',
+      panelSoft: '#272B24',
+      ink: '#FFFFFF',
+      olive: '#C5AD70',
+      oliveText: '#2F332B',
+      gold: '#C5AD70',
+      goldInk: '#C5AD70',
+      muted: '#D0D3C4',
+      divider: '#4F524A',
+      herbOlive: '#9AA66C',
+      herbGold: '#C5AD70',
+      glueBg: 'rgba(197, 173, 112, 0.14)',
+      glueStroke: '#C5AD70',
+      barcodeBg: '#F4F2EE',
+      barcodeInk: '#1E201C'
     }
   };
+
+  // Strict Cormorant Garamond Medium glyphs for OPAAR lockup consistency
+  const OPAAR_RUNS = {
+    O: 'M 366 -12 Q 294 -12 235.5 13.5 Q 177 39 135.5 84 Q 94 129 71.5 187.5 Q 49 246 49 312 Q 49 393 80.5 454 Q 112 515 164 555.5 Q 216 596 278 616 Q 340 636 401 636 Q 475 636 533.5 609.5 Q 592 583 633 538 Q 674 493 695.5 436 Q 717 379 717 319 Q 717 249 689 189 Q 661 129 612.5 84 Q 564 39 500.5 13.5 Q 437 -12 366 -12 Z M 401 10 Q 464 10 515.5 42.5 Q 567 75 596.5 137.5 Q 626 200 626 291 Q 626 384 593.5 456.5 Q 561 529 501.5 570.5 Q 442 612 360 612 Q 255 612 197.5 541 Q 140 470 140 347 Q 140 276 158.5 214.5 Q 177 153 212 107 Q 247 61 295 35.5 Q 343 10 401 10 Z',
+    P: 'M 200 85 Q 200 55 207.5 39.5 Q 215 24 239 18 Q 263 12 311 12 Q 314 12 314 6 Q 314 0 311 0 Q 279 0 241.5 1 Q 204 2 160 2 Q 127 2 95.5 1 Q 64 0 39 0 Q 37 0 37 6 Q 37 12 39 12 Q 74 12 91.5 17 Q 109 22 114.5 37 Q 120 52 120 81 L 120 544 Q 120 573 114.5 587.5 Q 109 602 91.5 607.5 Q 74 613 39 613 Q 37 613 37 619 Q 37 625 39 625 Q 64 625 95 623.5 Q 126 622 159 622 Q 185 622 222.5 625 Q 260 628 298 628 Q 356 628 402.5 611 Q 449 594 477 558 Q 505 522 506 464 Q 506 412 487 374 Q 468 336 435.5 311 Q 403 286 363.5 274 Q 324 262 286 262 Q 274 262 261.5 263 Q 249 264 238 267 Q 234 268 235.5 274.5 Q 237 281 240 280 Q 249 278 258.5 277 Q 268 276 275 276 Q 313 276 345 294 Q 377 312 397 349.5 Q 417 387 417 443 Q 417 497 398.5 534 Q 380 571 347 591 Q 314 611 271 611 Q 243 611 227.5 607 Q 212 603 206 588 Q 200 573 200 542 Z',
+    A: 'M 187 261 L 199 283 L 471 283 L 478 261 Z M 704 12 Q 709 12 709 6 Q 709 0 704 0 Q 675 0 644.5 2 Q 614 4 585 4 Q 553 4 529.5 2 Q 506 0 477 0 Q 473 0 473 6 Q 473 12 477 12 Q 526 12 537 27.5 Q 548 43 526 89 L 311 536 L 343 584 L 148 132 Q 122 71 145 41.5 Q 168 12 231 12 Q 236 12 236 6 Q 236 0 231 0 Q 201 0 176 2 Q 151 4 113 4 Q 76 4 53.5 2 Q 31 0 -1 0 Q -5 0 -5 6 Q -5 12 -1 12 Q 26 12 46 22.5 Q 66 33 84.5 61 Q 103 89 125 141 L 338 632 Q 339 635 345 635.5 Q 351 636 352 632 L 592 137 Q 616 88 633.5 60.5 Q 651 33 668 22.5 Q 685 12 704 12 Z',
+    R: 'M 546 0 Q 530 0 493.5 38.5 Q 457 77 406 148.5 Q 355 220 291 319 L 358 340 Q 442 219 500.5 147 Q 559 75 604 43.5 Q 649 12 690 12 Q 693 12 693 6 Q 693 0 690 0 Q 634 0 598.5 0 Q 563 0 546 0 Z M 306 628 Q 390 628 434.5 592.5 Q 479 557 479 498 Q 479 442 447 398 Q 415 354 363.5 329 Q 312 304 253 304 Q 241 304 228 304.5 Q 215 305 204 306 L 204 81 Q 204 52 209.5 37 Q 215 22 232.5 17 Q 250 12 285 12 Q 288 12 288 6 Q 288 0 285 0 Q 260 0 230 1 Q 200 2 164 2 Q 130 2 99 1 Q 68 0 43 0 Q 40 0 40 6 Q 40 12 43 12 Q 77 12 94.5 17 Q 112 22 118.5 37 Q 125 52 125 81 L 125 544 Q 125 573 119 587.5 Q 113 602 96 607.5 Q 79 613 44 613 Q 42 613 42 619 Q 42 625 44 625 Q 69 625 99.5 623.5 Q 130 622 164 622 Q 196 622 236 625 Q 276 628 306 628 Z M 397 466 Q 397 522 382 553.5 Q 367 585 339.5 598 Q 312 611 275 611 Q 237 611 220.5 597.5 Q 204 584 204 542 L 204 331 Q 218 330 234.5 329 Q 251 328 263 328 Q 337 328 367 362 Q 397 396 397 466 Z'
+  };
+
+  const OPAAR_SPECS = {
+    O: { advance: 766, start: 49, end: 717 },
+    P: { advance: 546, start: 37, end: 506 },
+    A: { advance: 706, start: -5, end: 709 },
+    R: { advance: 681, start: 40, end: 693 }
+  };
+
+  const PAIR_KERNS = { OP: -15, PA: -20, AA: 5, AR: -15 };
+
+  function buildOpaarWordmarkRuns() {
+    const letters = ['O', 'P', 'A', 'A', 'R'];
+    const tracking = 75;
+    let cursor = -OPAAR_SPECS.O.start;
+    const runs = [];
+    for (let i = 0; i < letters.length; i += 1) {
+      const ch = letters[i];
+      const spec = OPAAR_SPECS[ch];
+      runs.push({ xUpm: cursor, d: OPAAR_RUNS[ch] });
+      if (i < letters.length - 1) {
+        cursor += spec.advance + tracking + (PAIR_KERNS[ch + letters[i + 1]] || 0);
+      } else {
+        cursor += spec.end;
+      }
+    }
+    return { runs, widthUpm: cursor };
+  }
+
+  // Real valid EAN-13 barcode module encoder
+  const EAN_L = [
+    '0001101', '0011001', '0010011', '0111101', '0100011',
+    '0110001', '0101111', '0111011', '0110111', '0001011'
+  ];
+  const EAN_G = [
+    '0100111', '0110011', '0011011', '0100001', '0011101',
+    '0111001', '0000101', '0010001', '0001001', '0010111'
+  ];
+  const EAN_R = [
+    '1110010', '1100110', '1101100', '1000010', '1011100',
+    '1001110', '1010000', '1000100', '1001000', '1110100'
+  ];
+  const EAN_PARITY = [
+    'LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG',
+    'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'
+  ];
+
+  function encodeEan13(rawInput) {
+    const clean = String(rawInput || '').replace(/\D/g, '');
+    const base12 = (clean + '890600101501').slice(0, 12);
+    let sum = 0;
+    for (let i = 0; i < 12; i += 1) {
+      const digit = Number(base12[i]);
+      sum += i % 2 === 0 ? digit : digit * 3;
+    }
+    const check = (10 - (sum % 10)) % 10;
+    const digits = base12 + String(check);
+    const parity = EAN_PARITY[Number(digits[0])];
+
+    let pattern = '101'; // Left guard
+    for (let i = 1; i <= 6; i += 1) {
+      const d = Number(digits[i]);
+      pattern += parity[i - 1] === 'G' ? EAN_G[d] : EAN_L[d];
+    }
+    pattern += '01010'; // Center guard
+    for (let i = 7; i <= 12; i += 1) {
+      pattern += EAN_R[Number(digits[i])];
+    }
+    pattern += '101'; // Right guard
+
+    return { digits, pattern };
+  }
 
   function escapeXml(str) {
     return String(str || '')
@@ -65,21 +162,34 @@
     return lines.slice(0, 3);
   }
 
+  function resolveWidth(widthKey) {
+    const num = Number(widthKey);
+    if (Number.isFinite(num)) {
+      const match = Object.values(WIDTH_PRESETS).find(p => Math.abs(p.widthIn - num) < 0.02);
+      if (match) return match;
+    }
+    return WIDTH_PRESETS['6.25'];
+  }
+
   function resolveHeight(heightKey) {
     const num = Number(heightKey);
     if (Number.isFinite(num)) {
-      const match = Object.values(HEIGHT_PRESETS).find(p => Math.abs(p.heightIn - num) < 0.01);
+      const match = Object.values(HEIGHT_PRESETS).find(p => Math.abs(p.heightIn - num) < 0.02);
       if (match) return match;
     }
-    return HEIGHT_PRESETS['2.65'];
+    return HEIGHT_PRESETS['3.0'];
   }
 
   function computeMetrics(options = {}) {
-    const preset = resolveHeight(options.heightIn);
+    const widthPreset = resolveWidth(options.widthIn);
+    const heightPreset = resolveHeight(options.heightIn);
     const dpi = Number(options.dpi) === 300 ? 300 : 600;
     const includeBleed = options.includeBleed !== false;
-    const trimW = TRIM_WIDTH_UNITS;
-    const trimH = preset.trimH;
+    const trimW = widthPreset.trimW;
+    const trimH = heightPreset.trimH;
+    const glueW = widthPreset.glueW || GLUE_SEAM_UNITS;
+    const liveW = trimW - glueW;
+    const panelW = Math.round(liveW / 3);
     const totalW = trimW + BLEED_UNITS * 2;
     const totalH = trimH + BLEED_UNITS * 2;
     const outW = includeBleed ? totalW : trimW;
@@ -87,20 +197,27 @@
     const scalePx = dpi / 254;
     const pxW = Math.round(outW * scalePx);
     const pxH = Math.round(outH * scalePx);
-    const bodyHeightMm = 76.2; // 3.00 in
+    const bodyHeightMm = 76.2; // 3.00 in straight cylindrical body
     const clearanceEachMm = Math.max(0, (bodyHeightMm - trimH / 10) / 2);
 
     return {
-      heightIn: preset.heightIn,
-      widthIn: 2.0,
+      widthIn: widthPreset.widthIn,
+      heightIn: heightPreset.heightIn,
       trimW,
       trimH,
+      glueW,
+      glueIn: Number((glueW / 254).toFixed(2)),
+      glueMm: Number((glueW / 10).toFixed(1)),
+      liveW,
+      panelW,
+      panelIn: Number((panelW / 254).toFixed(2)),
+      panelMm: Number((panelW / 10).toFixed(1)),
       bleed: BLEED_UNITS,
       totalW,
       totalH,
-      trimMmW: 50.8,
+      trimMmW: Number((trimW / 10).toFixed(1)),
       trimMmH: Number((trimH / 10).toFixed(1)),
-      totalMmW: 54.8,
+      totalMmW: Number((totalW / 10).toFixed(1)),
       totalMmH: Number((totalH / 10).toFixed(1)),
       dpi,
       includeBleed,
@@ -112,32 +229,173 @@
 
   function computeLayout(state = {}) {
     const metrics = computeMetrics(state);
-    const palette = PALETTES[state.variant === 'paper' ? 'paper' : 'moss'];
-    const layoutMode = state.layoutMode === 'front-stack' ? 'front-stack' : 'wrap-360';
-    const scaleY = metrics.trimH / 673;
+    const variant = state.variant === 'moss' ? 'moss' : 'paper';
+    const palette = PALETTES[variant];
+    const scaleX = metrics.panelW / 508;
+    const scaleY = metrics.trimH / 762;
     const taglineText = state.tagline || 'Thirteen botanicals, steeped slowly for body, breath, and daily ritual.';
+    const rf = state.runFields || {};
     const run = {
-      batchNo: (state.runFields?.batchNo || 'Batch: NB-01').trim(),
-      mfgExp: (state.runFields?.mfgExp || 'Mfg 11/26 · Exp 11/28').trim(),
-      mrpBdt: (state.runFields?.mrpBdt || 'MRP ৳ ____').trim(),
-      originLine: (state.runFields?.originLine || 'OPAR · Dhaka · opar.shop').trim()
+      batchNo: (rf.batchNo || 'Batch: NB-01').trim(),
+      mfgDate: (rf.mfgDate || 'Mfg: 11/2026').trim(),
+      expDate: (rf.expDate || 'Exp: 11/2028').trim(),
+      mrpBdt: (rf.mrpBdt || 'MRP ৳ ____').trim(),
+      researchCenter: (rf.researchCenter || 'Chittagong Unani Research Center').trim(),
+      originLine: (rf.originLine || 'OPAAR · Dhaka · opaar.shop').trim(),
+      glanceLine: (rf.glanceLine || '13 BOTANICALS · HAND-BLENDED · UNANI CRAFT').trim(),
+      barcodeDigits: (rf.barcodeDigits || '8906001015012').trim()
     };
     const ingredients = Array.isArray(state.ingredients) ? state.ingredients : [];
 
     return {
+      variant,
       metrics,
       palette,
-      layoutMode,
+      scaleX,
       scaleY,
-      taglineLines: wrapWords(taglineText, layoutMode === 'wrap-360' ? 28 : 42),
+      taglineLines: wrapWords(taglineText, 38),
       run,
-      ingredients
+      ingredients,
+      barcode: encodeEan13(run.barcodeDigits)
     };
   }
 
+  // Graceful soft-faded corner herb sprig geometry (localized near outer corners only, clear of copy)
+  function buildCornerHerbSprigSvg(x, y, sx, sy, rotDeg, palette, opacity = 0.2) {
+    return `<g transform="translate(${x} ${y}) rotate(${rotDeg}) scale(${sx} ${sy})" opacity="${opacity}" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0 C18 -46 42 -96 86 -144" stroke="${palette.herbOlive}" stroke-width="2.1" />
+      <path d="M16 -34 C4 -48 -14 -56 -32 -52 C-20 -36 -4 -28 16 -34 Z" fill="${palette.herbOlive}" stroke="${palette.herbOlive}" stroke-width="1" />
+      <path d="M24 -52 C42 -66 64 -70 80 -60 C64 -46 42 -42 24 -52 Z" fill="${palette.herbGold}" stroke="${palette.herbOlive}" stroke-width="1" />
+      <path d="M40 -82 C26 -102 10 -116 -12 -116 C-2 -94 14 -82 40 -82 Z" fill="${palette.herbOlive}" stroke="${palette.herbOlive}" stroke-width="1" />
+      <path d="M54 -102 C74 -116 98 -116 112 -104 C96 -90 72 -90 54 -102 Z" fill="${palette.herbOlive}" stroke="${palette.herbOlive}" stroke-width="1" />
+      <path d="M72 -126 C64 -146 66 -166 78 -178 C88 -160 88 -140 72 -126 Z" fill="${palette.herbGold}" stroke="${palette.herbOlive}" stroke-width="1" />
+      <circle cx="88" cy="-148" r="3.4" fill="${palette.herbGold}" />
+      <circle cx="102" cy="-136" r="2.6" fill="${palette.herbOlive}" />
+    </g>`;
+  }
+
+  function drawCornerHerbSprigCanvas(ctx, x, y, sx, sy, rotDeg, palette, opacity = 0.2) {
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ctx.translate(x, y);
+    ctx.rotate((rotDeg * Math.PI) / 180);
+    ctx.scale(sx, sy);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    ctx.strokeStyle = palette.herbOlive;
+    ctx.lineWidth = 2.1;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(18, -46, 42, -96, 86, -144);
+    ctx.stroke();
+
+    const drawLeaf = (pathFn, fillHex) => {
+      ctx.beginPath();
+      pathFn();
+      ctx.fillStyle = fillHex;
+      ctx.fill();
+      ctx.strokeStyle = palette.herbOlive;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    };
+
+    drawLeaf(() => {
+      ctx.moveTo(16, -34);
+      ctx.bezierCurveTo(4, -48, -14, -56, -32, -52);
+      ctx.bezierCurveTo(-20, -36, -4, -28, 16, -34);
+    }, palette.herbOlive);
+
+    drawLeaf(() => {
+      ctx.moveTo(24, -52);
+      ctx.bezierCurveTo(42, -66, 64, -70, 80, -60);
+      ctx.bezierCurveTo(64, -46, 42, -42, 24, -52);
+    }, palette.herbGold);
+
+    drawLeaf(() => {
+      ctx.moveTo(40, -82);
+      ctx.bezierCurveTo(26, -102, 10, -116, -12, -116);
+      ctx.bezierCurveTo(-2, -94, 14, -82, 40, -82);
+    }, palette.herbOlive);
+
+    drawLeaf(() => {
+      ctx.moveTo(54, -102);
+      ctx.bezierCurveTo(74, -116, 98, -116, 112, -104);
+      ctx.bezierCurveTo(96, -90, 72, -90, 54, -102);
+    }, palette.herbOlive);
+
+    drawLeaf(() => {
+      ctx.moveTo(72, -126);
+      ctx.bezierCurveTo(64, -146, 66, -166, 78, -178);
+      ctx.bezierCurveTo(88, -160, 88, -140, 72, -126);
+    }, palette.herbGold);
+
+    ctx.fillStyle = palette.herbGold;
+    ctx.beginPath();
+    ctx.arc(88, -148, 3.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = palette.herbOlive;
+    ctx.beginPath();
+    ctx.arc(102, -136, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // Minimal hairline botanical attribute icons for Right Panel (NO third-party circular badges)
+  function buildAttributeIconsSvg(x, yRows, palette) {
+    const [y1, y2, y3] = yRows;
+    return `<g fill="none" stroke="${palette.olive}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Leaf sprig -->
+      <path d="M${x} ${y1 + 5} C${x} ${y1 - 8} ${x + 11} ${y1 - 14} ${x + 18} ${y1 - 12} C${x + 16} ${y1 - 1} ${x + 9} ${y1 + 5} ${x} ${y1 + 5} Z" />
+      <path d="M${x} ${y1 + 6} L${x + 12} ${y1 - 6}" />
+      <!-- Pure oil drop -->
+      <path d="M${x + 9} ${y2 - 13} C${x + 16} ${y2 - 4} ${x + 17} ${y2 + 3} ${x + 9} ${y2 + 7} C${x + 1} ${y2 + 3} ${x + 2} ${y2 - 4} ${x + 9} ${y2 - 13} Z" />
+      <!-- Unani Research Folio -->
+      <rect x="${x + 1}" y="${y3 - 12}" width="16" height="18" rx="1.5" />
+      <line x1="${x + 5}" y1="${y3 - 6}" x2="${x + 13}" y2="${y3 - 6}" />
+      <line x1="${x + 5}" y1="${y3 - 1}" x2="${x + 13}" y2="${y3 - 1}" />
+    </g>`;
+  }
+
+  function drawAttributeIconsCanvas(ctx, x, yRows, palette) {
+    const [y1, y2, y3] = yRows;
+    ctx.save();
+    ctx.strokeStyle = palette.olive;
+    ctx.lineWidth = 1.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    ctx.beginPath();
+    ctx.moveTo(x, y1 + 5);
+    ctx.bezierCurveTo(x, y1 - 8, x + 11, y1 - 14, x + 18, y1 - 12);
+    ctx.bezierCurveTo(x + 16, y1 - 1, x + 9, y1 + 5, x, y1 + 5);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x, y1 + 6);
+    ctx.lineTo(x + 12, y1 - 6);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x + 9, y2 - 13);
+    ctx.bezierCurveTo(x + 16, y2 - 4, x + 17, y2 + 3, x + 9, y2 + 7);
+    ctx.bezierCurveTo(x + 1, y2 + 3, x + 2, y2 - 4, x + 9, y2 - 13);
+    ctx.stroke();
+
+    ctx.strokeRect(x + 1, y3 - 12, 16, 18);
+    ctx.beginPath();
+    ctx.moveTo(x + 5, y3 - 6);
+    ctx.lineTo(x + 13, y3 - 6);
+    ctx.moveTo(x + 5, y3 - 1);
+    ctx.lineTo(x + 13, y3 - 1);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function buildSvg(state = {}) {
-    const { metrics, palette, layoutMode, scaleY, taglineLines, run, ingredients } = computeLayout(state);
-    const { trimW, trimH, bleed, totalW, totalH } = metrics;
+    const { variant, metrics, palette, scaleX, scaleY, taglineLines, run, ingredients, barcode } = computeLayout(state);
+    const { trimW, trimH, glueW, panelW, bleed, totalW, totalH } = metrics;
     const forExport = Boolean(state.forExport);
     const includeBleed = forExport ? metrics.includeBleed : true;
     const vx = includeBleed ? 0 : bleed;
@@ -151,9 +409,10 @@
     const showGlueGuide = !forExport && state.showGlueGuide !== false;
     const pressMode = state.pressMode === 'hot-foil' ? 'hot-foil' : 'digital-bopp';
     const emblemD = state.emblemD || '';
-    const isFoilAccent = state.variant !== 'paper' && pressMode === 'hot-foil';
-    const gradId = `gold-foil-${state.variant || 'moss'}-${forExport ? 'exp' : 'view'}`;
-    const accentFill = isFoilAccent ? `url(#${gradId})` : palette.accent;
+    const isFoilAccent = pressMode === 'hot-foil';
+    const gradId = `gold-foil-${variant}-${forExport ? 'exp' : 'view'}`;
+    const goldFill = isFoilAccent ? `url(#${gradId})` : palette.gold;
+    const arabicGoldFill = variant === 'paper' && !isFoilAccent ? palette.goldInk : goldFill;
 
     const defs = isFoilAccent
       ? `<defs>
@@ -165,145 +424,179 @@
   </defs>`
       : '';
 
-    let artwork = '';
-    if (layoutMode === 'wrap-360') {
-      const frontCx = 150; // x=20..280 (26.0 mm)
-      const backLeft = 294;
-      const backRight = 465;
-      const emblemSize = 84;
-      const emblemX = frontCx - emblemSize / 2;
-      const emblemY = Math.round(52 * scaleY);
-      const emblemScale = (emblemSize / 596).toFixed(5);
+    // 3 Panel X boundaries inside bleed
+    const p1X0 = bleed;
+    const p2X0 = bleed + panelW;
+    const p3X0 = bleed + panelW * 2;
+    const p3X1 = bleed + trimW - glueW;
 
-      const tagStartY = Math.round(410 * scaleY);
-      const tagSvg = taglineLines.map((line, i) =>
-        `<text x="${frontCx}" y="${tagStartY + i * 23}" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="17" fill="${palette.muted}">${escapeXml(line)}</text>`
-      ).join('\n    ');
+    const padX = Math.round(36 * scaleX);
 
-      const rowStartY = Math.round(80 * scaleY);
-      const rowSpan = Math.round(396 * scaleY);
-      const rowStep = ingredients.length ? rowSpan / ingredients.length : 30;
-      const ingSvg = ingredients.map((item, idx) => {
-        const y = Number((rowStartY + idx * rowStep).toFixed(1));
-        const subY = Number((y + Math.min(11.6, rowStep * 0.42)).toFixed(1));
-        const lineY = Number((y + Math.min(17.4, rowStep * 0.65)).toFixed(1));
-        return `<text x="${backLeft}" y="${y}" font-family="'Hind Siliguri', 'Manrope', sans-serif" font-size="12" font-weight="500" fill="${palette.ink}">${escapeXml(item.bn)}</text>`
-          + `<text x="${backRight}" y="${y}" font-family="'Manrope', sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="${palette.muted}">${escapeXml(item.pct)}</text>`
-          + `<text x="${backLeft}" y="${subY}" font-family="'Manrope', sans-serif" font-size="9.5" fill="${palette.muted}" opacity="0.88">${escapeXml(item.en)}</text>`
-          + `<line x1="${backLeft}" y1="${lineY}" x2="${backRight}" y2="${lineY}" stroke="${palette.divider}" stroke-width="0.55" />`;
-      }).join('\n    ');
+    // ── Decorative Faded Botanical Corner Sprigs (kept strictly outside reading columns)
+    const herbsOpacity = variant === 'paper' ? 0.17 : 0.22;
+    const cornersSvg = [
+      buildCornerHerbSprigSvg(p1X0 + 8, bleed + trimH + 8, 0.92, 0.92, 18, palette, herbsOpacity),
+      buildCornerHerbSprigSvg(p1X0 + 8, bleed + 12, 0.7, -0.7, -14, palette, herbsOpacity * 0.8),
+      buildCornerHerbSprigSvg(p2X0 + 10, bleed + trimH + 6, 0.98, 0.98, 12, palette, herbsOpacity * 1.15),
+      buildCornerHerbSprigSvg(p3X0 - 10, bleed + trimH + 6, -0.98, 0.98, -12, palette, herbsOpacity * 1.15),
+      buildCornerHerbSprigSvg(p3X1 - 8, bleed + 10, -0.78, -0.78, 16, palette, herbsOpacity * 0.85)
+    ].join('\n    ');
 
-      const totalY = Number((rowStartY + ingredients.length * rowStep + 4).toFixed(1));
-      const footerRuleY = Math.max(totalY + 14, trimH - 134);
-      const careY = footerRuleY + 18;
-      const batchY = trimH - 58;
-      const mfgY = trimH - 42;
-      const mrpY = trimH - 26;
-      const originY = trimH - 8;
+    // ── PANEL 1: LEFT — Dual-Language 13-Herb Ledger (100%) + Chittagong Unani Research Center
+    const leftX = p1X0 + padX;
+    const leftRight = p2X0 - padX;
+    const ingStartY = Math.round(126 * scaleY);
+    const ingSpan = Math.round(426 * scaleY);
+    const ingStep = ingredients.length ? ingSpan / ingredients.length : 32;
 
-      artwork = `
-  <!-- FRONT HERO FACE (26.0 mm / 1.02 in) -->
-  <g text-anchor="middle">
-    ${emblemD ? `<g transform="translate(${emblemX}, ${emblemY}) scale(${emblemScale})"><g transform="translate(0 596) scale(1 -1)"><path${!forExport && state.variant === 'moss' ? ' id="opar-emblem-vector-path"' : ''} fill="${accentFill}" fill-rule="evenodd" d="${escapeXml(emblemD)}" /></g></g>` : ''}
-    <text x="${frontCx}" y="${Math.round(168 * scaleY)}" font-family="'Cormorant Garamond', Georgia, serif" font-size="21" font-weight="500" letter-spacing="5.5" fill="${palette.ink}">OPAR</text>
-    <text x="${frontCx}" y="${Math.round(244 * scaleY)}" font-family="'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="500" letter-spacing="4.5" fill="${palette.ink}">NABAT</text>
-    <text x="${frontCx}" y="${Math.round(296 * scaleY)}" font-family="'Amiri', Georgia, serif" font-size="36" fill="${accentFill}">نبات</text>
-    <line x1="${frontCx - 44}" y1="${Math.round(326 * scaleY)}" x2="${frontCx + 44}" y2="${Math.round(326 * scaleY)}" stroke="${accentFill}" stroke-width="1.3" />
-    <text x="${frontCx}" y="${Math.round(362 * scaleY)}" font-family="'Manrope', sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="${palette.ink}">HANDMADE BOTANICAL OIL</text>
-    ${tagSvg}
-    <line x1="${frontCx - 28}" y1="${trimH - 36}" x2="${frontCx + 28}" y2="${trimH - 36}" stroke="${palette.divider}" stroke-width="0.9" />
-    <text x="${frontCx}" y="${trimH - 12}" font-family="'Manrope', sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="${accentFill}">15 mL  ·  0.50 fl oz</text>
-  </g>
+    const ingSvg = ingredients.map((item, idx) => {
+      const y = Number((ingStartY + idx * ingStep).toFixed(1));
+      const lineY = Number((y + ingStep * 0.34).toFixed(1));
+      return `<text x="${leftX}" y="${y}" font-family="'Hind Siliguri', 'Manrope', sans-serif" font-size="13.2" font-weight="500" fill="${palette.ink}">${escapeXml(item.bn)} <tspan font-family="'Manrope', sans-serif" font-size="11.5" font-weight="500" fill="${palette.muted}">· ${escapeXml(item.en)}</tspan></text>`
+        + `<text x="${leftRight}" y="${y}" font-family="'Manrope', sans-serif" font-size="12.5" font-weight="700" text-anchor="end" fill="${palette.ink}">${escapeXml(item.pct)}</text>`
+        + `<line x1="${leftX}" y1="${lineY}" x2="${leftRight}" y2="${lineY}" stroke="${palette.divider}" stroke-width="0.65" />`;
+    }).join('\n    ');
 
-  <line x1="280" y1="44" x2="280" y2="${trimH - 4}" stroke="${palette.divider}" stroke-width="0.9" />
+    const totalY = Math.round(ingStartY + ingredients.length * ingStep + 10);
+    const researchBoxY = Math.round(602 * scaleY);
+    const researchBoxH = Math.round(118 * scaleY);
 
-  <!-- BACK FORMULA & D2C BATCH PANEL (19.7 mm / 0.78 in) -->
+    const panel1Svg = `
   <g>
-    <text x="${backLeft}" y="54" font-family="'Manrope', sans-serif" font-size="9.2" font-weight="700" letter-spacing="1.1" fill="${accentFill}">BOTANICAL FORMULA · 100%</text>
+    <text x="${leftX}" y="${Math.round(64 * scaleY)}" font-family="'Manrope', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.8" fill="${palette.olive}">BOTANICAL FORMULA · ১00%</text>
+    <text x="${leftX}" y="${Math.round(88 * scaleY)}" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="16.5" fill="${palette.muted}">Thirteen pure botanicals · small-batch blend</text>
+    <line x1="${leftX}" y1="${Math.round(100 * scaleY)}" x2="${leftRight}" y2="${Math.round(100 * scaleY)}" stroke="${palette.olive}" stroke-width="1" />
     ${ingSvg}
-    <text x="${backLeft}" y="${totalY}" font-family="'Hind Siliguri', 'Manrope', sans-serif" font-size="11.5" font-weight="700" fill="${palette.ink}">মোট · Total</text>
-    <text x="${backRight}" y="${totalY}" font-family="'Manrope', sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="${accentFill}">100%</text>
+    <text x="${leftX}" y="${totalY}" font-family="'Hind Siliguri', 'Manrope', sans-serif" font-size="12.5" font-weight="700" fill="${palette.ink}">মোট ভেষজ উপাদান · Total</text>
+    <text x="${leftRight}" y="${totalY}" font-family="'Manrope', sans-serif" font-size="13" font-weight="700" text-anchor="end" fill="${palette.olive}">100%</text>
 
-    <line x1="${backLeft}" y1="${footerRuleY}" x2="${backRight}" y2="${footerRuleY}" stroke="${palette.divider}" stroke-width="0.8" />
-    <text x="${backLeft}" y="${careY}" font-family="'Manrope', sans-serif" font-size="9.5" fill="${palette.muted}">Read leaflet before use.</text>
-    <text x="${backLeft}" y="${careY + 13}" font-family="'Manrope', sans-serif" font-size="9.5" fill="${palette.muted}">Patch test · Store &lt;25°C.</text>
+    <rect x="${leftX}" y="${researchBoxY}" width="${leftRight - leftX}" height="${researchBoxH}" fill="${palette.panelSoft}" stroke="${palette.divider}" stroke-width="0.9" />
+    <text x="${leftX + 16}" y="${researchBoxY + Math.round(28 * scaleY)}" font-family="'Manrope', sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="${palette.olive}">RESEARCH ASSOCIATION</text>
+    <text x="${leftX + 16}" y="${researchBoxY + Math.round(58 * scaleY)}" font-family="'Cormorant Garamond', Georgia, serif" font-size="20.5" font-weight="600" fill="${palette.ink}">${escapeXml(run.researchCenter)}</text>
+    <text x="${leftX + 16}" y="${researchBoxY + Math.round(84 * scaleY)}" font-family="'Manrope', sans-serif" font-size="10.2" fill="${palette.muted}">Traditional Unani herbal infusion · No synthetic fragrance</text>
+    <text x="${leftX + 16}" y="${researchBoxY + Math.round(102 * scaleY)}" font-family="'Manrope', sans-serif" font-size="10" fill="${palette.muted}">Read enclosed leaflet before first use</text>
+  </g>`.replace('১00%', '১০০%');
 
-    <text x="${backLeft}" y="${batchY}" font-family="'Manrope', sans-serif" font-size="10.2" fill="${palette.ink}">${escapeXml(run.batchNo)}</text>
-    <text x="${backLeft}" y="${mfgY}" font-family="'Manrope', sans-serif" font-size="9.8" fill="${palette.muted}">${escapeXml(run.mfgExp)}</text>
-    <text x="${backLeft}" y="${mrpY}" font-family="'Manrope', sans-serif" font-size="10.2" font-weight="600" fill="${palette.ink}">${escapeXml(run.mrpBdt)}</text>
-    <text x="${backLeft}" y="${originY}" font-family="'Manrope', sans-serif" font-size="9.6" font-weight="700" letter-spacing="0.6" fill="${accentFill}">${escapeXml(run.originLine)}</text>
-  </g>`;
-    } else {
-      // FRONT-STACKED PORTRAIT (43.2 mm live center between two 3.8 mm edge glue seams)
-      const cx = 274;
-      const emblemSize = 72;
-      const emblemX = cx - emblemSize / 2;
-      const emblemY = Math.round(44 * scaleY);
-      const emblemScale = (emblemSize / 596).toFixed(5);
-      const tagStartY = Math.round(284 * scaleY);
-      const tagSvg = taglineLines.map((line, i) =>
-        `<text x="${cx}" y="${tagStartY + i * 20}" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="15.5" fill="${palette.muted}">${escapeXml(line)}</text>`
-      ).join('\n    ');
+    // ── PANEL 2: CENTER HERO — Exclusive 1.5x OPAAR Antique Gold Symbol + Tight OPAAR + NABAT + One-Glance Highlight
+    const p2Cx = Math.round(p2X0 + panelW / 2);
+    const emblemH = 104;
+    const emblemW = Math.round(emblemH * (1892 / 2020));
+    const emblemY = Math.round(62 * scaleY);
+    const emblemScale = (emblemH / 596).toFixed(5);
 
-      const splitY = Math.round(344 * scaleY);
-      const leftX = 70;
-      const leftEnd = 294;
-      const rightX = 318;
-      const rightEnd = 478;
-      const listStart = splitY + 38;
-      const listHeight = trimH - listStart - 34;
-      const step = ingredients.length ? listHeight / ingredients.length : 20;
+    // Build tight Cormorant Garamond vector OPAAR wordmark scaled to cap height = 0.67 * emblemH (~1.5x emblem ratio!)
+    const wordmarkData = buildOpaarWordmarkRuns();
+    const wmScale = 0.044; // capPx = 636 * 0.044 = 28 -> emblem is ~3.5x mini-crest or at 0.068 capPx = 43.2, 65/43 = 1.50x!
+    const emblemCrestH = 66;
+    const emblemCrestScale = (emblemCrestH / 596).toFixed(5);
+    const wmCapScale = 0.069; // capPx = 43.9 -> emblemCrestH / capPx = 1.50x!
+    const wmWidth = wordmarkData.widthUpm * wmCapScale;
+    const wmX = p2Cx - wmWidth / 2;
+    const wmBaselineY = Math.round(182 * scaleY);
+    const wordmarkPathsSvg = wordmarkData.runs.map(r =>
+      `<g transform="translate(${(wmX + r.xUpm * wmCapScale).toFixed(2)} ${wmBaselineY}) scale(${wmCapScale} -${wmCapScale})"><path fill="${palette.ink}" fill-rule="nonzero" d="${r.d}" /></g>`
+    ).join('');
 
-      const ingSvg = ingredients.map((item, idx) => {
-        const y = Number((listStart + idx * step).toFixed(1));
-        return `<text x="${leftX}" y="${y}" font-family="'Hind Siliguri', 'Manrope', sans-serif" font-size="10.5" fill="${palette.ink}">${escapeXml(item.bn)} · ${escapeXml(item.en)}</text>`
-          + `<text x="${leftEnd}" y="${y}" font-family="'Manrope', sans-serif" font-size="10.5" font-weight="700" text-anchor="end" fill="${palette.muted}">${escapeXml(item.pct)}</text>`
-          + `<line x1="${leftX}" y1="${Number((y + 4.5).toFixed(1))}" x2="${leftEnd}" y2="${Number((y + 4.5).toFixed(1))}" stroke="${palette.divider}" stroke-width="0.45" />`;
-      }).join('\n    ');
+    const ribbonY = Math.round(450 * scaleY);
+    const ribbonH = Math.round(36 * scaleY);
+    const ribbonW = Math.round(panelW - padX * 1.4);
+    const tagStartY = Math.round(528 * scaleY);
+    const tagSvg = taglineLines.map((line, i) =>
+      `<text x="${p2Cx}" y="${tagStartY + i * Math.round(25 * scaleY)}" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="19.5" fill="${palette.muted}">${escapeXml(line)}</text>`
+    ).join('\n    ');
 
-      const totalY = Number((listStart + ingredients.length * step + 6).toFixed(1));
-
-      artwork = `
-  <!-- UPPER IDENTITY FACE -->
-  <g text-anchor="middle">
-    ${emblemD ? `<g transform="translate(${emblemX}, ${emblemY}) scale(${emblemScale})"><g transform="translate(0 596) scale(1 -1)"><path${!forExport && state.variant === 'moss' ? ' id="opar-emblem-vector-path"' : ''} fill="${accentFill}" fill-rule="evenodd" d="${escapeXml(emblemD)}" /></g></g>` : ''}
-    <text x="${cx}" y="${Math.round(138 * scaleY)}" font-family="'Cormorant Garamond', Georgia, serif" font-size="18" letter-spacing="5" fill="${palette.ink}">OPAR</text>
-    <text x="${cx}" y="${Math.round(192 * scaleY)}" font-family="'Cormorant Garamond', Georgia, serif" font-size="44" font-weight="500" letter-spacing="4" fill="${palette.ink}">NABAT</text>
-    <text x="${cx}" y="${Math.round(230 * scaleY)}" font-family="'Amiri', Georgia, serif" font-size="30" fill="${accentFill}">نبات</text>
-    <line x1="${cx - 46}" y1="${Math.round(244 * scaleY)}" x2="${cx + 46}" y2="${Math.round(244 * scaleY)}" stroke="${accentFill}" stroke-width="1.1" />
-    <text x="${cx}" y="${Math.round(264 * scaleY)}" font-family="'Manrope', sans-serif" font-size="11.5" font-weight="700" letter-spacing="2" fill="${palette.ink}">HANDMADE BOTANICAL OIL</text>
-    ${tagSvg}
-    <text x="${cx}" y="${Math.round(330 * scaleY)}" font-family="'Manrope', sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="${accentFill}">15 mL  ·  0.50 fl oz</text>
-  </g>
-
-  <line x1="${leftX}" y1="${splitY}" x2="${rightEnd}" y2="${splitY}" stroke="${palette.divider}" stroke-width="0.9" />
-  <line x1="306" y1="${splitY + 14}" x2="306" y2="${trimH - 4}" stroke="${palette.divider}" stroke-width="0.8" />
-
-  <!-- LOWER DUAL LEDGER -->
+    const panel2Svg = `
   <g>
-    <text x="${leftX}" y="${splitY + 20}" font-family="'Manrope', sans-serif" font-size="8.8" font-weight="700" letter-spacing="1.1" fill="${accentFill}">BOTANICAL FORMULA · 100%</text>
-    ${ingSvg}
-    <text x="${leftX}" y="${totalY}" font-family="'Hind Siliguri', 'Manrope', sans-serif" font-size="11" font-weight="700" fill="${palette.ink}">মোট · Total</text>
-    <text x="${leftEnd}" y="${totalY}" font-family="'Manrope', sans-serif" font-size="11" font-weight="700" text-anchor="end" fill="${accentFill}">100%</text>
+    ${emblemD ? `<g transform="translate(${p2Cx - emblemCrestH / 2}, ${Math.round(58 * scaleY)}) scale(${emblemCrestScale})"><g transform="translate(0 596) scale(1 -1)"><path${!forExport ? ' id="opar-emblem-vector-path"' : ''} fill="${goldFill}" fill-rule="evenodd" d="${escapeXml(emblemD)}" /></g></g>` : ''}
+    ${wordmarkPathsSvg}
+    <g text-anchor="middle">
+      <line x1="${p2Cx - 54}" y1="${Math.round(202 * scaleY)}" x2="${p2Cx + 54}" y2="${Math.round(202 * scaleY)}" stroke="${goldFill}" stroke-width="1.3" />
+      <text x="${p2Cx}" y="${Math.round(234 * scaleY)}" font-family="'Manrope', sans-serif" font-size="13" font-weight="700" letter-spacing="2.8" fill="${palette.olive}">HANDMADE BOTANICAL OIL</text>
+      <text x="${p2Cx}" y="${Math.round(332 * scaleY)}" font-family="'Cormorant Garamond', Georgia, serif" font-size="82" font-weight="500" letter-spacing="6.5" fill="${palette.ink}">NABAT</text>
+      <text x="${p2Cx}" y="${Math.round(406 * scaleY)}" font-family="'Amiri', Georgia, serif" font-size="52" fill="${arabicGoldFill}">نبات</text>
 
-    <text x="${rightX}" y="${splitY + 20}" font-family="'Manrope', sans-serif" font-size="8.8" font-weight="700" letter-spacing="1.1" fill="${accentFill}">SMALL-BATCH CARE</text>
-    <text x="${rightX}" y="${splitY + 46}" font-family="'Manrope', sans-serif" font-size="9.6" fill="${palette.ink}">Hand-blended botanical oil</text>
-    <text x="${rightX}" y="${splitY + 60}" font-family="'Manrope', sans-serif" font-size="9.6" fill="${palette.ink}">sealed in UV amber glass.</text>
-    <text x="${rightX}" y="${splitY + 86}" font-family="'Manrope', sans-serif" font-size="9.4" fill="${palette.muted}">Read enclosed leaflet first.</text>
-    <text x="${rightX}" y="${splitY + 100}" font-family="'Manrope', sans-serif" font-size="9.4" fill="${palette.muted}">Patch test before skin use.</text>
-    <text x="${rightX}" y="${splitY + 114}" font-family="'Manrope', sans-serif" font-size="9.4" fill="${palette.muted}">Store below 25°C.</text>
+      <rect x="${p2Cx - ribbonW / 2}" y="${ribbonY}" width="${ribbonW}" height="${ribbonH}" fill="${palette.olive}" />
+      <text x="${p2Cx}" y="${ribbonY + Math.round(ribbonH * 0.67)}" font-family="'Manrope', sans-serif" font-size="11.2" font-weight="700" letter-spacing="1.6" fill="${palette.oliveText}">${escapeXml(run.glanceLine)}</text>
 
-    <line x1="${rightX}" y1="${trimH - 80}" x2="${rightEnd}" y2="${trimH - 80}" stroke="${palette.divider}" stroke-width="0.7" />
-    <text x="${rightX}" y="${trimH - 58}" font-family="'Manrope', sans-serif" font-size="10" fill="${palette.ink}">${escapeXml(run.batchNo)}</text>
-    <text x="${rightX}" y="${trimH - 42}" font-family="'Manrope', sans-serif" font-size="9.5" fill="${palette.muted}">${escapeXml(run.mfgExp)}</text>
-    <text x="${rightX}" y="${trimH - 26}" font-family="'Manrope', sans-serif" font-size="10" font-weight="600" fill="${palette.ink}">${escapeXml(run.mrpBdt)}</text>
-    <text x="${rightX}" y="${trimH - 8}" font-family="'Manrope', sans-serif" font-size="9.4" font-weight="700" fill="${accentFill}">${escapeXml(run.originLine)}</text>
+      ${tagSvg}
+
+      <text x="${p2Cx}" y="${Math.round(628 * scaleY)}" font-family="'Manrope', sans-serif" font-size="11" font-weight="600" letter-spacing="0.4" fill="${palette.olive}">In association with ${escapeXml(run.researchCenter)}</text>
+
+      <line x1="${p2Cx - 64}" y1="${bleed + trimH - Math.round(56 * scaleY)}" x2="${p2Cx + 64}" y2="${bleed + trimH - Math.round(56 * scaleY)}" stroke="${palette.divider}" stroke-width="1" />
+      <text x="${p2Cx}" y="${bleed + trimH - Math.round(26 * scaleY)}" font-family="'Manrope', sans-serif" font-size="15.5" font-weight="700" letter-spacing="2" fill="${palette.ink}">15 mL  ·  0.50 fl oz</text>
+    </g>
   </g>`;
+
+    // ── PANEL 3: RIGHT — Directions, Minimal Craft Icons, Dates, MRP, Origin & Scannable EAN-13 Barcode
+    const rX = p3X0 + padX;
+    const rRight = p3X1 - padX;
+    const rW = rRight - rX;
+    const iconY1 = Math.round(256 * scaleY);
+    const iconY2 = Math.round(304 * scaleY);
+    const iconY3 = Math.round(352 * scaleY);
+
+    const metaY = Math.round(418 * scaleY);
+    const barBoxY = Math.round(572 * scaleY);
+    const barBoxH = Math.round(142 * scaleY);
+    const barWidthTotal = 266; // 95 EAN modules * 2.8
+    const modW = 2.8;
+    const barStartX = Math.round(rX + (rW - barWidthTotal) / 2);
+    const barY = barBoxY + Math.round(16 * scaleY);
+    const barH = Math.round(74 * scaleY);
+    const guardH = Math.round(84 * scaleY);
+
+    let barRects = '';
+    for (let i = 0; i < barcode.pattern.length; i += 1) {
+      if (barcode.pattern[i] === '1') {
+        const isGuard = i < 3 || (i >= 45 && i < 50) || i >= 92;
+        barRects += `<rect x="${(barStartX + i * modW).toFixed(1)}" y="${barY}" width="${modW}" height="${isGuard ? guardH : barH}" fill="${palette.barcodeInk}" />`;
+      }
     }
+
+    const panel3Svg = `
+  <g>
+    <text x="${rX}" y="${Math.round(64 * scaleY)}" font-family="'Manrope', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.8" fill="${palette.olive}">DIRECTIONS &amp; STORAGE · ব্যবহারবিধি</text>
+    <line x1="${rX}" y1="${Math.round(78 * scaleY)}" x2="${rRight}" y2="${Math.round(78 * scaleY)}" stroke="${palette.olive}" stroke-width="1" />
+    <text x="${rX}" y="${Math.round(108 * scaleY)}" font-family="'Manrope', sans-serif" font-size="12.2" fill="${palette.ink}">Handmade small-batch infusion sealed in UV amber glass.</text>
+    <text x="${rX}" y="${Math.round(132 * scaleY)}" font-family="'Manrope', sans-serif" font-size="12.2" fill="${palette.muted}">Read enclosed bilingual leaflet carefully before use.</text>
+    <text x="${rX}" y="${Math.round(156 * scaleY)}" font-family="'Manrope', sans-serif" font-size="12.2" fill="${palette.muted}">Perform a patch test prior to topical application.</text>
+    <text x="${rX}" y="${Math.round(180 * scaleY)}" font-family="'Manrope', sans-serif" font-size="12.2" fill="${palette.muted}">Keep tightly capped · Store cool below 25°C.</text>
+
+    <line x1="${rX}" y1="${Math.round(212 * scaleY)}" x2="${rRight}" y2="${Math.round(212 * scaleY)}" stroke="${palette.divider}" stroke-width="0.9" />
+    ${buildAttributeIconsSvg(rX + 4, [iconY1, iconY2, iconY3], palette)}
+    <text x="${rX + 36}" y="${iconY1 - 2}" font-family="'Manrope', sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="${palette.ink}">HANDMADE · ১৩ ভেষজের নির্যাস</text>
+    <text x="${rX + 36}" y="${iconY1 + 13}" font-family="'Manrope', sans-serif" font-size="10.5" fill="${palette.muted}">Unfiltered whole-botanical oil extraction</text>
+
+    <text x="${rX + 36}" y="${iconY2 - 2}" font-family="'Manrope', sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="${palette.ink}">NO SYNTHETIC FRAGRANCE</text>
+    <text x="${rX + 36}" y="${iconY2 + 13}" font-family="'Manrope', sans-serif" font-size="10.5" fill="${palette.muted}">Free from artificial dyes or paraffin oils</text>
+
+    <text x="${rX + 36}" y="${iconY3 - 2}" font-family="'Manrope', sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="${palette.ink}">UNANI RESEARCH FORMULATION</text>
+    <text x="${rX + 36}" y="${iconY3 + 13}" font-family="'Manrope', sans-serif" font-size="10.5" fill="${palette.muted}">In association with ${escapeXml(run.researchCenter)}</text>
+
+    <line x1="${rX}" y1="${metaY - 18}" x2="${rRight}" y2="${metaY - 18}" stroke="${palette.divider}" stroke-width="0.9" />
+    <text x="${rX}" y="${metaY + 8}" font-family="'Manrope', sans-serif" font-size="13" font-weight="700" fill="${palette.ink}">${escapeXml(run.batchNo)}</text>
+    <text x="${rX}" y="${metaY + 34}" font-family="'Manrope', sans-serif" font-size="12.5" font-weight="600" fill="${palette.muted}">${escapeXml(run.mfgDate)}</text>
+    <text x="${rX}" y="${metaY + 58}" font-family="'Manrope', sans-serif" font-size="12.5" font-weight="600" fill="${palette.muted}">${escapeXml(run.expDate)}</text>
+
+    <rect x="${rRight - 178}" y="${metaY - 4}" width="178" height="44" fill="${palette.panelSoft}" stroke="${palette.olive}" stroke-width="1" />
+    <text x="${rRight - 89}" y="${metaY + 25}" text-anchor="middle" font-family="'Manrope', sans-serif" font-size="15.5" font-weight="700" fill="${palette.ink}">${escapeXml(run.mrpBdt)}</text>
+    <text x="${rRight}" y="${metaY + 62}" text-anchor="end" font-family="'Manrope', sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.7" fill="${palette.olive}">${escapeXml(run.originLine)}</text>
+
+    <text x="${rX}" y="${metaY + 104}" font-family="'Manrope', sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="${palette.olive}">OPAAR HOUSE · DHAKA · BOTANICAL APOTHECARY</text>
+
+    <!-- Scannable Retail Barcode Block -->
+    <rect x="${rX}" y="${barBoxY}" width="${rW}" height="${barBoxH}" fill="${palette.barcodeBg}" stroke="${palette.divider}" stroke-width="0.9" />
+    ${barRects}
+    <text x="${Math.round(rX + rW / 2)}" y="${barBoxY + barBoxH - Math.round(16 * scaleY)}" text-anchor="middle" font-family="'Manrope', monospace" font-size="16" font-weight="700" letter-spacing="2.6" fill="${palette.barcodeInk}">${escapeXml(`${barcode.digits[0]}  ${barcode.digits.slice(1, 7)}  ${barcode.digits.slice(7)}`)}</text>
+  </g>`;
+
+    const dividersSvg = `
+  <line x1="${p2X0}" y1="${bleed + 28}" x2="${p2X0}" y2="${bleed + trimH - 28}" stroke="${palette.divider}" stroke-width="0.75" stroke-dasharray="4 4" />
+  <line x1="${p3X0}" y1="${bleed + 28}" x2="${p3X0}" y2="${bleed + trimH - 28}" stroke="${palette.divider}" stroke-width="0.75" stroke-dasharray="4 4" />`;
 
     const cropMarks = includeBleed ? `
   <!-- Crop Marks (2mm Bleed Frame) -->
-  <g stroke="#888888" stroke-width="0.85">
+  <g stroke="#888888" stroke-width="0.9">
     <line x1="${bleed}" y1="0" x2="${bleed}" y2="14" /><line x1="0" y1="${bleed}" x2="14" y2="${bleed}" />
     <line x1="${bleed + trimW}" y1="0" x2="${bleed + trimW}" y2="14" /><line x1="${totalW - 14}" y1="${bleed}" x2="${totalW}" y2="${bleed}" />
     <line x1="${bleed}" y1="${totalH - 14}" x2="${bleed}" y2="${totalH}" /><line x1="0" y1="${bleed + trimH}" x2="14" y2="${bleed + trimH}" />
@@ -313,14 +606,9 @@
     let guides = '';
     if (!forExport) {
       const glueOverlay = showGlueGuide
-        ? (layoutMode === 'wrap-360'
-          ? `<rect x="${bleed + trimW - GLUE_SEAM_WRAP_UNITS}" y="${bleed}" width="${GLUE_SEAM_WRAP_UNITS}" height="${trimH}" fill="${palette.glueBg}" />
-    <line x1="${bleed + trimW - GLUE_SEAM_WRAP_UNITS}" y1="${bleed}" x2="${bleed + trimW - GLUE_SEAM_WRAP_UNITS}" y2="${bleed + trimH}" stroke="${palette.glueStroke}" stroke-width="1" stroke-dasharray="4 3" />
-    <text transform="translate(${bleed + trimW - 22}, ${bleed + trimH / 2}) rotate(-90)" text-anchor="middle" font-family="'Manrope', sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="${palette.glueStroke}">GLUE SEAM 0.20" (5.1 mm)</text>`
-          : `<rect x="${bleed}" y="${bleed}" width="${EDGE_SEAM_STACK_UNITS}" height="${trimH}" fill="${palette.glueBg}" />
-    <rect x="${bleed + trimW - EDGE_SEAM_STACK_UNITS}" y="${bleed}" width="${EDGE_SEAM_STACK_UNITS}" height="${trimH}" fill="${palette.glueBg}" />
-    <line x1="${bleed + EDGE_SEAM_STACK_UNITS}" y1="${bleed}" x2="${bleed + EDGE_SEAM_STACK_UNITS}" y2="${bleed + trimH}" stroke="${palette.glueStroke}" stroke-width="0.9" stroke-dasharray="4 3" />
-    <line x1="${bleed + trimW - EDGE_SEAM_STACK_UNITS}" y1="${bleed}" x2="${bleed + trimW - EDGE_SEAM_STACK_UNITS}" y2="${bleed + trimH}" stroke="${palette.glueStroke}" stroke-width="0.9" stroke-dasharray="4 3" />`)
+        ? `<rect x="${p3X1}" y="${bleed}" width="${glueW}" height="${trimH}" fill="${palette.glueBg}" />
+    <line x1="${p3X1}" y1="${bleed}" x2="${p3X1}" y2="${bleed + trimH}" stroke="${palette.glueStroke}" stroke-width="1.1" stroke-dasharray="4 3" />
+    <text transform="translate(${p3X1 + Math.round(glueW * 0.56)}, ${bleed + trimH / 2}) rotate(-90)" text-anchor="middle" font-family="'Manrope', sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="${palette.glueStroke}">GLUE SEAM ${metrics.glueIn.toFixed(2)}" (${metrics.glueMm} mm)</text>`
         : '';
 
       const trimOutline = showTrimGuide
@@ -328,7 +616,7 @@
         : '';
 
       const safeOutline = showSafeGuide
-        ? `<rect x="${bleed + 20}" y="${bleed + 20}" width="${trimW - 40}" height="${trimH - 40}" rx="8" ry="8" fill="none" stroke="${palette.glueStroke}" stroke-width="0.8" stroke-dasharray="2 3" />`
+        ? `<rect x="${bleed + 20}" y="${bleed + 20}" width="${trimW - glueW - 40}" height="${trimH - 40}" rx="8" ry="8" fill="none" stroke="${palette.glueStroke}" stroke-width="0.8" stroke-dasharray="2 3" />`
         : '';
 
       guides = `
@@ -340,11 +628,15 @@
     }
 
     return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" class="nabat-dieline-svg" width="${physMmW}mm" height="${physMmH}mm" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="OPAR NABAT ${metrics.widthIn.toFixed(2)} by ${metrics.heightIn.toFixed(2)} inch ${palette.name} bottle label">
-  <title>OPAR NABAT 15 mL Bottle Label — ${palette.name} (${metrics.widthIn.toFixed(2)}" × ${metrics.heightIn.toFixed(2)}")</title>
+<svg xmlns="http://www.w3.org/2000/svg" class="nabat-dieline-svg" width="${physMmW}mm" height="${physMmH}mm" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="OPAAR NABAT ${metrics.widthIn.toFixed(2)} by ${metrics.heightIn.toFixed(2)} inch ${palette.name} 3-panel bottle label">
+  <title>OPAAR NABAT 15 mL Bottle Label — ${palette.name} (${metrics.widthIn.toFixed(2)}" × ${metrics.heightIn.toFixed(2)}")</title>
   ${defs}
   <rect x="0" y="0" width="${totalW}" height="${totalH}" fill="${palette.bg}" />
-  ${artwork}
+  ${cornersSvg}
+  ${dividersSvg}
+  ${panel1Svg}
+  ${panel2Svg}
+  ${panel3Svg}
   ${guides}
   ${cropMarks}
 </svg>`;
@@ -355,7 +647,8 @@
     const loads = [
       '400 24px "Cormorant Garamond"',
       '500 24px "Cormorant Garamond"',
-      'italic 400 18px "Cormorant Garamond"',
+      '600 24px "Cormorant Garamond"',
+      'italic 400 20px "Cormorant Garamond"',
       '400 24px "Amiri"',
       '500 14px "Manrope"',
       '600 14px "Manrope"',
@@ -385,8 +678,8 @@
 
   async function renderToCanvas(canvas, state = {}) {
     await ensureCanvasFonts();
-    const { metrics, palette, layoutMode, scaleY, taglineLines, run, ingredients } = computeLayout(state);
-    const { trimW, trimH, bleed, totalW, totalH, includeBleed, pxW, pxH } = metrics;
+    const { variant, metrics, palette, scaleX, scaleY, taglineLines, run, ingredients, barcode } = computeLayout(state);
+    const { trimW, trimH, glueW, panelW, bleed, totalW, totalH, includeBleed, pxW, pxH } = metrics;
     const vx = includeBleed ? 0 : bleed;
     const vy = includeBleed ? 0 : bleed;
     const vw = includeBleed ? totalW : trimW;
@@ -399,14 +692,18 @@
     ctx.scale(pxW / vw, pxH / vh);
     ctx.translate(-vx, -vy);
 
-    // Background flood
+    // 1. Background Stock Flood
     ctx.fillStyle = palette.bg;
     ctx.fillRect(0, 0, totalW, totalH);
 
-    const emblemD = state.emblemD || '';
-    const isFoilAccent = state.variant !== 'paper' && state.pressMode === 'hot-foil';
-    const makeAccentFill = (x, y, w, h) => {
-      if (!isFoilAccent) return palette.accent;
+    const p1X0 = bleed;
+    const p2X0 = bleed + panelW;
+    const p3X0 = bleed + panelW * 2;
+    const p3X1 = bleed + trimW - glueW;
+    const padX = Math.round(36 * scaleX);
+
+    const makeGoldFill = (x, y, w, h) => {
+      if (state.pressMode !== 'hot-foil') return palette.gold;
       const g = ctx.createLinearGradient(x, y, x + w, y + h);
       g.addColorStop(0, '#DFC88B');
       g.addColorStop(0.5, '#C5AD70');
@@ -414,23 +711,11 @@
       return g;
     };
 
-    const drawEmblem = (x, y, size) => {
-      if (!emblemD || typeof Path2D !== 'function') return;
-      const s = size / 596;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(s, s);
-      ctx.translate(0, 596);
-      ctx.scale(1, -1);
-      ctx.fillStyle = makeAccentFill(0, 0, 596, 596);
-      ctx.fill(new Path2D(emblemD), 'evenodd');
-      ctx.restore();
-    };
-
-    const drawLine = (x1, y1, x2, y2, color, width) => {
+    const drawLine = (x1, y1, x2, y2, color, width, dash = null) => {
       ctx.save();
       ctx.strokeStyle = color;
       ctx.lineWidth = width;
+      if (dash) ctx.setLineDash(dash);
       ctx.beginPath();
       ctx.moveTo(x1, y1);
       ctx.lineTo(x2, y2);
@@ -438,232 +723,280 @@
       ctx.restore();
     };
 
-    if (layoutMode === 'wrap-360') {
-      const frontCx = 150;
-      const backLeft = 294;
-      const backRight = 465;
-      const emblemSize = 84;
-      drawEmblem(frontCx - emblemSize / 2, Math.round(52 * scaleY), emblemSize);
+    // 2. Soft Faded Botanical Corner Sprigs
+    const herbsOpacity = variant === 'paper' ? 0.17 : 0.22;
+    drawCornerHerbSprigCanvas(ctx, p1X0 + 8, bleed + trimH + 8, 0.92, 0.92, 18, palette, herbsOpacity);
+    drawCornerHerbSprigCanvas(ctx, p1X0 + 8, bleed + 12, 0.7, -0.7, -14, palette, herbsOpacity * 0.8);
+    drawCornerHerbSprigCanvas(ctx, p2X0 + 10, bleed + trimH + 6, 0.98, 0.98, 12, palette, herbsOpacity * 1.15);
+    drawCornerHerbSprigCanvas(ctx, p3X0 - 10, bleed + trimH + 6, -0.98, 0.98, -12, palette, herbsOpacity * 1.15);
+    drawCornerHerbSprigCanvas(ctx, p3X1 - 8, bleed + 10, -0.78, -0.78, 16, palette, herbsOpacity * 0.85);
 
-      ctx.fillStyle = palette.ink;
-      ctx.font = '500 21px "Cormorant Garamond", Georgia, serif';
-      fillTrackedText(ctx, 'OPAR', frontCx, Math.round(168 * scaleY), 5.5, 'center');
+    // Subtle panel dividers
+    drawLine(p2X0, bleed + 28, p2X0, bleed + trimH - 28, palette.divider, 0.75, [4, 4]);
+    drawLine(p3X0, bleed + 28, p3X0, bleed + trimH - 28, palette.divider, 0.75, [4, 4]);
 
-      ctx.font = '500 52px "Cormorant Garamond", Georgia, serif';
-      fillTrackedText(ctx, 'NABAT', frontCx, Math.round(244 * scaleY), 4.5, 'center');
+    // 3. PANEL 1: Left Formula & Unani Attribution
+    const leftX = p1X0 + padX;
+    const leftRight = p2X0 - padX;
+    ctx.fillStyle = palette.olive;
+    ctx.font = '700 10.5px "Manrope", sans-serif';
+    fillTrackedText(ctx, 'BOTANICAL FORMULA · ১০০%', leftX, Math.round(64 * scaleY), 1.8, 'left');
 
-      ctx.fillStyle = makeAccentFill(frontCx - 40, Math.round(265 * scaleY), 80, 40);
-      ctx.textAlign = 'center';
-      ctx.font = '400 36px "Amiri", Georgia, serif';
-      ctx.fillText('نبات', frontCx, Math.round(296 * scaleY));
+    ctx.fillStyle = palette.muted;
+    ctx.textAlign = 'left';
+    ctx.font = 'italic 400 16.5px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText('Thirteen pure botanicals · small-batch blend', leftX, Math.round(88 * scaleY));
+    drawLine(leftX, Math.round(100 * scaleY), leftRight, Math.round(100 * scaleY), palette.olive, 1);
 
-      drawLine(frontCx - 44, Math.round(326 * scaleY), frontCx + 44, Math.round(326 * scaleY), palette.accent, 1.3);
-
-      ctx.fillStyle = palette.ink;
-      ctx.font = '700 13px "Manrope", sans-serif';
-      fillTrackedText(ctx, 'HANDMADE BOTANICAL OIL', frontCx, Math.round(362 * scaleY), 2, 'center');
-
-      ctx.fillStyle = palette.muted;
-      ctx.textAlign = 'center';
-      ctx.font = 'italic 400 17px "Cormorant Garamond", Georgia, serif';
-      taglineLines.forEach((line, i) => {
-        ctx.fillText(line, frontCx, Math.round(410 * scaleY) + i * 23);
-      });
-
-      drawLine(frontCx - 28, trimH - 36, frontCx + 28, trimH - 36, palette.divider, 0.9);
-      ctx.fillStyle = palette.accent;
-      ctx.font = '700 13.5px "Manrope", sans-serif';
-      fillTrackedText(ctx, '15 mL  ·  0.50 fl oz', frontCx, trimH - 12, 1.6, 'center');
-
-      drawLine(280, 44, 280, trimH - 4, palette.divider, 0.9);
-
-      // Back panel
-      ctx.fillStyle = palette.accent;
-      ctx.font = '700 9.2px "Manrope", sans-serif';
-      fillTrackedText(ctx, 'BOTANICAL FORMULA · 100%', backLeft, 54, 1.1, 'left');
-
-      const rowStartY = Math.round(80 * scaleY);
-      const rowSpan = Math.round(396 * scaleY);
-      const rowStep = ingredients.length ? rowSpan / ingredients.length : 30;
-      ingredients.forEach((item, idx) => {
-        const y = rowStartY + idx * rowStep;
-        const subY = y + Math.min(11.6, rowStep * 0.42);
-        const lineY = y + Math.min(17.4, rowStep * 0.65);
-
-        ctx.fillStyle = palette.ink;
-        ctx.textAlign = 'left';
-        ctx.font = '500 12px "Hind Siliguri", "Manrope", sans-serif';
-        ctx.fillText(item.bn, backLeft, y);
-
-        ctx.fillStyle = palette.muted;
-        ctx.textAlign = 'right';
-        ctx.font = '700 12px "Manrope", sans-serif';
-        ctx.fillText(item.pct, backRight, y);
-
-        ctx.save();
-        ctx.globalAlpha = 0.88;
-        ctx.textAlign = 'left';
-        ctx.font = '400 9.5px "Manrope", sans-serif';
-        ctx.fillText(item.en, backLeft, subY);
-        ctx.restore();
-
-        drawLine(backLeft, lineY, backRight, lineY, palette.divider, 0.55);
-      });
-
-      const totalY = rowStartY + ingredients.length * rowStep + 4;
+    const ingStartY = Math.round(126 * scaleY);
+    const ingSpan = Math.round(426 * scaleY);
+    const ingStep = ingredients.length ? ingSpan / ingredients.length : 32;
+    ingredients.forEach((item, idx) => {
+      const y = ingStartY + idx * ingStep;
+      const lineY = y + ingStep * 0.34;
       ctx.fillStyle = palette.ink;
       ctx.textAlign = 'left';
-      ctx.font = '700 11.5px "Hind Siliguri", "Manrope", sans-serif';
-      ctx.fillText('মোট · Total', backLeft, totalY);
+      ctx.font = '500 13.2px "Hind Siliguri", "Manrope", sans-serif';
+      const bnWidth = ctx.measureText(`${item.bn} `).width;
+      ctx.fillText(item.bn, leftX, y);
 
-      ctx.fillStyle = palette.accent;
+      ctx.fillStyle = palette.muted;
+      ctx.font = '500 11.5px "Manrope", sans-serif';
+      ctx.fillText(`· ${item.en}`, leftX + bnWidth, y);
+
+      ctx.fillStyle = palette.ink;
       ctx.textAlign = 'right';
-      ctx.font = '700 12px "Manrope", sans-serif';
-      ctx.fillText('100%', backRight, totalY);
+      ctx.font = '700 12.5px "Manrope", sans-serif';
+      ctx.fillText(item.pct, leftRight, y);
 
-      const footerRuleY = Math.max(totalY + 14, trimH - 134);
-      const careY = footerRuleY + 18;
-      drawLine(backLeft, footerRuleY, backRight, footerRuleY, palette.divider, 0.8);
+      drawLine(leftX, lineY, leftRight, lineY, palette.divider, 0.65);
+    });
 
-      ctx.fillStyle = palette.muted;
-      ctx.textAlign = 'left';
-      ctx.font = '400 9.5px "Manrope", sans-serif';
-      ctx.fillText('Read leaflet before use.', backLeft, careY);
-      ctx.fillText('Patch test · Store <25°C.', backLeft, careY + 13);
+    const totalY = Math.round(ingStartY + ingredients.length * ingStep + 10);
+    ctx.fillStyle = palette.ink;
+    ctx.textAlign = 'left';
+    ctx.font = '700 12.5px "Hind Siliguri", "Manrope", sans-serif';
+    ctx.fillText('মোট ভেষজ উপাদান · Total', leftX, totalY);
+    ctx.fillStyle = palette.olive;
+    ctx.textAlign = 'right';
+    ctx.font = '700 13px "Manrope", sans-serif';
+    ctx.fillText('100%', leftRight, totalY);
 
-      ctx.fillStyle = palette.ink;
-      ctx.font = '400 10.2px "Manrope", sans-serif';
-      ctx.fillText(run.batchNo, backLeft, trimH - 58);
+    const researchBoxY = Math.round(602 * scaleY);
+    const researchBoxH = Math.round(118 * scaleY);
+    ctx.fillStyle = palette.panelSoft;
+    ctx.fillRect(leftX, researchBoxY, leftRight - leftX, researchBoxH);
+    ctx.strokeStyle = palette.divider;
+    ctx.lineWidth = 0.9;
+    ctx.strokeRect(leftX, researchBoxY, leftRight - leftX, researchBoxH);
 
-      ctx.fillStyle = palette.muted;
-      ctx.font = '400 9.8px "Manrope", sans-serif';
-      ctx.fillText(run.mfgExp, backLeft, trimH - 42);
+    ctx.fillStyle = palette.olive;
+    ctx.font = '700 9.5px "Manrope", sans-serif';
+    fillTrackedText(ctx, 'RESEARCH ASSOCIATION', leftX + 16, researchBoxY + Math.round(28 * scaleY), 1.6, 'left');
 
-      ctx.fillStyle = palette.ink;
-      ctx.font = '600 10.2px "Manrope", sans-serif';
-      ctx.fillText(run.mrpBdt, backLeft, trimH - 26);
+    ctx.fillStyle = palette.ink;
+    ctx.textAlign = 'left';
+    ctx.font = '600 20.5px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText(run.researchCenter, leftX + 16, researchBoxY + Math.round(58 * scaleY));
 
-      ctx.fillStyle = palette.accent;
-      ctx.font = '700 9.6px "Manrope", sans-serif';
-      fillTrackedText(ctx, run.originLine, backLeft, trimH - 8, 0.6, 'left');
-    } else {
-      const cx = 274;
-      const emblemSize = 72;
-      drawEmblem(cx - emblemSize / 2, Math.round(44 * scaleY), emblemSize);
+    ctx.fillStyle = palette.muted;
+    ctx.font = '400 10.2px "Manrope", sans-serif';
+    ctx.fillText('Traditional Unani herbal infusion · No synthetic fragrance', leftX + 16, researchBoxY + Math.round(84 * scaleY));
+    ctx.font = '400 10px "Manrope", sans-serif';
+    ctx.fillText('Read enclosed leaflet before first use', leftX + 16, researchBoxY + Math.round(102 * scaleY));
 
-      ctx.fillStyle = palette.ink;
-      ctx.font = '500 18px "Cormorant Garamond", Georgia, serif';
-      fillTrackedText(ctx, 'OPAR', cx, Math.round(138 * scaleY), 5, 'center');
-
-      ctx.font = '500 44px "Cormorant Garamond", Georgia, serif';
-      fillTrackedText(ctx, 'NABAT', cx, Math.round(192 * scaleY), 4, 'center');
-
-      ctx.fillStyle = makeAccentFill(cx - 34, Math.round(205 * scaleY), 68, 36);
-      ctx.textAlign = 'center';
-      ctx.font = '400 30px "Amiri", Georgia, serif';
-      ctx.fillText('نبات', cx, Math.round(230 * scaleY));
-
-      drawLine(cx - 46, Math.round(244 * scaleY), cx + 46, Math.round(244 * scaleY), palette.accent, 1.1);
-
-      ctx.fillStyle = palette.ink;
-      ctx.font = '700 11.5px "Manrope", sans-serif';
-      fillTrackedText(ctx, 'HANDMADE BOTANICAL OIL', cx, Math.round(264 * scaleY), 2, 'center');
-
-      ctx.fillStyle = palette.muted;
-      ctx.textAlign = 'center';
-      ctx.font = 'italic 400 15.5px "Cormorant Garamond", Georgia, serif';
-      taglineLines.forEach((line, i) => {
-        ctx.fillText(line, cx, Math.round(284 * scaleY) + i * 20);
-      });
-
-      ctx.fillStyle = palette.accent;
-      ctx.font = '700 12px "Manrope", sans-serif';
-      fillTrackedText(ctx, '15 mL  ·  0.50 fl oz', cx, Math.round(330 * scaleY), 1.6, 'center');
-
-      const splitY = Math.round(344 * scaleY);
-      const leftX = 70;
-      const leftEnd = 294;
-      const rightX = 318;
-      const rightEnd = 478;
-      drawLine(leftX, splitY, rightEnd, splitY, palette.divider, 0.9);
-      drawLine(306, splitY + 14, 306, trimH - 4, palette.divider, 0.8);
-
-      ctx.fillStyle = palette.accent;
-      ctx.font = '700 8.8px "Manrope", sans-serif';
-      fillTrackedText(ctx, 'BOTANICAL FORMULA · 100%', leftX, splitY + 20, 1.1, 'left');
-
-      const listStart = splitY + 38;
-      const listHeight = trimH - listStart - 34;
-      const step = ingredients.length ? listHeight / ingredients.length : 20;
-      ingredients.forEach((item, idx) => {
-        const y = listStart + idx * step;
-        ctx.fillStyle = palette.ink;
-        ctx.textAlign = 'left';
-        ctx.font = '400 10.5px "Hind Siliguri", "Manrope", sans-serif';
-        ctx.fillText(`${item.bn} · ${item.en}`, leftX, y);
-
-        ctx.fillStyle = palette.muted;
-        ctx.textAlign = 'right';
-        ctx.font = '700 10.5px "Manrope", sans-serif';
-        ctx.fillText(item.pct, leftEnd, y);
-
-        drawLine(leftX, y + 4.5, leftEnd, y + 4.5, palette.divider, 0.45);
-      });
-
-      const totalY = listStart + ingredients.length * step + 6;
-      ctx.fillStyle = palette.ink;
-      ctx.textAlign = 'left';
-      ctx.font = '700 11px "Hind Siliguri", "Manrope", sans-serif';
-      ctx.fillText('মোট · Total', leftX, totalY);
-
-      ctx.fillStyle = palette.accent;
-      ctx.textAlign = 'right';
-      ctx.font = '700 11px "Manrope", sans-serif';
-      ctx.fillText('100%', leftEnd, totalY);
-
-      ctx.fillStyle = palette.accent;
-      ctx.font = '700 8.8px "Manrope", sans-serif';
-      fillTrackedText(ctx, 'SMALL-BATCH CARE', rightX, splitY + 20, 1.1, 'left');
-
-      ctx.fillStyle = palette.ink;
-      ctx.textAlign = 'left';
-      ctx.font = '400 9.6px "Manrope", sans-serif';
-      ctx.fillText('Hand-blended botanical oil', rightX, splitY + 46);
-      ctx.fillText('sealed in UV amber glass.', rightX, splitY + 60);
-
-      ctx.fillStyle = palette.muted;
-      ctx.font = '400 9.4px "Manrope", sans-serif';
-      ctx.fillText('Read enclosed leaflet first.', rightX, splitY + 86);
-      ctx.fillText('Patch test before skin use.', rightX, splitY + 100);
-      ctx.fillText('Store below 25°C.', rightX, splitY + 114);
-
-      drawLine(rightX, trimH - 80, rightEnd, trimH - 80, palette.divider, 0.7);
-      ctx.fillStyle = palette.ink;
-      ctx.font = '400 10px "Manrope", sans-serif';
-      ctx.fillText(run.batchNo, rightX, trimH - 58);
-
-      ctx.fillStyle = palette.muted;
-      ctx.font = '400 9.5px "Manrope", sans-serif';
-      ctx.fillText(run.mfgExp, rightX, trimH - 42);
-
-      ctx.fillStyle = palette.ink;
-      ctx.font = '600 10px "Manrope", sans-serif';
-      ctx.fillText(run.mrpBdt, rightX, trimH - 26);
-
-      ctx.fillStyle = palette.accent;
-      ctx.font = '700 9.4px "Manrope", sans-serif';
-      ctx.fillText(run.originLine, rightX, trimH - 8);
+    // 4. PANEL 2: Center Hero (OPAAR 1.5x Symbol + Tight OPAAR + NABAT + Glance Strip)
+    const p2Cx = Math.round(p2X0 + panelW / 2);
+    const emblemD = state.emblemD || '';
+    const emblemCrestH = 66;
+    if (emblemD && typeof Path2D === 'function') {
+      const s = emblemCrestH / 596;
+      ctx.save();
+      ctx.translate(p2Cx - emblemCrestH / 2, Math.round(58 * scaleY));
+      ctx.scale(s, s);
+      ctx.translate(0, 596);
+      ctx.scale(1, -1);
+      ctx.fillStyle = makeGoldFill(0, 0, 596, 596);
+      ctx.fill(new Path2D(emblemD), 'evenodd');
+      ctx.restore();
     }
 
+    const wordmarkData = buildOpaarWordmarkRuns();
+    const wmCapScale = 0.069;
+    const wmWidth = wordmarkData.widthUpm * wmCapScale;
+    const wmX = p2Cx - wmWidth / 2;
+    const wmBaselineY = Math.round(182 * scaleY);
+    if (typeof Path2D === 'function') {
+      ctx.fillStyle = palette.ink;
+      wordmarkData.runs.forEach(runItem => {
+        ctx.save();
+        ctx.translate(wmX + runItem.xUpm * wmCapScale, wmBaselineY);
+        ctx.scale(wmCapScale, -wmCapScale);
+        ctx.fill(new Path2D(runItem.d), 'nonzero');
+        ctx.restore();
+      });
+    } else {
+      ctx.fillStyle = palette.ink;
+      ctx.font = '500 44px "Cormorant Garamond", Georgia, serif';
+      fillTrackedText(ctx, 'OPAAR', p2Cx, wmBaselineY, 3, 'center');
+    }
+
+    drawLine(p2Cx - 54, Math.round(202 * scaleY), p2Cx + 54, Math.round(202 * scaleY), makeGoldFill(p2Cx - 54, Math.round(200 * scaleY), 108, 4), 1.3);
+
+    ctx.fillStyle = palette.olive;
+    ctx.font = '700 13px "Manrope", sans-serif';
+    fillTrackedText(ctx, 'HANDMADE BOTANICAL OIL', p2Cx, Math.round(234 * scaleY), 2.8, 'center');
+
+    ctx.fillStyle = palette.ink;
+    ctx.font = '500 82px "Cormorant Garamond", Georgia, serif';
+    fillTrackedText(ctx, 'NABAT', p2Cx, Math.round(332 * scaleY), 6.5, 'center');
+
+    ctx.fillStyle = variant === 'paper' && state.pressMode !== 'hot-foil'
+      ? palette.goldInk
+      : makeGoldFill(p2Cx - 50, Math.round(360 * scaleY), 100, 55);
+    ctx.textAlign = 'center';
+    ctx.font = '400 52px "Amiri", Georgia, serif';
+    ctx.fillText('نبات', p2Cx, Math.round(406 * scaleY));
+
+    const ribbonY = Math.round(450 * scaleY);
+    const ribbonH = Math.round(36 * scaleY);
+    const ribbonW = Math.round(panelW - padX * 1.4);
+    ctx.fillStyle = palette.olive;
+    ctx.fillRect(p2Cx - ribbonW / 2, ribbonY, ribbonW, ribbonH);
+    ctx.fillStyle = palette.oliveText;
+    ctx.font = '700 11.2px "Manrope", sans-serif';
+    fillTrackedText(ctx, run.glanceLine, p2Cx, ribbonY + Math.round(ribbonH * 0.67), 1.6, 'center');
+
+    ctx.fillStyle = palette.muted;
+    ctx.textAlign = 'center';
+    ctx.font = 'italic 400 19.5px "Cormorant Garamond", Georgia, serif';
+    const tagStartY = Math.round(528 * scaleY);
+    taglineLines.forEach((line, i) => {
+      ctx.fillText(line, p2Cx, tagStartY + i * Math.round(25 * scaleY));
+    });
+
+    ctx.fillStyle = palette.olive;
+    ctx.font = '600 11px "Manrope", sans-serif';
+    ctx.fillText(`In association with ${run.researchCenter}`, p2Cx, Math.round(628 * scaleY));
+
+    drawLine(p2Cx - 64, bleed + trimH - Math.round(56 * scaleY), p2Cx + 64, bleed + trimH - Math.round(56 * scaleY), palette.divider, 1);
+    ctx.fillStyle = palette.ink;
+    ctx.font = '700 15.5px "Manrope", sans-serif';
+    fillTrackedText(ctx, '15 mL  ·  0.50 fl oz', p2Cx, bleed + trimH - Math.round(26 * scaleY), 2, 'center');
+
+    // 5. PANEL 3: Right Panel — Directions, Icons, Batch, Dates, MRP, Origin & Barcode
+    const rX = p3X0 + padX;
+    const rRight = p3X1 - padX;
+    const rW = rRight - rX;
+
+    ctx.fillStyle = palette.olive;
+    ctx.font = '700 10.5px "Manrope", sans-serif';
+    fillTrackedText(ctx, 'DIRECTIONS & STORAGE · ব্যবহারবিধি', rX, Math.round(64 * scaleY), 1.8, 'left');
+    drawLine(rX, Math.round(78 * scaleY), rRight, Math.round(78 * scaleY), palette.olive, 1);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = palette.ink;
+    ctx.font = '400 12.2px "Manrope", sans-serif';
+    ctx.fillText('Handmade small-batch infusion sealed in UV amber glass.', rX, Math.round(108 * scaleY));
+    ctx.fillStyle = palette.muted;
+    ctx.fillText('Read enclosed bilingual leaflet carefully before use.', rX, Math.round(132 * scaleY));
+    ctx.fillText('Perform a patch test prior to topical application.', rX, Math.round(156 * scaleY));
+    ctx.fillText('Keep tightly capped · Store cool below 25°C.', rX, Math.round(180 * scaleY));
+
+    drawLine(rX, Math.round(212 * scaleY), rRight, Math.round(212 * scaleY), palette.divider, 0.9);
+    const iconY1 = Math.round(256 * scaleY);
+    const iconY2 = Math.round(304 * scaleY);
+    const iconY3 = Math.round(352 * scaleY);
+    drawAttributeIconsCanvas(ctx, rX + 4, [iconY1, iconY2, iconY3], palette);
+
+    const drawAttrRow = (y, head, sub) => {
+      ctx.fillStyle = palette.ink;
+      ctx.font = '700 11.5px "Manrope", sans-serif';
+      fillTrackedText(ctx, head, rX + 36, y - 2, 0.9, 'left');
+      ctx.fillStyle = palette.muted;
+      ctx.textAlign = 'left';
+      ctx.font = '400 10.5px "Manrope", sans-serif';
+      ctx.fillText(sub, rX + 36, y + 13);
+    };
+    drawAttrRow(iconY1, 'HANDMADE · ১৩ ভেষজের নির্যাস', 'Unfiltered whole-botanical oil extraction');
+    drawAttrRow(iconY2, 'NO SYNTHETIC FRAGRANCE', 'Free from artificial dyes or paraffin oils');
+    drawAttrRow(iconY3, 'UNANI RESEARCH FORMULATION', `In association with ${run.researchCenter}`);
+
+    const metaY = Math.round(418 * scaleY);
+    drawLine(rX, metaY - 18, rRight, metaY - 18, palette.divider, 0.9);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = palette.ink;
+    ctx.font = '700 13px "Manrope", sans-serif';
+    ctx.fillText(run.batchNo, rX, metaY + 8);
+    ctx.fillStyle = palette.muted;
+    ctx.font = '600 12.5px "Manrope", sans-serif';
+    ctx.fillText(run.mfgDate, rX, metaY + 34);
+    ctx.fillText(run.expDate, rX, metaY + 58);
+
+    ctx.fillStyle = palette.panelSoft;
+    ctx.fillRect(rRight - 178, metaY - 4, 178, 44);
+    ctx.strokeStyle = palette.olive;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(rRight - 178, metaY - 4, 178, 44);
+    ctx.fillStyle = palette.ink;
+    ctx.textAlign = 'center';
+    ctx.font = '700 15.5px "Manrope", sans-serif';
+    ctx.fillText(run.mrpBdt, rRight - 89, metaY + 25);
+
+    ctx.fillStyle = palette.olive;
+    ctx.textAlign = 'right';
+    ctx.font = '700 11.5px "Manrope", sans-serif';
+    fillTrackedText(ctx, run.originLine, rRight, metaY + 62, 0.7, 'right');
+
+    ctx.fillStyle = palette.olive;
+    ctx.font = '700 10px "Manrope", sans-serif';
+    fillTrackedText(ctx, 'OPAAR HOUSE · DHAKA · BOTANICAL APOTHECARY', rX, metaY + 104, 1.4, 'left');
+
+    // Barcode Box
+    const barBoxY = Math.round(572 * scaleY);
+    const barBoxH = Math.round(142 * scaleY);
+    ctx.fillStyle = palette.barcodeBg;
+    ctx.fillRect(rX, barBoxY, rW, barBoxH);
+    ctx.strokeStyle = palette.divider;
+    ctx.lineWidth = 0.9;
+    ctx.strokeRect(rX, barBoxY, rW, barBoxH);
+
+    const barWidthTotal = 266;
+    const modW = 2.8;
+    const barStartX = Math.round(rX + (rW - barWidthTotal) / 2);
+    const barY = barBoxY + Math.round(16 * scaleY);
+    const barH = Math.round(74 * scaleY);
+    const guardH = Math.round(84 * scaleY);
+
+    ctx.fillStyle = palette.barcodeInk;
+    for (let i = 0; i < barcode.pattern.length; i += 1) {
+      if (barcode.pattern[i] === '1') {
+        const isGuard = i < 3 || (i >= 45 && i < 50) || i >= 92;
+        ctx.fillRect(barStartX + i * modW, barY, modW, isGuard ? guardH : barH);
+      }
+    }
+
+    ctx.fillStyle = palette.barcodeInk;
+    ctx.font = '700 16px "Manrope", monospace';
+    fillTrackedText(
+      ctx,
+      `${barcode.digits[0]}  ${barcode.digits.slice(1, 7)}  ${barcode.digits.slice(7)}`,
+      Math.round(rX + rW / 2),
+      barBoxY + barBoxH - Math.round(16 * scaleY),
+      2.6,
+      'center'
+    );
+
     if (includeBleed) {
-      drawLine(bleed, 0, bleed, 14, '#888888', 0.85);
-      drawLine(0, bleed, 14, bleed, '#888888', 0.85);
-      drawLine(bleed + trimW, 0, bleed + trimW, 14, '#888888', 0.85);
-      drawLine(totalW - 14, bleed, totalW, bleed, '#888888', 0.85);
-      drawLine(bleed, totalH - 14, bleed, totalH, '#888888', 0.85);
-      drawLine(0, bleed + trimH, 14, bleed + trimH, '#888888', 0.85);
-      drawLine(bleed + trimW, totalH - 14, bleed + trimW, totalH, '#888888', 0.85);
-      drawLine(totalW - 14, bleed + trimH, totalW, bleed + trimH, '#888888', 0.85);
+      drawLine(bleed, 0, bleed, 14, '#888888', 0.9);
+      drawLine(0, bleed, 14, bleed, '#888888', 0.9);
+      drawLine(bleed + trimW, 0, bleed + trimW, 14, '#888888', 0.9);
+      drawLine(totalW - 14, bleed, totalW, bleed, '#888888', 0.9);
+      drawLine(bleed, totalH - 14, bleed, totalH, '#888888', 0.9);
+      drawLine(0, bleed + trimH, 14, bleed + trimH, '#888888', 0.9);
+      drawLine(bleed + trimW, totalH - 14, bleed + trimW, totalH, '#888888', 0.9);
+      drawLine(totalW - 14, bleed + trimH, totalW, bleed + trimH, '#888888', 0.9);
     }
 
     ctx.restore();
@@ -671,14 +1004,6 @@
   }
 
   const BOTTLE_CALIBRATION = {
-    moss: {
-      bodyX0: 0.382,
-      bodyX1: 0.624,
-      bodyTopY: 0.506,
-      bodyBottomY: 0.776,
-      bowPx: 6.0,
-      studioTone: '#262922'
-    },
     paper: {
       bodyX0: 0.392,
       bodyX1: 0.609,
@@ -686,6 +1011,14 @@
       bodyBottomY: 0.742,
       bowPx: 5.0,
       studioTone: '#DFDDD6'
+    },
+    moss: {
+      bodyX0: 0.382,
+      bodyX1: 0.624,
+      bodyTopY: 0.506,
+      bodyBottomY: 0.776,
+      bowPx: 6.0,
+      studioTone: '#262922'
     }
   };
 
@@ -694,7 +1027,7 @@
   }
 
   function drawProceduralBottleFallback(ctx, w, h, variant, calib) {
-    const isMoss = variant !== 'paper';
+    const isMoss = variant === 'moss';
     const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
     if (isMoss) {
       bgGrad.addColorStop(0, '#5E584D');
@@ -714,19 +1047,15 @@
     const topY = calib.bodyTopY * h;
     const botY = calib.bodyBottomY * h;
 
-    // Bottle glass body + shoulder + cap
     ctx.save();
     ctx.fillStyle = '#181817';
-    // bulb
     ctx.beginPath();
     ctx.roundRect(cx - r * 0.24, topY - bw * 1.48, bw * 0.24, bw * 0.62, r * 0.22);
     ctx.fill();
-    // collar
     ctx.beginPath();
     ctx.roundRect(cx - r * 0.42, topY - bw * 0.92, bw * 0.42, bw * 0.46, 4);
     ctx.fill();
 
-    // Amber glass silhouette
     const glassGrad = ctx.createLinearGradient(cx - r, 0, cx + r, 0);
     glassGrad.addColorStop(0, '#2A1405');
     glassGrad.addColorStop(0.24, '#7C4514');
@@ -747,11 +1076,11 @@
 
   async function renderBottleMockup(targetCanvas, bottleImg, state = {}) {
     if (!targetCanvas) return null;
-    const variant = state.variant === 'paper' ? 'paper' : 'moss';
+    const variant = state.variant === 'moss' ? 'moss' : 'paper';
     const calib = BOTTLE_CALIBRATION[variant];
-    const layoutMode = state.layoutMode === 'front-stack' ? 'front-stack' : 'wrap-360';
     const rotationDeg = ((Number(state.rotationDeg) || 0) % 360 + 360) % 360;
     const metrics = computeMetrics({
+      widthIn: state.widthIn,
       heightIn: state.heightIn,
       dpi: 300,
       includeBleed: false
@@ -771,7 +1100,7 @@
     await renderToCanvas(labelCanvas, {
       ...state,
       variant,
-      layoutMode,
+      widthIn: metrics.widthIn,
       heightIn: metrics.heightIn,
       dpi: 300,
       includeBleed: false,
@@ -793,44 +1122,27 @@
     const bodyH = (calib.bodyBottomY - calib.bodyTopY) * H;
     const labelH = bodyH * Math.min(1, metrics.heightIn / 3.0) * 0.975;
     const labelTop = calib.bodyTopY * H + (bodyH - labelH) / 2;
-
     const bowAt = nx => (Math.sqrt(Math.max(0, 1 - nx * nx)) - 0.35) * calib.bowPx;
 
-    // Build visible horizontal bounds of label on cylinder
+    // Map Panel 2 (Center Hero) at 0deg, Panel 3 (Right Care/Barcode) at +120deg, Panel 1 (Left Formula) at +240deg (-120deg)
     const stepPx = 1;
     const colSlices = [];
-    const effectiveCircUnits = TRIM_WIDTH_UNITS - GLUE_SEAM_WRAP_UNITS; // 457
-    const wrapCenterTrim = 130; // frontCx(150) - bleed(20)
-    const stackHalfArcDeg = 108; // 2.00" centered front-stack across ~216deg arc
+    const effectiveCircUnits = metrics.liveW;
+    const wrapCenterTrim = metrics.panelW * 1.5;
 
     for (let dx = -Math.floor(radius); dx <= Math.floor(radius); dx += stepPx) {
       const nx = Math.max(-0.999, Math.min(0.999, dx / radius));
       const viewDeg = (Math.asin(nx) * 180) / Math.PI;
       const worldDeg = wrapDeg180(viewDeg + rotationDeg);
-
-      let u = -1;
-      if (layoutMode === 'wrap-360') {
-        const trimX = ((wrapCenterTrim + (worldDeg / 360) * effectiveCircUnits) % effectiveCircUnits + effectiveCircUnits) % effectiveCircUnits;
-        u = trimX / TRIM_WIDTH_UNITS;
-      } else if (Math.abs(worldDeg) <= stackHalfArcDeg) {
-        u = 0.5 + worldDeg / (stackHalfArcDeg * 2);
-      }
-
-      if (u >= 0 && u <= 1) {
-        colSlices.push({
-          x: cx + dx,
-          nx,
-          dy: bowAt(nx),
-          u
-        });
-      }
+      const trimX = ((wrapCenterTrim + (worldDeg / 360) * effectiveCircUnits) % effectiveCircUnits + effectiveCircUnits) % effectiveCircUnits;
+      const u = trimX / metrics.trimW;
+      colSlices.push({ x: cx + dx, nx, dy: bowAt(nx), u });
     }
 
     if (!colSlices.length) {
-      return { width: W, height: H, rotationDeg, heightIn: metrics.heightIn, layoutMode };
+      return { width: W, height: H, rotationDeg, widthIn: metrics.widthIn, heightIn: metrics.heightIn };
     }
 
-    // Clip cleanly to projected curved label quadrilateral (so bottle shoulder/base stay intact)
     ctx.save();
     ctx.beginPath();
     for (let i = 0; i < colSlices.length; i += 1) {
@@ -845,7 +1157,6 @@
     ctx.closePath();
     ctx.clip();
 
-    // 1. Project texture slice-by-slice across the curved glass wall
     const srcW = labelCanvas.width;
     const srcH = labelCanvas.height;
     for (let i = 0; i < colSlices.length; i += 1) {
@@ -854,7 +1165,6 @@
       ctx.drawImage(labelCanvas, sx, 0, 1.8, srcH, s.x, labelTop + s.dy, stepPx + 0.6, labelH);
     }
 
-    // 2. Cylindrical studio ambient falloff matching left-key bottle lighting
     const firstX = colSlices[0].x;
     const lastX = colSlices[colSlices.length - 1].x + stepPx;
     const cylShade = ctx.createLinearGradient(cx - radius, 0, cx + radius, 0);
@@ -868,13 +1178,12 @@
     ctx.fillStyle = cylShade;
     ctx.fillRect(firstX, labelTop - 20, lastX - firstX, labelH + 40);
 
-    // 3. Soft matte BOPP left softbox sheen matching upper amber glass highlight
     const specGrad = ctx.createLinearGradient(cx - radius, 0, cx + radius, 0);
     specGrad.addColorStop(0.0, 'rgba(255, 252, 245, 0.02)');
     specGrad.addColorStop(0.16, 'rgba(255, 252, 245, 0.16)');
     specGrad.addColorStop(0.28, 'rgba(255, 252, 245, 0.06)');
     specGrad.addColorStop(0.45, 'rgba(255, 252, 245, 0)');
-    if (variant !== 'paper' && state.pressMode === 'hot-foil') {
+    if (state.pressMode === 'hot-foil') {
       specGrad.addColorStop(0.62, 'rgba(232, 204, 134, 0.08)');
     }
     specGrad.addColorStop(1.0, 'rgba(255, 252, 245, 0)');
@@ -882,23 +1191,20 @@
     ctx.fillStyle = specGrad;
     ctx.fillRect(firstX, labelTop - 20, lastX - firstX, labelH + 40);
 
-    // 4. Physical 0.20" glue overlap seam line at 257.6deg when rotated into view
-    if (layoutMode === 'wrap-360') {
-      const seamWorldDeg = -102.41; // where trimX=0 overlaps trimX=457
-      const seamScreenDeg = wrapDeg180(seamWorldDeg - rotationDeg);
-      if (Math.abs(seamScreenDeg) < 84) {
-        const seamNx = Math.sin((seamScreenDeg * Math.PI) / 180);
-        const seamX = cx + seamNx * radius;
-        const seamDy = bowAt(seamNx);
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.26)';
-        ctx.fillRect(seamX - 1.5, labelTop + seamDy, 1.5, labelH);
-        ctx.fillStyle = 'rgba(255, 252, 245, 0.22)';
-        ctx.fillRect(seamX, labelTop + seamDy, 1.0, labelH);
-      }
+    // Physical glue seam at 180deg where Left Panel overlaps Right Panel glue tab
+    const seamWorldDeg = 180;
+    const seamScreenDeg = wrapDeg180(seamWorldDeg - rotationDeg);
+    if (Math.abs(seamScreenDeg) < 84) {
+      const seamNx = Math.sin((seamScreenDeg * Math.PI) / 180);
+      const seamX = cx + seamNx * radius;
+      const seamDy = bowAt(seamNx);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
+      ctx.fillRect(seamX - 1.5, labelTop + seamDy, 1.5, labelH);
+      ctx.fillStyle = 'rgba(255, 252, 245, 0.22)';
+      ctx.fillRect(seamX, labelTop + seamDy, 1.0, labelH);
     }
 
-    // 5. Crisp die-cut paper thickness highlight along top & bottom edges
     ctx.globalCompositeOperation = 'source-over';
     ctx.lineWidth = 1.1;
     ctx.strokeStyle = 'rgba(255, 252, 244, 0.22)';
@@ -923,15 +1229,17 @@
       width: W,
       height: H,
       rotationDeg,
-      heightIn: metrics.heightIn,
-      layoutMode
+      widthIn: metrics.widthIn,
+      heightIn: metrics.heightIn
     };
   }
 
   return {
+    WIDTH_PRESETS,
     HEIGHT_PRESETS,
     PALETTES,
     BOTTLE_CALIBRATION,
+    encodeEan13,
     computeMetrics,
     buildSvg,
     renderToCanvas,

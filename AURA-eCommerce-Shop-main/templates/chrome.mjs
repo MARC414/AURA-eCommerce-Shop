@@ -51,7 +51,7 @@ export function whatsappLink(message = '') {
 
 export function whatsappDisclosure() {
   return site.contact?.whatsappDisclosure
-    || 'WhatsApp is a third-party messaging service (Meta); opening this link leaves OPAR.';
+    || 'WhatsApp is a third-party messaging service (Meta); opening this link leaves OPAAR.';
 }
 
 /**
@@ -163,7 +163,7 @@ function header(active = null, emblem = brand.logo.assetPathOnDark, lockup = nul
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="header-row">
-        <a class="wordmark" href="${escapeHtml(site.brand.homeHref)}" aria-label="${escapeHtml(site.brand.name)} home">${lockup ? `<img class="wordmark-lockup" src="${escapeHtml(lockup)}" alt="" width="145" height="34">` : `<img class="wordmark-emblem" src="${escapeHtml(emblem)}" alt="${escapeHtml(brand.logo.altText)}" width="40" height="40"><span class="wordmark-text">${escapeHtml(site.brand.wordmark)}</span>${site.brand.note ? `<span class="wordmark-note">${escapeHtml(site.brand.note)}</span>` : ''}`}</a>
+        <a class="wordmark" href="${escapeHtml(site.brand.homeHref)}" aria-label="${escapeHtml(site.brand.name)} home">${lockup ? `<img class="wordmark-lockup" src="${escapeHtml(lockup)}" alt="" width="214" height="48" decoding="async">` : `<img class="wordmark-emblem" src="${escapeHtml(emblem)}" alt="${escapeHtml(brand.logo.altText)}" width="40" height="40"><span class="wordmark-text">${escapeHtml(site.brand.wordmark)}</span>${site.brand.note ? `<span class="wordmark-note">${escapeHtml(site.brand.note)}</span>` : ''}`}</a>
         <details class="nav-toggle">
           <summary aria-label="Menu">${icons.menu}</summary>
         </details>
@@ -181,7 +181,7 @@ function header(active = null, emblem = brand.logo.assetPathOnDark, lockup = nul
 }
 
 /** Footer: Cross-the-Threshold split sanctuary/dispensary band + site contract columns + WhatsApp inquiry desk. */
-function footer(emblem = brand.logo.assetPathOnDark, includeSplitBand = true) {
+function footer(emblem = brand.logo.assetPathOnDark, includeSplitBand = true, lockup = null) {
   const columns = site.footer.columns.map(column => {
     const id = `footer-${column.heading.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
     return `
@@ -221,7 +221,7 @@ function footer(emblem = brand.logo.assetPathOnDark, includeSplitBand = true) {
     <footer class="${includeSplitBand ? 'site-footer v2-split-footer' : 'site-footer'}">${splitBand}
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="wordmark" href="${escapeHtml(site.brand.homeHref)}" aria-label="${escapeHtml(site.brand.name)} home"><img class="wordmark-emblem" src="${escapeHtml(emblem)}" alt="${escapeHtml(brand.logo.altText)}" width="28" height="28" loading="lazy" decoding="async">${escapeHtml(site.brand.wordmark)}</a>
+          <a class="wordmark" href="${escapeHtml(site.brand.homeHref)}" aria-label="${escapeHtml(site.brand.name)} home">${lockup ? `<img class="wordmark-lockup wordmark-lockup--footer" src="${escapeHtml(lockup)}" alt="" width="214" height="48" loading="lazy" decoding="async">` : `<img class="wordmark-emblem" src="${escapeHtml(emblem)}" alt="${escapeHtml(brand.logo.altText)}" width="28" height="28" loading="lazy" decoding="async">${escapeHtml(site.brand.wordmark)}`}</a>
           <p>${escapeHtml(site.brand.description)}<br>${escapeHtml(site.brand.tagline)}</p>
           <p class="footer-whatsapp"><a class="text-link" href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp inquiry desk ${external}</a><span class="footer-whatsapp__note">${escapeHtml(waNote)}</span></p>
         </div>
@@ -258,6 +258,12 @@ export function documentPage({ title, description, active = null, content, canon
     ? { ...brand.logo, ...identity }
     : { ...brand.logo, assetPathOnLight: '/assets/brand/web/opar-mark-green.svg' };
   const headerEmblem = theme === 'theme-paper' ? logo.assetPathOnLight : logo.assetPathOnDark;
+  const headerLockup = identity
+    ? ((theme === 'theme-paper' ? identity.headerLockupOnLight : identity.headerLockupOnDark) || null)
+    : ((theme === 'theme-paper' ? brand.logo.headerLockupOnLight : brand.logo.headerLockupOnDark) || null);
+  const footerLockup = identity
+    ? (identity.footerLockupOnDark || null)
+    : (brand.logo.footerLockupOnDark || null);
   const bodyClasses = [theme, isSpecimen ? '' : 'v2-doc', bodyClass].filter(Boolean).join(' ');
   const additionalStyles = [
     '/assets/non-home-branding.css',
@@ -293,9 +299,9 @@ export function documentPage({ title, description, active = null, content, canon
   ${preloadTags}<link rel="stylesheet" href="/assets/product-pages.css">${additionalStyles}
 </head>
 <body${bodyClasses ? ` class="${escapeHtml(bodyClasses)}"` : ''}>
-  ${header(active, headerEmblem, theme === 'theme-paper' ? identity?.headerLockupOnLight : identity?.headerLockupOnDark)}${previewNotice}
+  ${header(active, headerEmblem, headerLockup)}${previewNotice}
   <main id="main-content" tabindex="-1">${content}</main>
-  ${footer(logo.assetPathOnDark, !isSpecimen)}
+  ${footer(logo.assetPathOnDark, !isSpecimen, footerLockup)}
   ${allScripts.map(src => `<script src="${escapeHtml(src)}" defer></script>`).join('\n  ')}${cwvTag}
 </body>
 </html>

@@ -148,7 +148,7 @@
       String(now.getDate()).padStart(2, '0')
     ].join('');
     var random = Math.random().toString(36).slice(2, 6).toUpperCase();
-    return 'OPAR-' + date + '-' + random;
+    return 'OPAAR-' + date + '-' + random;
   }
 
   function snapshot(items) {
@@ -217,7 +217,7 @@
 
     if (referenceOut) referenceOut.textContent = referenceCode;
     if (confirmationCopy) {
-      confirmationCopy.textContent = 'Your request is saved in this browser. OPAR replies to ' +
+      confirmationCopy.textContent = 'Your request is saved in this browser. OPAAR replies to ' +
         (order.customer.email || 'the address you gave') +
         ' with the price, delivery and payment method before anything is paid.';
     }
@@ -229,7 +229,7 @@
     }
     if (whatsappLinkEl) {
       var baseWa = whatsappLinkEl.href.split('?')[0];
-      var message = 'Hello OPAR, I submitted invoice request ' + referenceCode + ' (' + paymentMethod + ').';
+      var message = 'Hello OPAAR, I submitted invoice request ' + referenceCode + ' (' + paymentMethod + ').';
       whatsappLinkEl.href = baseWa + '?text=' + encodeURIComponent(message);
     }
     form.hidden = true;
