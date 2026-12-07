@@ -56,6 +56,20 @@
     "imageUrl": "/assets/products/photography-pending.svg"
   },
   {
+    "id": "opaar-nabat-15ml",
+    "name": "NABAT",
+    "slug": "nabat",
+    "path": "/shop/nabat/",
+    "model": "dropshipping",
+    "purchaseOwner": "preview",
+    "category": "Herbal Botanicals",
+    "tagline": "Handmade thirteen-herb botanical oil (نبات).",
+    "price": null,
+    "currency": "BDT",
+    "samplePricing": false,
+    "imageUrl": "/assets/products/nabat-botanical-oil.jpg"
+  },
+  {
     "id": "opar-sample-herbal-botanicals",
     "name": "Whole Botanical Infusion Jar — Sample",
     "slug": "sample-botanical-infusion-jar",

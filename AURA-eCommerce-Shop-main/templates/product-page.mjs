@@ -147,6 +147,7 @@ export function roomBotanicalMark(category = '') {
 
 export function botanicalBinomial(product) {
   const s = `${product.slug} ${product.name}`.toLowerCase();
+  if (s.includes('nabat')) return 'Nabat (نبات) · 13-Herb Blend';
   if (s.includes('ashwagandha')) return 'Withania somnifera';
   if (s.includes('turmeric') && s.includes('pad')) return 'Curcuma longa · Partner Specimen';
   if (s.includes('turmeric')) return 'Curcuma longa · Solid Bar';
@@ -369,7 +370,9 @@ function dropshippingActions(product) {
     ? `<button type="button" class="button button-primary" data-add-to-cart ${cartAttributes(product)} aria-describedby="ordering-note">Add to bag ${arrow}</button>
       <p class="action-note" id="ordering-note">Price, delivery and payment preference are confirmed on your written invoice before anything is paid.</p>`
     : `<a class="button button-secondary" href="/contact/" aria-describedby="ordering-note">Ask about this piece ${arrow}</a>
-      <p class="action-note" id="ordering-note">This piece is not sold through ${BRAND}’s cart. Contact the house for availability.</p>`;
+      <p class="action-note" id="ordering-note">${product.purchaseOwner === 'preview'
+        ? `House preview · ${escapeHtml(product.currency || 'BDT')} inquiries open now; online bag orders open after final batch verification.`
+        : `This piece is not sold through ${BRAND}’s cart. Contact the house for availability.`}</p>`;
   const bagBridge = canPurchase
     ? `<div class="v2-bag-bridge" data-v2-bag-bridge hidden>
         <span class="v2-bag-bridge__note">Saved to inquiry bag</span>
@@ -379,7 +382,9 @@ function dropshippingActions(product) {
         </div>
       </div>`
     : '';
-  const priceNote = product.samplePricing
+  const priceNote = product.purchaseOwner === 'preview'
+    ? 'Factual preview · Label MRP fixed; online checkout opens after lab & compliance sign-off'
+    : product.samplePricing
     ? 'Construction sample pricing · confirmed on invoice before settlement'
     : 'Confirmed on invoice · no payment on this page';
   return `
@@ -444,6 +449,17 @@ function affiliateActions(product) {
 
 function habitatContextFor(product) {
   const s = `${product.slug} ${product.name}`.toLowerCase();
+  if (s.includes('nabat')) {
+    return {
+      quote: '“Thirteen botanicals steeped slowly in amber glass — recorded by exact percentage without curative claims.”',
+      title: 'Nigella, Clove & Whole Spice Heritage Plate',
+      text: 'Blended in association with Chittagong Unani Research Center from thirteen botanicals led by clove (15%), black pepper (15%), cardamom, cinnamon, and neem (10% each).',
+      avif: '/assets/botanicals/nigella-field-flowers.avif',
+      webp: '/assets/botanicals/nigella-field-flowers.webp',
+      jpg: '/assets/botanicals/nigella-field-flowers.jpg',
+      alt: 'Flowering Nigella sativa botanical field in morning light'
+    };
+  }
   if (s.includes('ashwagandha')) {
     return {
       quote: '“The sovereign root of classical Ayurveda, recorded without stress or cure claims.”',

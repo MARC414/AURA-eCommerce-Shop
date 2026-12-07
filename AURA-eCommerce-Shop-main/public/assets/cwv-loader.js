@@ -65,7 +65,7 @@
   function observeApproachingMedia(root) {
     var scope = root || document;
     var targets = Array.prototype.slice.call(
-      scope.querySelectorAll('.v2-habitat-plate img, .related-section img, .paper-pause img, .product-cards img, .room-index__figure img, .spread-bg, .floating-specimen')
+      scope.querySelectorAll('.feature-card__photo, .v2-habitat-plate img, .related-section img, .paper-pause img, .product-cards img, .room-index__figure img, .spread-bg, .floating-specimen')
     );
     if (!targets.length) return;
 

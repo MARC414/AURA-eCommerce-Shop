@@ -321,6 +321,65 @@
         "100% natural"
       ],
       "publicSummary": "The supplied PDF is label artwork. It records ingredient amounts but does not verify the contents of a batch or substantiate certification claims. This 60-capsule listing remains a preview while the evidence is checked."
+    },
+    {
+      "id": "cmp-nabat-oil",
+      "productId": "opaar-nabat-15ml",
+      "productName": "NABAT (15 mL Botanical Oil)",
+      "riskTier": "regulated",
+      "riskReason": "A concentrated multi-botanical essential and fixed oil blend (13 ingredients). Safety, age/pregnancy exclusions, lab screening, and BDT retail registration must finish before open orders.",
+      "responsiblePerson": {
+        "name": "Chittagong Unani Research Center (Formulation association)",
+        "country": "Bangladesh",
+        "role": "Research attribution; final manufacturing lot trace & OPAAR trading registration in progress",
+        "status": "pending",
+        "note": "Research attribution confirmed for the 13-herb formula; batch manufacturing documentation and statutory trading licence links remain tracked before sales open."
+      },
+      "items": [
+        {
+          "id": "nb-formula",
+          "category": "labelling",
+          "label": "Dual-language 13-herb percentage formula (100%)",
+          "status": "verified",
+          "note": "All 13 botanicals verified to sum cleanly to 100% across Bengali and English packaging specifications (15% clove, 15% black pepper, 10% cardamom/cinnamon/neem, 8% vasaka, 6% holy basil/flaxseed, 5% olive/pomegranate/mint, 3% black seed, 2% ginger)."
+        },
+        {
+          "id": "nb-claims",
+          "category": "claims",
+          "label": "Health-claim screening & leaflet audit",
+          "status": "pending",
+          "note": "Disease-treatment wording (sinus, joint pain, asthma, dental pain, dandruff, or smoke repair) is strictly excluded from public product pages; enclosed print leaflet requires clear topical vs. ingestion separation before print release."
+        },
+        {
+          "id": "nb-lab",
+          "category": "lab-test",
+          "label": "Batch Certificate of Analysis (heavy metals & purity)",
+          "status": "not-provided",
+          "note": "Independent batch COA confirming purity and absence of adulterants is required before live orders open."
+        },
+        {
+          "id": "nb-mrp",
+          "category": "labelling",
+          "label": "Batch coding, Mfg/Exp dates & fixed MRP ৳220 stamp",
+          "status": "pending",
+          "note": "Fixed domestic retail MRP ৳220 is stamped on bottle wrap artwork and studio photography; actual bottling Batch ID, Mfg date, and Exp date are locked on final production release."
+        },
+        {
+          "id": "nb-image",
+          "category": "image-rights",
+          "label": "Studio product photography",
+          "status": "verified",
+          "note": "In-house studio composites of the 15 mL bottle with Warm Ivory and Green Moss wrap labels (showing stamped MRP ৳220 and live QR code) generated and owned by OPAAR."
+        }
+      ],
+      "blockedClaims": [
+        "Treats or relieves gout, arthritis, paralysis, sinusitis, or asthma",
+        "Cures dental pain, earache, skin fungus, or scalp parasites",
+        "Repairs smoker's lungs or removes tar",
+        "Guaranteed organic certification without third-party certifier",
+        "Safe for infants without practitioner guidance"
+      ],
+      "publicSummary": "Full 13-herb percentage composition, stamped label MRP ৳220, and in-house Warm Ivory and Green Moss bottle visuals are verified. Because OPAAR excludes unverified medical promises and is finishing batch lab tests and Bangladesh regulatory filings, online orders remain paused on this preview folio."
     }
   ],
   "storeLevel": [

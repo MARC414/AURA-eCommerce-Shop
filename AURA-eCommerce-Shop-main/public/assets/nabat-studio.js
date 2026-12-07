@@ -33,10 +33,11 @@
       batchNo: payload.runDefaults?.batchNo || 'Batch: NB-01',
       mfgDate: payload.runDefaults?.mfgDate || 'Mfg: 11/2026',
       expDate: payload.runDefaults?.expDate || 'Exp: 11/2028',
-      mrpBdt: payload.runDefaults?.mrpBdt || 'MRP ৳ ____',
+      mrpBdt: payload.runDefaults?.mrpBdt || 'MRP ৳220',
       researchCenter: payload.runDefaults?.researchCenter || 'Chittagong Unani Research Center',
       originLine: payload.runDefaults?.originLine || 'OPAAR · Dhaka · opaar.shop',
       glanceLine: payload.runDefaults?.glanceLine || '13 BOTANICALS · HAND-BLENDED · UNANI CRAFT',
+      qrUrl: payload.runDefaults?.qrUrl || 'https://opaar.shop/shop/nabat/',
       barcodeDigits: payload.runDefaults?.barcodeDigits || '8906001015012'
     }
   };
@@ -60,13 +61,16 @@
   const rotateReadout = studio.querySelector('[data-rotate-readout]');
   const rotatePresets = [...studio.querySelectorAll('[data-rotate-preset]')];
 
+  const qrPreviewHost = studio.querySelector('[data-qr-preview-host]');
+  const qrCaptionToggle = studio.querySelector('[data-qr-caption-toggle]');
+
   let mockupRenderSeq = 0;
   let mockupRafPending = false;
 
   const angleLabelFor = deg => {
     const d = Math.round(((deg % 360) + 360) % 360);
     if (d <= 28 || d >= 332) return `${d}° · Center Hero`;
-    if (d >= 85 && d <= 145) return `${d}° · Right · Dates & Barcode`;
+    if (d >= 85 && d <= 145) return `${d}° · Right · Dates & QR Code`;
     if (d >= 155 && d <= 205) return `${d}° · Back · 0.25" Glue Seam`;
     if (d >= 215 && d <= 280) return `${d}° · Left · 13-Herb Formula`;
     return `${d}° · Custom Angle`;
@@ -158,6 +162,13 @@
     }
     if (mossHost) {
       mossHost.innerHTML = engine.buildSvg(buildVariantState('moss', false));
+    }
+    if (qrPreviewHost && typeof engine.buildStandaloneQrSvg === 'function') {
+      const includeCaption = qrCaptionToggle ? qrCaptionToggle.checked : true;
+      qrPreviewHost.innerHTML = engine.buildStandaloneQrSvg(state.runFields.qrUrl, {
+        variant: state.edition === 'moss' ? 'moss' : 'paper',
+        includeCaption
+      });
     }
 
     if (paperStage) paperStage.hidden = state.edition === 'moss';
@@ -322,6 +333,51 @@
 
   studio.querySelectorAll('[data-download-jpg]').forEach(btn => {
     btn.addEventListener('click', () => exportRaster(btn.getAttribute('data-download-jpg') || 'paper', 'jpg'));
+  });
+
+  if (qrCaptionToggle) {
+    qrCaptionToggle.addEventListener('change', () => {
+      syncUi();
+      announce(qrCaptionToggle.checked ? 'Standalone QR includes OPAAR caption.' : 'Standalone QR set to matrix only.');
+    });
+  }
+
+  studio.querySelectorAll('[data-download-qr-svg]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (typeof engine.buildStandaloneQrSvg !== 'function') return;
+      const includeCaption = qrCaptionToggle ? qrCaptionToggle.checked : true;
+      const svgMarkup = engine.buildStandaloneQrSvg(state.runFields.qrUrl, { includeCaption });
+      const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+      const filename = 'opaar-nabat-qr-code.svg';
+      triggerBlobDownload(blob, filename);
+      announce(`Downloaded Standalone QR SVG (${filename}).`);
+    });
+  });
+
+  studio.querySelectorAll('[data-download-qr-png]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if (typeof engine.renderStandaloneQrCanvas !== 'function') return;
+      const includeCaption = qrCaptionToggle ? qrCaptionToggle.checked : true;
+      const canvas = document.createElement('canvas');
+      announce('Rendering 1200 px standalone QR PNG...');
+      try {
+        const info = await engine.renderStandaloneQrCanvas(canvas, state.runFields.qrUrl, {
+          sizePx: 1200,
+          includeCaption
+        });
+        canvas.toBlob(blob => {
+          if (!blob) {
+            announce('Could not encode standalone QR PNG in this browser.');
+            return;
+          }
+          const filename = 'opaar-nabat-qr-code.png';
+          triggerBlobDownload(blob, filename);
+          announce(`Downloaded Standalone QR PNG (${info.width} × ${info.height} px) — ${filename}.`);
+        }, 'image/png');
+      } catch {
+        announce('QR PNG export failed; try Standalone QR SVG download.');
+      }
+    });
   });
 
   const leafletFilterButtons = [...studio.querySelectorAll('[data-leaflet-filter]')];

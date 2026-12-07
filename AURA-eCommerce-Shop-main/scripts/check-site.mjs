@@ -225,22 +225,34 @@ if (languages.size > 1) {
 /* ── 5. The sitemap describes routes that exist, once each ───────────────── */
 
 let sitemapRoutes = [];
+const normalizeSitemapPath = loc => {
+  if (/^https?:\/\//i.test(loc)) {
+    try {
+      return new URL(loc).pathname;
+    } catch {
+      return loc;
+    }
+  }
+  return loc;
+};
 try {
   const sitemap = readFileSync(join(distDir, 'sitemap.xml'), 'utf8');
   sitemapRoutes = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match => match[1]);
   if (!sitemapRoutes.length) problem('dist/sitemap.xml contains no <loc> entries');
   const seen = new Set();
   for (const loc of sitemapRoutes) {
-    if (seen.has(loc)) problem(`dist/sitemap.xml lists ${loc} more than once`);
-    seen.add(loc);
-    const target = targetFor(loc);
+    const routePath = normalizeSitemapPath(loc);
+    if (seen.has(routePath)) problem(`dist/sitemap.xml lists ${loc} more than once`);
+    seen.add(routePath);
+    const target = targetFor(routePath);
     if (target === null || !distFiles.has(target)) problem(`dist/sitemap.xml lists ${loc}, which no page serves`);
   }
 } catch {
   problem('dist/sitemap.xml is missing');
 }
 
-const unlisted = generatedRoutes.filter(route => !sitemapRoutes.includes(route));
+const normalizedSitemapSet = new Set(sitemapRoutes.map(normalizeSitemapPath));
+const unlisted = generatedRoutes.filter(route => !normalizedSitemapSet.has(route));
 for (const route of unlisted) notes.push(`${route} is a page but is not in the sitemap`);
 
 /* ── 6. No catch-all rewrite may swallow a missing page ──────────────────── */

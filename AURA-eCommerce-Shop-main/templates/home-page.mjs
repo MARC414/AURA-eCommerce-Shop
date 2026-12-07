@@ -30,11 +30,11 @@ const ROOM_IMAGES = {
   'quiet-living': { slug: 'quiet-living', src: '/assets/products/studio-quiet-living-800.jpg', avif: '/assets/products/studio-quiet-living-800.avif', webp: '/assets/products/studio-quiet-living-800.webp', alt: 'Linen cloth and stoneware dish' }
 };
 
-const SHELF_SLUGS = ['turmeric-cleansing-soap', 'ashwagandha-with-black-pepper', 'turmeric-cleansing-pads'];
+const SHELF_SLUGS = ['nabat', 'turmeric-cleansing-soap', 'ashwagandha-with-black-pepper', 'turmeric-cleansing-pads'];
 
 function shelfPieces(products) {
   const chosen = SHELF_SLUGS.map(slug => products.find(product => product.slug === slug)).filter(Boolean);
-  return chosen.length === SHELF_SLUGS.length ? chosen : products.slice(0, 3);
+  return chosen.length === SHELF_SLUGS.length ? chosen : products.slice(0, 4);
 }
 
 function hero() {
@@ -69,6 +69,27 @@ function hero() {
     </section>`;
 }
 
+function featureMediaMarkup(product, index) {
+  const realPhotos = (product.images || []).filter(img => !img.isEmptyMount && !img.isPlaceholder && img.src && !img.src.endsWith('.svg'));
+  const chosen = realPhotos.find(img => img.surface === 'moss') || realPhotos[0];
+  if (!chosen) return specimenPlateMarkup(product, index);
+
+  const srcJpg = chosen.src800Jpg || chosen.src;
+  const srcAvif = chosen.src800Avif || chosen.srcAvif;
+  const srcWebp = chosen.src800Webp || chosen.srcWebp;
+  const w = chosen.src800Jpg ? 800 : (Number(chosen.width) || 1200);
+  const h = chosen.src800Jpg ? 800 : (Number(chosen.height) || 1200);
+
+  if (srcAvif || srcWebp) {
+    return `<picture>
+              ${srcAvif ? `<source type="image/avif" srcset="${escapeHtml(srcAvif)}">` : ''}
+              ${srcWebp ? `<source type="image/webp" srcset="${escapeHtml(srcWebp)}">` : ''}
+              <img class="feature-card__photo" src="${escapeHtml(srcJpg)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">
+            </picture>`;
+  }
+  return `<img class="feature-card__photo" src="${escapeHtml(srcJpg)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+}
+
 function featureCard(product, index) {
   const affiliate = product.model === 'affiliate';
   const path = `/${affiliate ? 'discover' : 'shop'}/${product.slug}/`;
@@ -77,11 +98,13 @@ function featureCard(product, index) {
   const category = escapeHtml(product.category);
   const cardLine = product.cardLine || product.tagline || '';
   const format = product.format || '';
+  const realPhotos = (product.images || []).filter(img => !img.isEmptyMount && !img.isPlaceholder && img.src && !img.src.endsWith('.svg'));
+  const mossMatch = realPhotos.some(img => img.surface === 'moss');
 
   return `
         <article class="feature-card">
-          <a class="feature-card__mount" href="${escapeHtml(path)}" aria-hidden="true" tabindex="-1">
-            ${specimenPlateMarkup(product, index)}
+          <a class="feature-card__mount" href="${escapeHtml(path)}"${mossMatch ? ' data-surface="moss"' : ''} aria-hidden="true" tabindex="-1">
+            ${featureMediaMarkup(product, index)}
           </a>
           <div class="feature-card__copy">
             <span class="eyebrow">${collection ? `<a href="/shop/${escapeHtml(collection.slug)}/">${category}</a>` : category}</span>
@@ -100,7 +123,7 @@ function featureCard(product, index) {
 
 function featured(products) {
   const pieces = shelfPieces(products);
-  const note = `${pieces.length} pressed-specimen mounts from ${products.length} listed pieces. Confirmed pricing settles on written invoice.`;
+  const note = `${pieces.length} featured folios from ${products.length} listed pieces. Confirmed pricing settles on written invoice.`;
   return `
     <section id="featured" class="home-section home-featured" aria-labelledby="featured-heading">
       <div class="home-shell">

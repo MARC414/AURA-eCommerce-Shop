@@ -42,7 +42,7 @@ function renderBottleFitDiagram() {
       <div class="nabat-fit-panel__metrics">
         <span class="nabat-studio__kicker">3-Panel Full-Wrap &amp; Glue Seam Architecture</span>
         <h3>3.00" Tall × 6.25" Wide Wrap (Three 2.00" Panels + 0.25" Glue Area)</h3>
-        <p>Engineered to wrap your 15 mL bottle cleanly without crowded type: the <strong>6.00 in (152.4 mm)</strong> live spread divides evenly into three <strong>2.00 in (50.8 mm)</strong> sections—<em>Left Dual-Language Botanical Formula + Chittagong Unani Research Center</em>, <em>Center OPAAR &amp; NABAT Hero</em>, and <em>Right Care, Dates, MRP &amp; Barcode</em>—plus the dedicated rightmost <strong>0.25 in (6.4 mm)</strong> glue overlap margin.</p>
+        <p>Engineered to wrap your 15 mL bottle cleanly without crowded type: the <strong>6.00 in (152.4 mm)</strong> live spread divides evenly into three <strong>2.00 in (50.8 mm)</strong> sections—<em>Left Dual-Language Botanical Formula + Chittagong Unani Research Center</em>, <em>Center OPAAR &amp; NABAT Hero</em>, and <em>Right Care, Dates, MRP &amp; Scannable QR Code</em>—plus the dedicated rightmost <strong>0.25 in (6.4 mm)</strong> glue overlap margin.</p>
         <dl class="nabat-fit-stats">
           <div><dt>Trim Size</dt><dd class="nabat-num" data-readout-trim>6.25" × 3.00" (158.8 × 76.2 mm)</dd></div>
           <div><dt>3 Live Panels</dt><dd class="nabat-num" data-readout-panel>3 × ${spec.panelWidthIn.toFixed(2)}" (${spec.panelWidthMm} mm)</dd></div>
@@ -99,6 +99,27 @@ function renderDielineCard(variant) {
         <div class="nabat-svg-host" data-dieline-svg-host="${escapeHtml(variant)}">${defaultSvg}</div>
       </div>
     </section>`;
+}
+
+function renderStandaloneQrPanel() {
+  const defaultQrUrl = packaging.product.runDefaults.qrUrl || 'https://opaar.shop/shop/nabat/';
+  const defaultQrSvg = dielineEngine.buildStandaloneQrSvg(defaultQrUrl, { includeCaption: true });
+  return `
+    <div class="nabat-qr-panel" role="region" aria-label="Standalone print-ready QR code exporter">
+      <div class="nabat-qr-panel__preview" data-qr-preview-host>${defaultQrSvg}</div>
+      <div class="nabat-qr-panel__body">
+        <span class="nabat-studio__kicker">Separate Print-Ready QR Asset · ISO/IEC 18004 Vector</span>
+        <h3>Standalone NABAT QR Code (Vector SVG &amp; Print PNG)</h3>
+        <p>Encodes <strong>${escapeHtml(defaultQrUrl)}</strong> directly with 15% error correction and a full 4-module quiet zone so any smartphone camera opens the live NABAT folio on <strong>opaar.shop</strong>. Matches the exact QR embedded on Panel 3 of your bottle label and can be exported separately for outer boxes, inserts, or swing tags.</p>
+        <div class="nabat-qr-panel__controls">
+          <label class="nabat-qr-panel__check"><input type="checkbox" data-qr-caption-toggle checked> Include <em>OPAAR · NABAT 15 mL</em> footer caption</label>
+          <div class="nabat-export-actions">
+            <button type="button" class="nabat-action-btn nabat-action-btn--primary" data-download-qr-svg>Download QR (Vector SVG)</button>
+            <button type="button" class="nabat-action-btn" data-download-qr-png>Download QR (1200 px PNG)</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
 }
 
 export function renderNabatPackagingPage() {
@@ -190,7 +211,7 @@ export function renderNabatPackagingPage() {
         <div>
           <span class="nabat-studio__kicker">OPAAR Packaging Studio · opaar.shop · Warm Ivory Flagship</span>
           <h1>NABAT <span class="nabat-arabic-inline" lang="ar" dir="rtl">${escapeHtml(packaging.product.arabicName)}</span> — 3" × 6.25" 3-Panel Botanical Label Studio</h1>
-          <p class="nabat-studio__lede">Full-wrap <strong>Warm Ivory (#F4F2EE)</strong> apothecary dieline framed with soft faded olive-gold corner herbs, exclusively bearing the <strong>OPAAR Antique Gold (#C5AD70) Seed &amp; Orbit emblem</strong>. Structured across <strong>three 2.00" panels + a 0.25" glue seam</strong> with dual-language 13-botanical formula, <strong>Chittagong Unani Research Center</strong> association, Mfg/Exp/MRP, and scannable EAN-13 barcode.</p>
+          <p class="nabat-studio__lede">Full-wrap <strong>Warm Ivory (#F4F2EE)</strong> apothecary dieline framed with soft faded olive-gold corner herbs, exclusively bearing the <strong>OPAAR Antique Gold (#C5AD70) Seed &amp; Orbit emblem</strong>. Structured across <strong>three 2.00" panels + a 0.25" glue seam</strong> with dual-language 13-botanical formula, <strong>Chittagong Unani Research Center</strong> association, Mfg/Exp/MRP, and a scannable QR code to <strong>opaar.shop/shop/nabat/</strong>.</p>
         </div>
         <dl class="nabat-studio__specs">
           <div><dt>Trim Geometry</dt><dd>6.25" × 3.00" (158.8 × 76.2 mm)</dd></div>
@@ -237,7 +258,7 @@ export function renderNabatPackagingPage() {
           <div>
             <span class="nabat-studio__kicker">01 · True 1:1 Vector &amp; 600 DPI Print Studio</span>
             <h2 id="nabat-dielines-heading">3-Panel Full-Wrap Bottle Label — Live Dieline &amp; Print Exporter</h2>
-            <p>Adjust dimensions, batch/Mfg/Exp dates, MRP, research credit, glance highlight, or EAN-13 barcode digits below; both the vector SVG and 600 DPI PNG/JPEG downloads update identically.</p>
+            <p>Adjust dimensions, batch/Mfg/Exp dates, MRP, research credit, glance highlight, or QR destination URL below; the Panel 3 label QR, vector SVG, 600 DPI PNG/JPEG, and standalone QR files all update identically.</p>
           </div>
         </div>
 
@@ -292,8 +313,8 @@ export function renderNabatPackagingPage() {
             <input type="text" maxlength="32" value="${escapeHtml(packaging.product.runDefaults.originLine)}" data-run-field="originLine">
           </label>
           <label>
-            <span>EAN-13 Barcode Digits</span>
-            <input type="text" maxlength="13" inputmode="numeric" value="${escapeHtml(packaging.product.runDefaults.barcodeDigits)}" data-run-field="barcodeDigits">
+            <span>QR Destination URL</span>
+            <input type="url" maxlength="120" value="${escapeHtml(packaging.product.runDefaults.qrUrl)}" data-run-field="qrUrl">
           </label>
         </div>
 
@@ -305,6 +326,8 @@ export function renderNabatPackagingPage() {
           ${renderDielineCard('paper')}
           ${renderDielineCard('moss')}
         </div>
+
+        ${renderStandaloneQrPanel()}
       </section>
 
       <section class="nabat-section" aria-labelledby="nabat-mockups-heading">
@@ -312,7 +335,7 @@ export function renderNabatPackagingPage() {
           <div>
             <span class="nabat-studio__kicker">02 · Live 360° Bottle Mockup</span>
             <h2 id="nabat-mockups-heading">15 mL Amber Glass Dropper Bottle — Warm Ivory Flagship &amp; Companion Wrap</h2>
-            <p>Your exact <strong>3-panel Warm Ivory NABAT label</strong> wrapped live onto studio amber bottle photography. Drag horizontally or select angle presets to inspect Center Hero (0°), Right Care/Dates/Barcode (115°), the Back 0.25" Glue Seam (180°), and Left 13-Herb Formula &amp; Chittagong Unani Research Center attribution (245°).</p>
+            <p>Your exact <strong>3-panel Warm Ivory NABAT label</strong> wrapped live onto studio amber bottle photography. Drag horizontally or select angle presets to inspect Center Hero (0°), Right Care/Dates/QR Code (115°), the Back 0.25" Glue Seam (180°), and Left 13-Herb Formula &amp; Chittagong Unani Research Center attribution (245°).</p>
           </div>
         </div>
 
@@ -321,7 +344,7 @@ export function renderNabatPackagingPage() {
             <span class="nabat-toolbar__label">Bottle Angle</span>
             <div class="nabat-segmented">
               <button type="button" class="nabat-seg-btn" data-rotate-preset="0" aria-pressed="true">Center Hero (0°)</button>
-              <button type="button" class="nabat-seg-btn" data-rotate-preset="115" aria-pressed="false">Right · Dates &amp; Barcode (115°)</button>
+              <button type="button" class="nabat-seg-btn" data-rotate-preset="115" aria-pressed="false">Right · Dates &amp; QR Code (115°)</button>
               <button type="button" class="nabat-seg-btn" data-rotate-preset="180" aria-pressed="false">Glue Seam (180°)</button>
               <button type="button" class="nabat-seg-btn" data-rotate-preset="245" aria-pressed="false">Left · 13 Herbs &amp; Unani (245°)</button>
             </div>

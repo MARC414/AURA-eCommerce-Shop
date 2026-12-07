@@ -555,6 +555,213 @@
     }
   },
   {
+    "id": "opaar-nabat-15ml",
+    "slug": "nabat",
+    "model": "dropshipping",
+    "purchaseOwner": "preview",
+    "listingStatus": "published",
+    "complianceId": "cmp-nabat-oil",
+    "lastUpdated": "2026-12-07",
+    "name": "NABAT",
+    "category": "Herbal Botanicals",
+    "tagline": "Handmade thirteen-herb botanical oil (نبات).",
+    "cardLine": "13-herb Unani botanical oil blend steeped in small batches.",
+    "format": "15 mL · Amber glass dropper",
+    "dispatchNote": "House preview · Label MRP ৳220 · Checkout paused",
+    "description": "A 15 mL handmade botanical oil steeped in small batches from thirteen listed spices, seeds, and leaf botanicals, formulated in association with Chittagong Unani Research Center. Stamped at retail MRP ৳220 for Bangladesh domestic launch, with online ordering paused while batch laboratory checks and statutory registrations are finalised.",
+    "longDescription": [
+      "NABAT (نبات) is OPAAR's house 15 mL Unani botanical oil, presented with full percentage disclosure across every botanical in both Bengali and English: Clove Oil (15%), Black Pepper (15%), Cardamom (10%), Cinnamon (10%), Neem (10%), Vasaka (8%), Holy Basil Leaves (6%), Flaxseed (6%), Olive (5%), Pomegranate (5%), Mint Leaves (5%), Black Seed (3%), and Ginger (2%).",
+      "Bottled in UV-protective amber glass with a precision pipette and a scannable label QR code linking directly to this page (/shop/nabat/), NABAT is offered in both Warm Ivory Cotton and Green Moss Nocturne wrap-around label editions stamped at fixed retail MRP ৳220 for domestic BDT launch, with zero synthetic fragrance, artificial dyes, or paraffin fillers.",
+      "Every medical or disease-relief phrase is omitted here under OPAAR's evidence policy. Batch laboratory testing (heavy metals, microbial safety, oil stability), regulatory registration, and enclosed leaflet safety audit remain tracked openly in the verification ledger below before live bag orders open."
+    ],
+    "careGuide": "Keep tightly capped away from heat and direct sunlight below 25°C. Read the enclosed bilingual leaflet carefully and perform a small patch test prior to topical skin application.",
+    "sourceName": "OPAAR House",
+    "sourceProductId": "OPAAR-NB-01",
+    "sourceSku": "OPAAR-NB-01A",
+    "sourceUrl": "https://opaar.shop/about/sourcing/",
+    "sourceTitle": "OPAAR NABAT 15 mL Botanical Oil — Chittagong Unani Research Center Formulation",
+    "sourceTitleStatus": "House formulation record linked with OPAAR packaging specification (Batch NB-01). No disease-treatment or medical claim is published.",
+    "images": [
+      {
+        "src": "/assets/products/nabat-botanical-oil.jpg",
+        "srcAvif": "/assets/products/nabat-botanical-oil.avif",
+        "srcWebp": "/assets/products/nabat-botanical-oil.webp",
+        "src800Avif": "/assets/products/nabat-botanical-oil-800.avif",
+        "src800Webp": "/assets/products/nabat-botanical-oil-800.webp",
+        "src800Jpg": "/assets/products/nabat-botanical-oil-800.jpg",
+        "width": 1200,
+        "height": 1200,
+        "surface": "paper",
+        "alt": "OPAAR NABAT 15 mL amber glass dropper bottle wrapped in its Warm Ivory 3-panel botanical label",
+        "caption": "Warm Ivory flagship edition of the 15 mL OPAAR NABAT bottle with antique gold seed emblem and Herbarium Olive band."
+      },
+      {
+        "src": "/assets/products/nabat-botanical-oil-moss.jpg",
+        "srcAvif": "/assets/products/nabat-botanical-oil-moss.avif",
+        "srcWebp": "/assets/products/nabat-botanical-oil-moss.webp",
+        "src800Avif": "/assets/products/nabat-botanical-oil-moss-800.avif",
+        "src800Webp": "/assets/products/nabat-botanical-oil-moss-800.webp",
+        "src800Jpg": "/assets/products/nabat-botanical-oil-moss-800.jpg",
+        "width": 1200,
+        "height": 1200,
+        "surface": "moss",
+        "blend": "none",
+        "alt": "OPAAR NABAT 15 mL amber glass dropper bottle wrapped in its Green Moss Nocturne 3-panel botanical label beside whole cardamom pods and cloves",
+        "caption": "Green Moss Nocturne edition of the 15 mL OPAAR NABAT bottle with antique gold crest and pure white serif typography."
+      },
+      {
+        "src": "/assets/products/nabat-botanical-oil-moss-qr.jpg",
+        "srcAvif": "/assets/products/nabat-botanical-oil-moss-qr.avif",
+        "srcWebp": "/assets/products/nabat-botanical-oil-moss-qr.webp",
+        "src800Avif": "/assets/products/nabat-botanical-oil-moss-qr-800.avif",
+        "src800Webp": "/assets/products/nabat-botanical-oil-moss-qr-800.webp",
+        "src800Jpg": "/assets/products/nabat-botanical-oil-moss-qr-800.jpg",
+        "width": 1200,
+        "height": 1200,
+        "surface": "moss",
+        "blend": "none",
+        "alt": "Right panel of the Green Moss 15 mL OPAAR NABAT bottle showing directions, Batch NB-01 coding, stamped MRP ৳220 box, and scannable QR code",
+        "caption": "Right label panel showing directions, Batch NB-01 manufacture/expiry coding, stamped MRP ৳220, and direct QR link to opaar.shop/shop/nabat/."
+      }
+    ],
+    "price": null,
+    "samplePricing": false,
+    "currency": "BDT",
+    "variants": [
+      {
+        "label": "15 mL bottle · Warm Ivory label",
+        "sku": "OPAAR-NB-01A",
+        "price": null
+      },
+      {
+        "label": "15 mL bottle · Green Moss label",
+        "sku": "OPAAR-NB-01B",
+        "price": null
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Net volume",
+        "value": "15 mL / 0.50 fl oz (amber glass dropper bottle)"
+      },
+      {
+        "label": "Label editions",
+        "value": "Warm Ivory Cotton (NB-01A) & Green Moss Nocturne (NB-01B)"
+      },
+      {
+        "label": "Research association",
+        "value": "Chittagong Unani Research Center"
+      },
+      {
+        "label": "Cardamom · এলাচ",
+        "value": "10% (১০%)"
+      },
+      {
+        "label": "Clove Oil · লবঙ্গ তেল",
+        "value": "15% (১৫%)"
+      },
+      {
+        "label": "Cinnamon · দারচিনি",
+        "value": "10% (১০%)"
+      },
+      {
+        "label": "Olive · জাইতুন",
+        "value": "5% (৫%)"
+      },
+      {
+        "label": "Neem · নিম",
+        "value": "10% (১০%)"
+      },
+      {
+        "label": "Ginger · আদা",
+        "value": "2% (২%)"
+      },
+      {
+        "label": "Pomegranate · ডালিম",
+        "value": "5% (৫%)"
+      },
+      {
+        "label": "Black Seed · কালোজিরা",
+        "value": "3% (৩%)"
+      },
+      {
+        "label": "Mint Leaves · পুদিনা পাতা",
+        "value": "5% (৫%)"
+      },
+      {
+        "label": "Vasaka · বাসক",
+        "value": "8% (৮%)"
+      },
+      {
+        "label": "Holy Basil Leaves · তুলসি পাতা",
+        "value": "6% (৬%)"
+      },
+      {
+        "label": "Flaxseed · তিশি",
+        "value": "6% (৬%)"
+      },
+      {
+        "label": "Black Pepper · গোল মরিচ",
+        "value": "15% (১৫%) · Total 100%"
+      },
+      {
+        "label": "Formulation status",
+        "value": "Unfiltered whole-botanical oil blend; no synthetic fragrance or dyes"
+      },
+      {
+        "label": "Retail price & ordering",
+        "value": "Stamped label MRP ৳220 (BDT domestic launch · online bag paused pending lab & compliance verification)"
+      }
+    ],
+    "deliveryNote": "Online bag orders for NABAT are paused while batch laboratory testing and Bangladesh statutory compliance complete. Inquiries submitted through Contact or WhatsApp are answered in writing.",
+    "returnsNote": "Once retail sales open, sealed bottles follow OPAAR's published hygiene and returns policy.",
+    "usageNote": "Read the enclosed bilingual leaflet carefully before use and patch-test before skin application. OPAAR publishes no disease-treatment or cure claims on this page.",
+    "dataNote": "House product folio maintained by OPAAR with percentage composition and stamped label MRP ৳220 confirmed; third-party lab COA and statutory approvals remain tracked under verification.",
+    "crossLinks": [
+      {
+        "label": "Herbal Botanicals room",
+        "href": "/shop/herbal-botanicals/"
+      },
+      {
+        "label": "Ashwagandha with Black Pepper",
+        "href": "/shop/ashwagandha-with-black-pepper/"
+      },
+      {
+        "label": "Clove & eugenol notes",
+        "href": "/journal/plants-and-practice/clove-complete-guide/"
+      },
+      {
+        "label": "Compliance & FAQ",
+        "href": "/help/#compliance-faq"
+      }
+    ],
+    "faq": [
+      {
+        "question": "What does the QR code on the NABAT bottle open?",
+        "answer": "Scanning the label QR code on either the Warm Ivory or Green Moss bottle opens this official product folio at opaar.shop/shop/nabat/ with full Bengali and English ingredients, handling guidance, and verification records."
+      },
+      {
+        "question": "Why is Add to Bag currently paused at MRP ৳220?",
+        "answer": "Although retail MRP ৳220 is fixed and stamped on bottle packaging for domestic Bangladesh launch, live checkout remains paused until batch laboratory analysis, leaflet claim review, and statutory registrations finish."
+      },
+      {
+        "question": "Does OPAAR publish disease-treatment or cure claims for this oil?",
+        "answer": "No. While formulated in association with Chittagong Unani Research Center, this public folio reports ingredient ratios and handling precautions factually without disease-prevention or curative promises."
+      }
+    ],
+    "seo": {
+      "title": "NABAT Botanical Oil (15 mL) · 13-Herb Blend",
+      "description": "OPAAR NABAT (نبات) 15 mL handmade oil blending thirteen herbs in association with Chittagong Unani Research Center. Full formula, specs & BDT inquiry.",
+      "keywords": [
+        "NABAT botanical oil",
+        "OPAAR NABAT",
+        "Unani botanical oil",
+        "13 herb oil Bangladesh"
+      ],
+      "note": "Descriptive terms only. Excludes any therapeutic, disease-cure, or unverified certification wording."
+    }
+  },
+  {
     "id": "opar-sample-herbal-botanicals",
     "slug": "sample-botanical-infusion-jar",
     "model": "dropshipping",

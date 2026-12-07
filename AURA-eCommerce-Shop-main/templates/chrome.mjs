@@ -35,7 +35,8 @@ export function medallionPictureMarkup(variant = 'paper', { className = '', alt 
  * Launch switch: generated pages are noindex until a real domain and absolute
  * canonical URLs exist. This is technical, not editorial. Flip it at go-live.
  */
-const INDEXABLE = false;
+const INDEXABLE = (process.env.SITE_INDEXABLE === 'true' || process.argv.includes('--live'))
+  && Boolean(process.env.SITE_URL || process.env.APP_URL);
 
 export function escapeHtml(value = '') {
   return String(value).replace(/[&<>"']/g, character => ({

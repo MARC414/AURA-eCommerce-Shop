@@ -34,10 +34,11 @@
       "batchNo": "Batch: NB-01",
       "mfgDate": "Mfg: 11/2026",
       "expDate": "Exp: 11/2028",
-      "mrpBdt": "MRP ৳ ____",
+      "mrpBdt": "MRP ৳220",
       "researchCenter": "Chittagong Unani Research Center",
       "originLine": "OPAAR · Dhaka · opaar.shop",
       "glanceLine": "13 BOTANICALS · HAND-BLENDED · UNANI CRAFT",
+      "qrUrl": "https://opaar.shop/shop/nabat/",
       "barcodeDigits": "8906001015012"
     }
   },
@@ -124,10 +125,10 @@
       "leafletSizePt": "12 pt paired beside NABAT cover mark"
     },
     {
-      "role": "Glance Bar, Care Copy, Dates, MRP & Barcode",
+      "role": "Glance Bar, Care Copy, Dates, MRP & QR URL",
       "font": "Manrope",
       "weight": "500 Medium / 700 Bold",
-      "labelSizePt": "5.2 pt – 7 pt (tabular-nums for percentages, dates, MRP & EAN-13)",
+      "labelSizePt": "5.2 pt – 7 pt (tabular-nums for percentages, dates & MRP)",
       "leafletSizePt": "8.5 pt body / 7.5 pt captions & safety notes"
     },
     {
@@ -235,7 +236,7 @@
     {
       "id": "print-dieline",
       "title": "Print Shop & 3-Panel BOPP Die-Line Brief (6.25\" × 3.00\")",
-      "text": "Create a 3-panel full-wrap apothecary bottle label at 6.25 in × 3.00 in (158.8 mm × 76.2 mm) trim size (+2 mm full bleed all around; 1.5 mm rounded corners) with the rightmost 0.25 in (6.4 mm) reserved strictly as a Glue Overlap Margin. Divide the 6.00 in (152.4 mm) live face cleanly into three 2.00 in (50.8 mm) panels: Left Panel holds the dual-language (Bengali + English) 13-herb botanical ledger totaling 100% plus 'In association with Chittagong Unani Research Center'; Center Hero Panel showcases ONLY the exclusive OPAAR Antique Gold Seed-and-Orbit symbol above tight Cormorant Garamond 'OPAAR', 'HANDMADE BOTANICAL OIL', 'NABAT', Arabic 'نبات', a crisp Herbarium Olive instant-glance ribbon ('13 BOTANICALS · HAND-BLENDED · UNANI CRAFT'), tagline, and '15 mL · 0.50 fl oz'; Right Panel holds usage & storage directions, 3 minimal hairline botanical craft notes (no circular seals), Batch No., Mfg Date, Exp Date, MRP ৳, 'OPAAR · Dhaka · opaar.shop', and a crisp scannable EAN-13 barcode. Flagship Palette: Warm Ivory (#F4F2EE) stock, Deep Moss (#2F332B) typography, Herbarium Olive (#55632A) highlights & corner botanical sprigs faded softly into outer margins clear of all copy, and Antique Gold (#C5AD70) exclusively for OPAAR emblem & Arabic script."
+      "text": "Create a 3-panel full-wrap apothecary bottle label at 6.25 in × 3.00 in (158.8 mm × 76.2 mm) trim size (+2 mm full bleed all around; 1.5 mm rounded corners) with the rightmost 0.25 in (6.4 mm) reserved strictly as a Glue Overlap Margin. Divide the 6.00 in (152.4 mm) live face cleanly into three 2.00 in (50.8 mm) panels: Left Panel holds the dual-language (Bengali + English) 13-herb botanical ledger totaling 100% plus 'In association with Chittagong Unani Research Center'; Center Hero Panel showcases ONLY the exclusive OPAAR Antique Gold Seed-and-Orbit symbol above tight Cormorant Garamond 'OPAAR', 'HANDMADE BOTANICAL OIL', 'NABAT', Arabic 'نبات', a crisp Herbarium Olive instant-glance ribbon ('13 BOTANICALS · HAND-BLENDED · UNANI CRAFT'), tagline, and '15 mL · 0.50 fl oz'; Right Panel holds usage & storage directions, 3 minimal hairline botanical craft notes (no circular seals), Batch No., Mfg Date, Exp Date, MRP ৳220, 'OPAAR · Dhaka · opaar.shop', and a crisp scannable QR code pointing straight to https://opaar.shop/shop/nabat/. Flagship Palette: Warm Ivory (#F4F2EE) stock, Deep Moss (#2F332B) typography, Herbarium Olive (#55632A) highlights & corner botanical sprigs faded softly into outer margins clear of all copy, and Antique Gold (#C5AD70) exclusively for OPAAR emblem & Arabic script."
     },
     {
       "id": "leaflet-brief",
@@ -245,7 +246,7 @@
     {
       "id": "ai-mockup",
       "title": "Product Photography / 3D Packaging Render Prompt",
-      "text": "Minimalist luxury apothecary studio photograph of a slender 15 mL dark amber glass dropper bottle with a matte black dropper pipette and a textured Warm Ivory cotton-matte (#F4F2EE) wrap label featuring soft faded olive-gold herb sprigs in the outer corners, exclusive Antique Gold (#C5AD70) OPAAR seed-and-orbit symbol, Deep Moss (#2F332B) Cormorant Garamond lettering 'OPAAR · NABAT', Arabic script نبات in gold, an olive highlight band, dual-language Bengali/English botanical list, Unani Research attribution, dates, MRP, and crisp retail barcode. Positioned upright on warm limestone beside whole dried cloves and green cardamom pods, soft diffused window light, shallow depth of field."
+      "text": "Minimalist luxury apothecary studio photograph of a slender 15 mL dark amber glass dropper bottle with a matte black dropper pipette and a textured Warm Ivory cotton-matte (#F4F2EE) wrap label featuring soft faded olive-gold herb sprigs in the outer corners, exclusive Antique Gold (#C5AD70) OPAAR seed-and-orbit symbol, Deep Moss (#2F332B) Cormorant Garamond lettering 'OPAAR · NABAT', Arabic script نبات in gold, an olive highlight band, dual-language Bengali/English botanical list, Unani Research attribution, dates, MRP, and a crisp scannable QR block. Positioned upright on warm limestone beside whole dried cloves and green cardamom pods, soft diffused window light, shallow depth of field."
     }
   ]
 }

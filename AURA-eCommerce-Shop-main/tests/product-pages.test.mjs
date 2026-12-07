@@ -53,9 +53,9 @@ const clone = product => structuredClone(product);
 /** The header search is a GET form. Remove it before purchase-form assertions. */
 const withoutHeaderSearch = page => page.replace(/<form class="site-search"[\s\S]*?<\/form>/g, '');
 
-test('the catalogue contains ten listings (4 owner previews + 6 construction samples) with unique routes', () => {
-  assert.equal(products.length, 10);
-  assert.equal(products.filter(product => !product.isPlaceholder).length, 4);
+test('the catalogue contains eleven listings (5 owner previews + 6 construction samples) with unique routes', () => {
+  assert.equal(products.length, 11);
+  assert.equal(products.filter(product => !product.isPlaceholder).length, 5);
   assert.equal(products.filter(product => product.isPlaceholder).length, 6);
   assert.equal(shopProduct.sourceProductId, '1005007532901889');
   assert.equal(affiliateProduct.sourceProductId, '2114448810729783298');
@@ -222,8 +222,9 @@ test('category pages show their room pieces (including construction samples acro
   const showpieces = renderCategoryPage(collections.find(item => item.slug === 'showpieces'), products);
   const emptyShowpieces = renderCategoryPage(collections.find(item => item.slug === 'showpieces'), products.filter(p => !p.isPlaceholder));
   assert.match(herbal, /Ashwagandha with Black Pepper/);
+  assert.match(herbal, /NABAT/);
   assert.doesNotMatch(herbal, /Turmeric Cleansing Soap/);
-  assert.match(herbal, /2 pieces in this room/);
+  assert.match(herbal, /3 pieces in this room/);
   assert.match(showpieces, /Showpieces/);
   assert.match(showpieces, /1 piece in this room/);
   assert.match(emptyShowpieces, /Pieces are being selected for this room/);
@@ -825,19 +826,22 @@ test('the homepage is one static document, and its sections read in order', () =
   assert.match(homePage, /<form class="newsletter-form" data-newsletter-form data-newsletter-quiet>/);
   assert.match(homePage, /<section id="letter" class="home-section home-letter" aria-labelledby="letter-heading">/);
 
-  // Three pieces on the front shelf, not the whole catalogue: a fourth column
-  // left a hole in the row. Every card must still resolve to a listed piece.
-  assert.equal((homePage.match(/class="feature-card"/g) || []).length, 3, 'the front shelf holds three pieces');
+  // Four pieces on the front shelf starting with NABAT, matching the 4-column desktop row.
+  assert.equal((homePage.match(/class="feature-card"/g) || []).length, 4, 'the front shelf holds four pieces');
+  const shelfHrefs = [...homePage.matchAll(/class="feature-card__mount" href="([^"]+)"/g)].map(([, href]) => href);
+  assert.equal(shelfHrefs[0], '/shop/nabat/', 'NABAT leads the featured shelf first');
   const listedPaths = new Set(products.map(product => `/${product.model === 'affiliate' ? 'discover' : 'shop'}/${product.slug}/`));
-  for (const [, href] of homePage.matchAll(/class="feature-card__mount" href="([^"]+)"/g)) {
+  for (const href of shelfHrefs) {
     assert.ok(listedPaths.has(href), `${href} is not a listed piece`);
   }
 
-  // The standfirst counts the pressed-specimen mounts and the catalogue, so neither can drift.
+  // The standfirst counts the featured folios and the catalogue, so neither can drift.
   const shelf = (homePage.match(/class="feature-card"/g) || []).length;
   assert.ok(homePage.includes(
-    `${shelf} pressed-specimen mounts from ${products.length} listed pieces.`
+    `${shelf} featured folios from ${products.length} listed pieces.`
   ), 'the standfirst must agree with the shelf and the catalogue');
+  assert.match(homePage, /class="feature-card__photo" src="\/assets\/products\/nabat-botanical-oil-moss-800\.jpg"/, 'NABAT uses Green Moss bottle photography on Moss homepage');
+  assert.match(homePage, /class="feature-card__photo" src="\/assets\/products\/aliexpress-turmeric-soap-800\.jpg"/, 'Turmeric soap displays real product photography on homepage');
 
   // Each card states the piece: one factual line, one format, then the price.
   // The shop-state badge that used to sit here is gone (D-040).
@@ -1415,7 +1419,7 @@ test('Promoted Herbarium & Apothecary site serves root URLs with Trust & Clarity
 
   // Shop: pre-launch construction sample showcase banner & sample card sublabels without Plates/Ledger switcher
   assert.match(shopHub, /class="[^"]*\bv2-sample-notice\b/);
-  assert.match(shopHub, /3 owner-selected previews and 6 labelled construction samples/);
+  assert.match(shopHub, /4 owner-selected previews and 6 labelled construction samples/);
   assert.match(shopHub, /class="v2-card-state">Construction sample<\/span>/);
   assert.doesNotMatch(shopHub, /data-v2-view-toggle|data-v2-ledger/);
 
@@ -1569,9 +1573,10 @@ test('Pre-launch Compliance & FAQ section details supplier verification, INCI li
   assert.match(helpPage, /02 · INCI ingredient listings/);
   assert.match(helpPage, /03 · Safety reports &amp; lab COAs/);
   assert.match(helpPage, /class="v2-compliance-table"[^>]*aria-label="Product compliance register status"/);
-  assert.match(helpPage, /0 \/ 7[\s\S]*0 \/ 5[\s\S]*0 \/ 9[\s\S]*0 \/ 10/);
+  assert.match(helpPage, /0 \/ 7[\s\S]*0 \/ 5[\s\S]*0 \/ 9[\s\S]*0 \/ 10[\s\S]*2 \/ 5/);
   assert.match(helpPage, /href="\/shop\/aloe-vera-soap\/#compliance-section"/);
   assert.match(helpPage, /href="\/shop\/ashwagandha-with-black-pepper\/#compliance-section"/);
+  assert.match(helpPage, /href="\/shop\/nabat\/#compliance-section"/);
   assert.match(helpPage, /class="faq-list v2-compliance-faq-list"/);
   assert.match(helpPage, /How does OPAAR verify suppliers and manufacturers\?/);
   assert.match(helpPage, /How does OPAAR handle INCI ingredient listings and Supplement Facts\?/);
@@ -1930,7 +1935,7 @@ test('validateJournalEntry enforces Botanical Cluster Blueprint SEO, formatting,
   assert.throws(() => validateJournalEntry(missingQuickAnswer), /quickAnswer/);
 });
 
-test('NABAT 15 mL 3-panel Warm Ivory packaging studio sums 13 botanicals to 100%, validates 6.25" × 3.00" geometry, Unani attribution, EAN-13 barcode, and PNG/JPEG/SVG exports', async () => {
+test('NABAT 15 mL 3-panel Warm Ivory packaging studio sums 13 botanicals to 100%, validates 6.25" × 3.00" geometry, Unani attribution, QR code folio link, and live /shop/nabat/ PDP', async () => {
   await import('../public/assets/nabat-dieline-engine.js');
   const engine = globalThis.NabatDielineEngine;
 
@@ -1944,6 +1949,7 @@ test('NABAT 15 mL 3-panel Warm Ivory packaging studio sums 13 botanicals to 100%
   assert.equal(nabatData.product.dielineSpec.glueOverlapIn, 0.25);
   assert.equal(nabatData.product.dielineSpec.panelsCount, 3);
   assert.equal(nabatData.product.runDefaults.researchCenter, 'Chittagong Unani Research Center');
+  assert.equal(nabatData.product.runDefaults.qrUrl, 'https://opaar.shop/shop/nabat/');
 
   // Verify 600 DPI pixel math for 6.25" × 3.00" + 2mm bleed (158.8 × 76.2 mm trim)
   const metrics = engine.computeMetrics({ widthIn: 6.25, heightIn: 3.0, dpi: 600, includeBleed: true });
@@ -1953,9 +1959,15 @@ test('NABAT 15 mL 3-panel Warm Ivory packaging studio sums 13 botanicals to 100%
   assert.equal(metrics.pxW, 3846);
   assert.equal(metrics.pxH, 1894);
 
-  const ean = engine.encodeEan13('8906001015012');
-  assert.equal(ean.digits.length, 13);
-  assert.equal(ean.pattern.length, 95);
+  const qrMatrix = engine.encodeQr('https://opaar.shop/shop/nabat/');
+  assert.equal(qrMatrix.version, 3);
+  assert.equal(qrMatrix.size, 29);
+  assert.equal(qrMatrix.text, 'https://opaar.shop/shop/nabat/');
+
+  const standaloneQrSvg = engine.buildStandaloneQrSvg('https://opaar.shop/shop/nabat/', { includeCaption: true });
+  assert.match(standaloneQrSvg, /width="60mm"/);
+  assert.match(standaloneQrSvg, /OPAAR · NABAT 15 mL/);
+  assert.match(standaloneQrSvg, /opaar\.shop\/shop\/nabat/);
 
   const paperWrapSvg = engine.buildSvg({
     variant: 'paper',
@@ -1972,16 +1984,45 @@ test('NABAT 15 mL 3-panel Warm Ivory packaging studio sums 13 botanicals to 100%
   assert.match(paperWrapSvg, /Chittagong Unani Research Center/);
   assert.match(paperWrapSvg, /13 BOTANICALS/);
   assert.match(paperWrapSvg, /HANDMADE BOTANICAL OIL/);
+  assert.match(paperWrapSvg, /SCAN FOR PRODUCT FOLIO/);
+  assert.match(paperWrapSvg, /opaar\.shop\/shop\/nabat/);
   assert.match(paperWrapSvg, /লবঙ্গ তেল/);
   assert.match(paperWrapSvg, /Clove Oil/);
   assert.match(paperWrapSvg, /গোল মরিচ/);
   assert.match(paperWrapSvg, /Black Pepper/);
-  assert.doesNotMatch(paperWrapSvg, /Naturally Derived/i, 'No third-party seals allowed alongside OPAAR');
+  assert.match(paperWrapSvg, /MRP ৳220/);
+  assert.doesNotMatch(paperWrapSvg, /8906001015012|Naturally Derived/i, 'Panel 3 replaces EAN-13 with QR and excludes third-party seals');
 
   assert.ok(engine.BOTTLE_CALIBRATION?.moss && engine.BOTTLE_CALIBRATION?.paper, 'Bottle calibration profiles exist');
   assert.ok(engine.BOTTLE_CALIBRATION.moss.bodyX1 > engine.BOTTLE_CALIBRATION.moss.bodyX0);
   assert.ok(engine.BOTTLE_CALIBRATION.paper.bodyBottomY > engine.BOTTLE_CALIBRATION.paper.bodyTopY);
   assert.equal(typeof engine.renderBottleMockup, 'function');
+
+  // Verify live NABAT PDP at /shop/nabat/
+  const nabatProduct = products.find(p => p.slug === 'nabat');
+  assert.ok(nabatProduct, 'NABAT product entry exists in pilot-products.json');
+  assert.equal(productPath(nabatProduct), '/shop/nabat/');
+  assert.equal(nabatProduct.currency, 'BDT');
+  assert.equal(nabatProduct.price, null);
+  assert.equal(nabatProduct.purchaseOwner, 'preview');
+  const nabatPdpHtml = renderDropshippingPage(nabatProduct, products);
+  assert.equal((nabatPdpHtml.match(/<h1[\s>]/g) || []).length, 1);
+  assert.match(nabatPdpHtml, /Price on request/);
+  assert.match(nabatPdpHtml, /MRP ৳220/);
+  assert.match(nabatPdpHtml, /Ask about this piece/);
+  assert.doesNotMatch(nabatPdpHtml, /data-add-to-cart/);
+  assert.match(nabatPdpHtml, /Chittagong Unani Research Center/);
+  assert.match(nabatPdpHtml, /nabat-botanical-oil\.avif/);
+  assert.match(nabatPdpHtml, /nabat-botanical-oil-moss\.jpg/);
+  assert.match(nabatPdpHtml, /nabat-botanical-oil-moss-qr\.jpg/);
+  assert.match(nabatPdpHtml, /data-gallery-blend="none"/);
+  assert.match(nabatPdpHtml, /data-variant-sku="OPAAR-NB-01A"/);
+  assert.match(nabatPdpHtml, /data-variant-sku="OPAAR-NB-01B"/);
+  assert.match(nabatPdpHtml, /2 of 5 checks verified/);
+  const nabatPublicCopy = nabatPdpHtml.replace(/<section class="compliance-details-section[\s\S]*?<\/section>/, '');
+  assert.doesNotMatch(nabatPublicCopy, /arthritis|sinusitis|cures|smoker/i, 'Public PDP copy excludes prohibited disease-cure claims');
+  assert.ok(existsSync(new URL('../public/shop/nabat/index.html', import.meta.url)), 'Generated live /shop/nabat/ PDP exists');
+  assert.ok(existsSync(new URL('../public/.htaccess', import.meta.url)), 'Hostinger .htaccess rules exist in public/');
 
   const html = renderNabatPackagingPage();
   assert.match(html, /noindex, nofollow/);
@@ -1992,11 +2033,14 @@ test('NABAT 15 mL 3-panel Warm Ivory packaging studio sums 13 botanicals to 100%
   assert.match(html, /6\.25" × 3\.00"/);
   assert.match(html, /\/assets\/brand\/nabat\/nabat-blank-bottle-paper\.jpg/);
   assert.match(html, /\/assets\/brand\/nabat\/nabat-blank-bottle-moss\.jpg/);
+  assert.match(html, /data-qr-preview-host/);
+  assert.match(html, /data-download-qr-svg/);
+  assert.match(html, /data-download-qr-png/);
   assert.match(html, /data-width-choice="6\.25" aria-pressed="true"/);
   assert.match(html, /data-surface-choice="paper" aria-pressed="true"/);
   assert.match(html, /data-bottle-mockup="paper"/);
   assert.match(html, /data-bottle-mockup="moss"/);
-  assert.match(html, /data-rotate-preset="180"/);
+  assert.match(html, /data-rotate-preset="115"/);
   assert.match(html, /data-rotate-slider/);
   assert.match(html, /data-download-mockup="paper"/);
   assert.match(html, /data-download-mockup="moss"/);

@@ -137,6 +137,485 @@
     return { digits, pattern };
   }
 
+  // Pure-JS ISO/IEC 18004 QR Code Matrix Encoder (ECC Level M, Byte Mode, Versions 1–8)
+  const QR_GF_EXP = new Uint8Array(512);
+  const QR_GF_LOG = new Uint8Array(256);
+  {
+    let val = 1;
+    for (let i = 0; i < 255; i += 1) {
+      QR_GF_EXP[i] = val;
+      QR_GF_LOG[val] = i;
+      val <<= 1;
+      if (val & 0x100) val ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i += 1) {
+      QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+    }
+  }
+
+  function qrGfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]];
+  }
+
+  function qrRsDivisor(degree) {
+    let coeffs = [1];
+    for (let i = 0; i < degree; i += 1) {
+      const next = new Array(coeffs.length + 1).fill(0);
+      const factor = QR_GF_EXP[i];
+      for (let j = 0; j < coeffs.length; j += 1) {
+        next[j] ^= coeffs[j];
+        next[j + 1] ^= qrGfMul(coeffs[j], factor);
+      }
+      coeffs = next;
+    }
+    return coeffs;
+  }
+
+  function qrRsRemainder(data, ecCount) {
+    const gen = qrRsDivisor(ecCount);
+    const rem = new Uint8Array(ecCount);
+    for (let i = 0; i < data.length; i += 1) {
+      const factor = data[i] ^ rem[0];
+      rem.copyWithin(0, 1);
+      rem[ecCount - 1] = 0;
+      if (factor !== 0) {
+        for (let j = 0; j < ecCount; j += 1) {
+          rem[j] ^= qrGfMul(gen[j + 1], factor);
+        }
+      }
+    }
+    return rem;
+  }
+
+  // ECC M specs: [version, size, maxBytes, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data, alignCoords, remBits]
+  const QR_SPECS_M = [
+    [1, 21, 14, 10, 1, 16, 0, 0, [], 0],
+    [2, 25, 26, 16, 1, 28, 0, 0, [6, 18], 7],
+    [3, 29, 42, 26, 1, 44, 0, 0, [6, 22], 7],
+    [4, 33, 62, 18, 2, 32, 0, 0, [6, 26], 7],
+    [5, 37, 84, 24, 2, 43, 0, 0, [6, 30], 7],
+    [6, 41, 106, 16, 4, 27, 0, 0, [6, 34], 7],
+    [7, 45, 122, 18, 4, 31, 0, 0, [6, 22, 38], 0],
+    [8, 49, 152, 22, 2, 38, 2, 39, [6, 24, 42], 0]
+  ];
+
+  function toUtf8Bytes(text) {
+    if (typeof TextEncoder === 'function') {
+      return Array.from(new TextEncoder().encode(String(text || '')));
+    }
+    const str = unescape(encodeURIComponent(String(text || '')));
+    const out = [];
+    for (let i = 0; i < str.length; i += 1) out.push(str.charCodeAt(i));
+    return out;
+  }
+
+  function qrMaskFn(maskId, r, c) {
+    switch (maskId) {
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+      case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+      default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+    }
+  }
+
+  function qrPenaltyScore(grid, size) {
+    let score = 0;
+    // Rule 1: adjacent modules in row/col
+    for (let r = 0; r < size; r += 1) {
+      let runColor = grid[r][0];
+      let runLen = 1;
+      for (let c = 1; c < size; c += 1) {
+        if (grid[r][c] === runColor) {
+          runLen += 1;
+        } else {
+          if (runLen >= 5) score += 3 + (runLen - 5);
+          runColor = grid[r][c];
+          runLen = 1;
+        }
+      }
+      if (runLen >= 5) score += 3 + (runLen - 5);
+    }
+    for (let c = 0; c < size; c += 1) {
+      let runColor = grid[0][c];
+      let runLen = 1;
+      for (let r = 1; r < size; r += 1) {
+        if (grid[r][c] === runColor) {
+          runLen += 1;
+        } else {
+          if (runLen >= 5) score += 3 + (runLen - 5);
+          runColor = grid[r][c];
+          runLen = 1;
+        }
+      }
+      if (runLen >= 5) score += 3 + (runLen - 5);
+    }
+    // Rule 2: 2x2 blocks
+    for (let r = 0; r < size - 1; r += 1) {
+      for (let c = 0; c < size - 1; c += 1) {
+        const v = grid[r][c];
+        if (v === grid[r][c + 1] && v === grid[r + 1][c] && v === grid[r + 1][c + 1]) {
+          score += 3;
+        }
+      }
+    }
+    // Rule 3: finder-like 1:1:3:1:1 patterns
+    const checkSeq = (arr, idx) => (
+      idx + 10 < arr.length
+      && arr[idx] === 1 && arr[idx + 1] === 0 && arr[idx + 2] === 1 && arr[idx + 3] === 1
+      && arr[idx + 4] === 1 && arr[idx + 5] === 0 && arr[idx + 6] === 1
+      && arr[idx + 7] === 0 && arr[idx + 8] === 0 && arr[idx + 9] === 0 && arr[idx + 10] === 0
+    ) || (
+      idx + 10 < arr.length
+      && arr[idx] === 0 && arr[idx + 1] === 0 && arr[idx + 2] === 0 && arr[idx + 3] === 0
+      && arr[idx + 4] === 1 && arr[idx + 5] === 0 && arr[idx + 6] === 1
+      && arr[idx + 7] === 1 && arr[idx + 8] === 1 && arr[idx + 9] === 0 && arr[idx + 10] === 1
+    );
+    for (let r = 0; r < size; r += 1) {
+      for (let c = 0; c <= size - 11; c += 1) {
+        if (checkSeq(grid[r], c)) score += 40;
+      }
+    }
+    for (let c = 0; c < size; c += 1) {
+      const col = new Array(size);
+      for (let r = 0; r < size; r += 1) col[r] = grid[r][c];
+      for (let r = 0; r <= size - 11; r += 1) {
+        if (checkSeq(col, r)) score += 40;
+      }
+    }
+    // Rule 4: dark ratio
+    let dark = 0;
+    for (let r = 0; r < size; r += 1) {
+      for (let c = 0; c < size; c += 1) {
+        if (grid[r][c]) dark += 1;
+      }
+    }
+    const pct = (dark * 100) / (size * size);
+    const k = Math.min(Math.abs(Math.floor(pct / 5) * 5 - 50), Math.abs(Math.ceil(pct / 5) * 5 - 50));
+    score += Math.floor(k / 5) * 10;
+    return score;
+  }
+
+  function encodeQr(rawText) {
+    const cleanUrl = String(rawText || '').trim() || 'https://opaar.shop/shop/nabat/';
+    let bytes = toUtf8Bytes(cleanUrl);
+    let spec = QR_SPECS_M.find(entry => bytes.length <= entry[2]);
+    if (!spec) {
+      bytes = bytes.slice(0, QR_SPECS_M[QR_SPECS_M.length - 1][2]);
+      spec = QR_SPECS_M[QR_SPECS_M.length - 1];
+    }
+    const [version, size, , ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data, alignCoords] = spec;
+    const totalDataCodewords = g1Blocks * g1Data + g2Blocks * g2Data;
+
+    // Bit buffer
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i -= 1) bits.push((val >> i) & 1);
+    };
+    pushBits(0b0100, 4); // Byte mode
+    pushBits(bytes.length, 8);
+    for (const b of bytes) pushBits(b, 8);
+    const maxDataBits = totalDataCodewords * 8;
+    const termLen = Math.min(4, maxDataBits - bits.length);
+    for (let i = 0; i < termLen; i += 1) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataCodewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let byteVal = 0;
+      for (let j = 0; j < 8; j += 1) byteVal = (byteVal << 1) | bits[i + j];
+      dataCodewords.push(byteVal);
+    }
+    const padBytes = [0xec, 0x11];
+    let padIdx = 0;
+    while (dataCodewords.length < totalDataCodewords) {
+      dataCodewords.push(padBytes[padIdx % 2]);
+      padIdx += 1;
+    }
+
+    // Split into RS blocks
+    const blocks = [];
+    let offset = 0;
+    for (let b = 0; b < g1Blocks; b += 1) {
+      const slice = dataCodewords.slice(offset, offset + g1Data);
+      offset += g1Data;
+      blocks.push({ data: slice, ec: qrRsRemainder(slice, ecPerBlock) });
+    }
+    for (let b = 0; b < g2Blocks; b += 1) {
+      const slice = dataCodewords.slice(offset, offset + g2Data);
+      offset += g2Data;
+      blocks.push({ data: slice, ec: qrRsRemainder(slice, ecPerBlock) });
+    }
+
+    const interleaved = [];
+    const maxBlockData = Math.max(g1Data, g2Data);
+    for (let i = 0; i < maxBlockData; i += 1) {
+      for (const blk of blocks) {
+        if (i < blk.data.length) interleaved.push(blk.data[i]);
+      }
+    }
+    for (let i = 0; i < ecPerBlock; i += 1) {
+      for (const blk of blocks) {
+        interleaved.push(blk.ec[i]);
+      }
+    }
+
+    const allBits = [];
+    for (const cw of interleaved) {
+      for (let b = 7; b >= 0; b -= 1) allBits.push((cw >> b) & 1);
+    }
+
+    // Build function pattern grid
+    const base = Array.from({ length: size }, () => new Uint8Array(size));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+    const setFunc = (r, c, val) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        base[r][c] = val ? 1 : 0;
+        isFunc[r][c] = 1;
+      }
+    };
+
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr += 1) {
+        for (let dc = -1; dc <= 7; dc += 1) {
+          const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+          const inner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+          setFunc(r0 + dr, c0 + dc, inBox && (border || inner) ? 1 : 0);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    // Alignment patterns
+    for (const ar of alignCoords) {
+      for (const ac of alignCoords) {
+        let overlap = false;
+        for (let dr = -2; dr <= 2; dr += 1) {
+          for (let dc = -2; dc <= 2; dc += 1) {
+            if (isFunc[ar + dr][ac + dc]) overlap = true;
+          }
+        }
+        if (overlap) continue;
+        for (let dr = -2; dr <= 2; dr += 1) {
+          for (let dc = -2; dc <= 2; dc += 1) {
+            const onEdge = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+            setFunc(ar + dr, ac + dc, onEdge ? 1 : 0);
+          }
+        }
+      }
+    }
+
+    // Timing patterns
+    for (let i = 8; i < size - 8; i += 1) {
+      const bit = i % 2 === 0 ? 1 : 0;
+      if (!isFunc[6][i]) setFunc(6, i, bit);
+      if (!isFunc[i][6]) setFunc(i, 6, bit);
+    }
+
+    // Dark module & reserve format info
+    setFunc(size - 8, 8, 1);
+    for (let i = 0; i < 9; i += 1) {
+      if (i !== 6) {
+        isFunc[8][i] = 1;
+        isFunc[i][8] = 1;
+      }
+    }
+    for (let i = size - 8; i < size; i += 1) isFunc[8][i] = 1;
+    for (let i = size - 7; i < size; i += 1) isFunc[i][8] = 1;
+
+    // Version info for versions >= 7
+    if (version >= 7) {
+      let rem = version << 12;
+      for (let i = 5; i >= 0; i -= 1) {
+        if ((rem >> (i + 12)) & 1) rem ^= 0x1f25 << i;
+      }
+      const verBits = (version << 12) | rem;
+      for (let i = 0; i < 18; i += 1) {
+        const bit = (verBits >> i) & 1;
+        const a = Math.floor(i / 3);
+        const b = size - 11 + (i % 3);
+        setFunc(a, b, bit);
+        setFunc(b, a, bit);
+      }
+    }
+
+    // Place data bits in zigzag
+    let bitCursor = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert += 1) {
+        for (let j = 0; j < 2; j += 1) {
+          const c = right - j;
+          const upward = ((right + 1) & 2) === 0;
+          const r = upward ? size - 1 - vert : vert;
+          if (!isFunc[r][c]) {
+            base[r][c] = bitCursor < allBits.length ? allBits[bitCursor] : 0;
+            bitCursor += 1;
+          }
+        }
+      }
+    }
+
+    // Evaluate masks 0..7 and apply best
+    let bestMask = 0;
+    let bestScore = Infinity;
+    let bestGrid = null;
+
+    for (let m = 0; m < 8; m += 1) {
+      const cand = base.map(row => new Uint8Array(row));
+      for (let r = 0; r < size; r += 1) {
+        for (let c = 0; c < size; c += 1) {
+          if (!isFunc[r][c] && qrMaskFn(m, r, c)) {
+            cand[r][c] ^= 1;
+          }
+        }
+      }
+      // Write format info (EC Level M = 0b00)
+      const data5 = m;
+      let rem = data5 << 10;
+      for (let i = 4; i >= 0; i -= 1) {
+        if ((rem >> (i + 10)) & 1) rem ^= 0x537 << i;
+      }
+      const fmt = ((data5 << 10) | rem) ^ 0x5412;
+      for (let k = 0; k <= 5; k += 1) cand[k][8] = (fmt >> k) & 1;
+      cand[7][8] = (fmt >> 6) & 1;
+      cand[8][8] = (fmt >> 7) & 1;
+      cand[8][7] = (fmt >> 8) & 1;
+      for (let k = 9; k <= 14; k += 1) cand[8][14 - k] = (fmt >> k) & 1;
+      for (let k = 0; k <= 7; k += 1) cand[8][size - 1 - k] = (fmt >> k) & 1;
+      for (let k = 8; k <= 14; k += 1) cand[size - 15 + k][8] = (fmt >> k) & 1;
+      cand[size - 8][8] = 1;
+
+      const penalty = qrPenaltyScore(cand, size);
+      if (penalty < bestScore) {
+        bestScore = penalty;
+        bestMask = m;
+        bestGrid = cand;
+      }
+    }
+
+    return {
+      text: cleanUrl,
+      version,
+      size,
+      mask: bestMask,
+      modules: bestGrid
+    };
+  }
+
+  function buildQrModulesSvgPath(qr, originX, originY, drawSize) {
+    const mod = drawSize / qr.size;
+    const mStr = mod.toFixed(3);
+    let d = '';
+    for (let r = 0; r < qr.size; r += 1) {
+      let c = 0;
+      while (c < qr.size) {
+        if (qr.modules[r][c]) {
+          let run = 1;
+          while (c + run < qr.size && qr.modules[r][c + run]) run += 1;
+          const x = (originX + c * mod).toFixed(2);
+          const y = (originY + r * mod).toFixed(2);
+          const w = (run * mod + 0.02).toFixed(2);
+          d += `M${x} ${y}h${w}v${mStr}h-${w}Z`;
+          c += run;
+        } else {
+          c += 1;
+        }
+      }
+    }
+    return d;
+  }
+
+  function formatQrHostLabel(url) {
+    return String(url || 'https://opaar.shop/shop/nabat/')
+      .replace(/^https?:\/\//i, '')
+      .replace(/\/+$/, '');
+  }
+
+  function buildStandaloneQrSvg(rawUrl, options = {}) {
+    const qr = encodeQr(rawUrl);
+    const palette = options.variant === 'moss' ? PALETTES.moss : PALETTES.paper;
+    const includeCaption = options.includeCaption !== false;
+    const bg = options.transparent ? 'none' : '#FFFFFF';
+    const ink = options.variant === 'moss' ? '#1E201C' : (options.ink || '#1E201C');
+    const quiet = 4;
+    const totalMods = qr.size + quiet * 2;
+    const unit = 10;
+    const qrWidth = totalMods * unit;
+    const footerH = includeCaption ? 74 : 0;
+    const totalH = qrWidth + footerH;
+    const pathD = buildQrModulesSvgPath(qr, quiet * unit, quiet * unit, qr.size * unit);
+    const displayHost = formatQrHostLabel(qr.text);
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="60mm" height="${includeCaption ? '72mm' : '60mm'}" viewBox="0 0 ${qrWidth} ${totalH}" role="img" aria-label="QR code linking to ${escapeXml(qr.text)}">
+  <title>OPAAR NABAT QR Code — ${escapeXml(qr.text)}</title>
+  ${bg !== 'none' ? `<rect x="0" y="0" width="${qrWidth}" height="${totalH}" fill="${bg}" />` : ''}
+  <path fill="${ink}" d="${pathD}" />
+  ${includeCaption ? `<line x1="${quiet * unit}" y1="${qrWidth + 4}" x2="${qrWidth - quiet * unit}" y2="${qrWidth + 4}" stroke="#CDCCC7" stroke-width="1.2" />
+  <text x="${qrWidth / 2}" y="${qrWidth + 28}" text-anchor="middle" font-family="'Manrope', sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="${palette.olive === '#C5AD70' ? '#55632A' : palette.olive}">OPAAR · NABAT 15 mL</text>
+  <text x="${qrWidth / 2}" y="${qrWidth + 52}" text-anchor="middle" font-family="'Manrope', monospace" font-size="13.5" font-weight="600" fill="${ink}">${escapeXml(displayHost)}</text>` : ''}
+</svg>`;
+  }
+
+  async function renderStandaloneQrCanvas(canvas, rawUrl, options = {}) {
+    await ensureCanvasFonts();
+    const qr = encodeQr(rawUrl);
+    const includeCaption = options.includeCaption !== false;
+    const sizePx = Number(options.sizePx) || 1200;
+    const quiet = 4;
+    const totalMods = qr.size + quiet * 2;
+    const modPx = sizePx / totalMods;
+    const footerPx = includeCaption ? Math.round(sizePx * 0.2) : 0;
+
+    canvas.width = sizePx;
+    canvas.height = sizePx + footerPx;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = options.ink || '#1E201C';
+    for (let r = 0; r < qr.size; r += 1) {
+      for (let c = 0; c < qr.size; c += 1) {
+        if (qr.modules[r][c]) {
+          const x = Math.round((quiet + c) * modPx);
+          const y = Math.round((quiet + r) * modPx);
+          const x2 = Math.round((quiet + c + 1) * modPx);
+          const y2 = Math.round((quiet + r + 1) * modPx);
+          ctx.fillRect(x, y, x2 - x, y2 - y);
+        }
+      }
+    }
+
+    if (includeCaption) {
+      const margin = Math.round(quiet * modPx);
+      ctx.strokeStyle = '#CDCCC7';
+      ctx.lineWidth = Math.max(1.5, Math.round(sizePx / 450));
+      ctx.beginPath();
+      ctx.moveTo(margin, sizePx + Math.round(footerPx * 0.08));
+      ctx.lineTo(sizePx - margin, sizePx + Math.round(footerPx * 0.08));
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#55632A';
+      ctx.font = `700 ${Math.round(sizePx * 0.036)}px "Manrope", sans-serif`;
+      ctx.fillText('OPAAR · NABAT 15 mL', sizePx / 2, sizePx + Math.round(footerPx * 0.44));
+
+      ctx.fillStyle = '#1E201C';
+      ctx.font = `600 ${Math.round(sizePx * 0.035)}px "Manrope", monospace`;
+      ctx.fillText(formatQrHostLabel(qr.text), sizePx / 2, sizePx + Math.round(footerPx * 0.78));
+    }
+    return { width: canvas.width, height: canvas.height, url: qr.text, version: qr.version };
+  }
+
   function escapeXml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -239,10 +718,11 @@
       batchNo: (rf.batchNo || 'Batch: NB-01').trim(),
       mfgDate: (rf.mfgDate || 'Mfg: 11/2026').trim(),
       expDate: (rf.expDate || 'Exp: 11/2028').trim(),
-      mrpBdt: (rf.mrpBdt || 'MRP ৳ ____').trim(),
+      mrpBdt: (rf.mrpBdt || 'MRP ৳220').trim(),
       researchCenter: (rf.researchCenter || 'Chittagong Unani Research Center').trim(),
       originLine: (rf.originLine || 'OPAAR · Dhaka · opaar.shop').trim(),
       glanceLine: (rf.glanceLine || '13 BOTANICALS · HAND-BLENDED · UNANI CRAFT').trim(),
+      qrUrl: (rf.qrUrl || 'https://opaar.shop/shop/nabat/').trim(),
       barcodeDigits: (rf.barcodeDigits || '8906001015012').trim()
     };
     const ingredients = Array.isArray(state.ingredients) ? state.ingredients : [];
@@ -256,6 +736,7 @@
       taglineLines: wrapWords(taglineText, 38),
       run,
       ingredients,
+      qr: encodeQr(run.qrUrl),
       barcode: encodeEan13(run.barcodeDigits)
     };
   }
@@ -394,7 +875,7 @@
   }
 
   function buildSvg(state = {}) {
-    const { variant, metrics, palette, scaleX, scaleY, taglineLines, run, ingredients, barcode } = computeLayout(state);
+    const { variant, metrics, palette, scaleX, scaleY, taglineLines, run, ingredients, qr } = computeLayout(state);
     const { trimW, trimH, glueW, panelW, bleed, totalW, totalH } = metrics;
     const forExport = Boolean(state.forExport);
     const includeBleed = forExport ? metrics.includeBleed : true;
@@ -527,31 +1008,27 @@
     </g>
   </g>`;
 
-    // ── PANEL 3: RIGHT — Directions, Minimal Craft Icons, Dates, MRP, Origin & Scannable EAN-13 Barcode
+    // ── PANEL 3: RIGHT — Directions, Minimal Craft Icons, Dates, MRP, Origin & Scannable QR Code
     const rX = p3X0 + padX;
     const rRight = p3X1 - padX;
     const rW = rRight - rX;
-    const iconY1 = Math.round(256 * scaleY);
-    const iconY2 = Math.round(304 * scaleY);
-    const iconY3 = Math.round(352 * scaleY);
+    const iconY1 = Math.round(250 * scaleY);
+    const iconY2 = Math.round(296 * scaleY);
+    const iconY3 = Math.round(342 * scaleY);
 
-    const metaY = Math.round(418 * scaleY);
-    const barBoxY = Math.round(572 * scaleY);
-    const barBoxH = Math.round(142 * scaleY);
-    const barWidthTotal = 266; // 95 EAN modules * 2.8
-    const modW = 2.8;
-    const barStartX = Math.round(rX + (rW - barWidthTotal) / 2);
-    const barY = barBoxY + Math.round(16 * scaleY);
-    const barH = Math.round(74 * scaleY);
-    const guardH = Math.round(84 * scaleY);
-
-    let barRects = '';
-    for (let i = 0; i < barcode.pattern.length; i += 1) {
-      if (barcode.pattern[i] === '1') {
-        const isGuard = i < 3 || (i >= 45 && i < 50) || i >= 92;
-        barRects += `<rect x="${(barStartX + i * modW).toFixed(1)}" y="${barY}" width="${modW}" height="${isGuard ? guardH : barH}" fill="${palette.barcodeInk}" />`;
-      }
-    }
+    const metaY = Math.round(408 * scaleY);
+    const barBoxY = Math.round(564 * scaleY);
+    const barBoxH = Math.round(154 * scaleY);
+    const qrTileSide = Math.min(Math.round(134 * scaleY), Math.round(barBoxH - 20));
+    const qrModSide = qrTileSide - 18; // >= 9 unit (~0.9 mm) white quiet zone inside white QR card
+    const qrBoxX = rX + 12;
+    const qrBoxY = Math.round(barBoxY + (barBoxH - qrTileSide) / 2);
+    const qrSvgPath = buildQrModulesSvgPath(qr, qrBoxX + 9, qrBoxY + 9, qrModSide);
+    const qrTextX = qrBoxX + qrTileSide + 18;
+    const qrHostText = formatQrHostLabel(qr.text);
+    const qrHostLines = qrHostText.length > 22
+      ? [qrHostText.slice(0, qrHostText.indexOf('/', 10) + 1 || 15), qrHostText.slice(qrHostText.indexOf('/', 10) + 1 || 15)]
+      : [qrHostText];
 
     const panel3Svg = `
   <g>
@@ -562,7 +1039,7 @@
     <text x="${rX}" y="${Math.round(156 * scaleY)}" font-family="'Manrope', sans-serif" font-size="12.2" fill="${palette.muted}">Perform a patch test prior to topical application.</text>
     <text x="${rX}" y="${Math.round(180 * scaleY)}" font-family="'Manrope', sans-serif" font-size="12.2" fill="${palette.muted}">Keep tightly capped · Store cool below 25°C.</text>
 
-    <line x1="${rX}" y1="${Math.round(212 * scaleY)}" x2="${rRight}" y2="${Math.round(212 * scaleY)}" stroke="${palette.divider}" stroke-width="0.9" />
+    <line x1="${rX}" y1="${Math.round(208 * scaleY)}" x2="${rRight}" y2="${Math.round(208 * scaleY)}" stroke="${palette.divider}" stroke-width="0.9" />
     ${buildAttributeIconsSvg(rX + 4, [iconY1, iconY2, iconY3], palette)}
     <text x="${rX + 36}" y="${iconY1 - 2}" font-family="'Manrope', sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="${palette.ink}">HANDMADE · ১৩ ভেষজের নির্যাস</text>
     <text x="${rX + 36}" y="${iconY1 + 13}" font-family="'Manrope', sans-serif" font-size="10.5" fill="${palette.muted}">Unfiltered whole-botanical oil extraction</text>
@@ -584,10 +1061,14 @@
 
     <text x="${rX}" y="${metaY + 104}" font-family="'Manrope', sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="${palette.olive}">OPAAR HOUSE · DHAKA · BOTANICAL APOTHECARY</text>
 
-    <!-- Scannable Retail Barcode Block -->
-    <rect x="${rX}" y="${barBoxY}" width="${rW}" height="${barBoxH}" fill="${palette.barcodeBg}" stroke="${palette.divider}" stroke-width="0.9" />
-    ${barRects}
-    <text x="${Math.round(rX + rW / 2)}" y="${barBoxY + barBoxH - Math.round(16 * scaleY)}" text-anchor="middle" font-family="'Manrope', monospace" font-size="16" font-weight="700" letter-spacing="2.6" fill="${palette.barcodeInk}">${escapeXml(`${barcode.digits[0]}  ${barcode.digits.slice(1, 7)}  ${barcode.digits.slice(7)}`)}</text>
+    <!-- Scannable Product Folio QR Block -->
+    <rect x="${rX}" y="${barBoxY}" width="${rW}" height="${barBoxH}" fill="${palette.panelSoft}" stroke="${palette.divider}" stroke-width="0.9" />
+    <rect x="${qrBoxX}" y="${qrBoxY}" width="${qrTileSide}" height="${qrTileSide}" fill="#FFFFFF" stroke="${palette.divider}" stroke-width="0.8" />
+    <path fill="${palette.barcodeInk}" d="${qrSvgPath}" />
+    <text x="${qrTextX}" y="${qrBoxY + 24}" font-family="'Manrope', sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="${palette.olive}">SCAN FOR PRODUCT FOLIO</text>
+    ${qrHostLines.map((line, i) => `<text x="${qrTextX}" y="${qrBoxY + 48 + i * 17}" font-family="'Manrope', monospace" font-size="13.5" font-weight="700" fill="${palette.ink}">${escapeXml(line)}</text>`).join('\n    ')}
+    <text x="${qrTextX}" y="${qrBoxY + 94}" font-family="'Manrope', sans-serif" font-size="10.2" fill="${palette.muted}">13-herb formula · Care guide</text>
+    <text x="${qrTextX}" y="${qrBoxY + 110}" font-family="'Manrope', sans-serif" font-size="10.2" fill="${palette.muted}">Batch record · ${escapeXml(run.batchNo)}</text>
   </g>`;
 
     const dividersSvg = `
@@ -678,7 +1159,7 @@
 
   async function renderToCanvas(canvas, state = {}) {
     await ensureCanvasFonts();
-    const { variant, metrics, palette, scaleX, scaleY, taglineLines, run, ingredients, barcode } = computeLayout(state);
+    const { variant, metrics, palette, scaleX, scaleY, taglineLines, run, ingredients, qr } = computeLayout(state);
     const { trimW, trimH, glueW, panelW, bleed, totalW, totalH, includeBleed, pxW, pxH } = metrics;
     const vx = includeBleed ? 0 : bleed;
     const vy = includeBleed ? 0 : bleed;
@@ -884,14 +1365,31 @@
     ctx.font = '700 15.5px "Manrope", sans-serif';
     fillTrackedText(ctx, '15 mL  ·  0.50 fl oz', p2Cx, bleed + trimH - Math.round(26 * scaleY), 2, 'center');
 
-    // 5. PANEL 3: Right Panel — Directions, Icons, Batch, Dates, MRP, Origin & Barcode
+    // Tracked Latin uppercase prefix + native fillText Bengali suffix so conjuncts shape cleanly
+    const fillMixedLabel = (trackedPrefix, bengaliSuffix, x, y, spacing) => {
+      const chars = [...String(trackedPrefix || '')];
+      let cursor = x;
+      ctx.textAlign = 'left';
+      for (let i = 0; i < chars.length; i += 1) {
+        ctx.fillText(chars[i], cursor, y);
+        cursor += ctx.measureText(chars[i]).width + spacing;
+      }
+      if (bengaliSuffix) {
+        const prevFont = ctx.font;
+        ctx.font = prevFont.replace('"Manrope"', '"Hind Siliguri", "Manrope"');
+        ctx.fillText(bengaliSuffix, cursor, y);
+        ctx.font = prevFont;
+      }
+    };
+
+    // 5. PANEL 3: Right Panel — Directions, Icons, Batch, Dates, MRP, Origin & Scannable QR Block
     const rX = p3X0 + padX;
     const rRight = p3X1 - padX;
     const rW = rRight - rX;
 
     ctx.fillStyle = palette.olive;
     ctx.font = '700 10.5px "Manrope", sans-serif';
-    fillTrackedText(ctx, 'DIRECTIONS & STORAGE · ব্যবহারবিধি', rX, Math.round(64 * scaleY), 1.8, 'left');
+    fillMixedLabel('DIRECTIONS & STORAGE · ', 'ব্যবহারবিধি', rX, Math.round(64 * scaleY), 1.8);
     drawLine(rX, Math.round(78 * scaleY), rRight, Math.round(78 * scaleY), palette.olive, 1);
 
     ctx.textAlign = 'left';
@@ -903,26 +1401,26 @@
     ctx.fillText('Perform a patch test prior to topical application.', rX, Math.round(156 * scaleY));
     ctx.fillText('Keep tightly capped · Store cool below 25°C.', rX, Math.round(180 * scaleY));
 
-    drawLine(rX, Math.round(212 * scaleY), rRight, Math.round(212 * scaleY), palette.divider, 0.9);
-    const iconY1 = Math.round(256 * scaleY);
-    const iconY2 = Math.round(304 * scaleY);
-    const iconY3 = Math.round(352 * scaleY);
+    drawLine(rX, Math.round(208 * scaleY), rRight, Math.round(208 * scaleY), palette.divider, 0.9);
+    const iconY1 = Math.round(250 * scaleY);
+    const iconY2 = Math.round(296 * scaleY);
+    const iconY3 = Math.round(342 * scaleY);
     drawAttributeIconsCanvas(ctx, rX + 4, [iconY1, iconY2, iconY3], palette);
 
-    const drawAttrRow = (y, head, sub) => {
+    const drawAttrRow = (y, head, sub, bengaliHead = '') => {
       ctx.fillStyle = palette.ink;
       ctx.font = '700 11.5px "Manrope", sans-serif';
-      fillTrackedText(ctx, head, rX + 36, y - 2, 0.9, 'left');
+      fillMixedLabel(head, bengaliHead, rX + 36, y - 2, 0.9);
       ctx.fillStyle = palette.muted;
       ctx.textAlign = 'left';
       ctx.font = '400 10.5px "Manrope", sans-serif';
       ctx.fillText(sub, rX + 36, y + 13);
     };
-    drawAttrRow(iconY1, 'HANDMADE · ১৩ ভেষজের নির্যাস', 'Unfiltered whole-botanical oil extraction');
+    drawAttrRow(iconY1, 'HANDMADE · ', 'Unfiltered whole-botanical oil extraction', '১৩ ভেষজের নির্যাস');
     drawAttrRow(iconY2, 'NO SYNTHETIC FRAGRANCE', 'Free from artificial dyes or paraffin oils');
     drawAttrRow(iconY3, 'UNANI RESEARCH FORMULATION', `In association with ${run.researchCenter}`);
 
-    const metaY = Math.round(418 * scaleY);
+    const metaY = Math.round(408 * scaleY);
     drawLine(rX, metaY - 18, rRight, metaY - 18, palette.divider, 0.9);
 
     ctx.textAlign = 'left';
@@ -953,40 +1451,56 @@
     ctx.font = '700 10px "Manrope", sans-serif';
     fillTrackedText(ctx, 'OPAAR HOUSE · DHAKA · BOTANICAL APOTHECARY', rX, metaY + 104, 1.4, 'left');
 
-    // Barcode Box
-    const barBoxY = Math.round(572 * scaleY);
-    const barBoxH = Math.round(142 * scaleY);
-    ctx.fillStyle = palette.barcodeBg;
+    // Scannable QR Box
+    const barBoxY = Math.round(564 * scaleY);
+    const barBoxH = Math.round(154 * scaleY);
+    ctx.fillStyle = palette.panelSoft;
     ctx.fillRect(rX, barBoxY, rW, barBoxH);
     ctx.strokeStyle = palette.divider;
     ctx.lineWidth = 0.9;
     ctx.strokeRect(rX, barBoxY, rW, barBoxH);
 
-    const barWidthTotal = 266;
-    const modW = 2.8;
-    const barStartX = Math.round(rX + (rW - barWidthTotal) / 2);
-    const barY = barBoxY + Math.round(16 * scaleY);
-    const barH = Math.round(74 * scaleY);
-    const guardH = Math.round(84 * scaleY);
+    const qrTileSide = Math.min(Math.round(134 * scaleY), Math.round(barBoxH - 20));
+    const qrModSide = qrTileSide - 18;
+    const qrBoxX = rX + 12;
+    const qrBoxY = Math.round(barBoxY + (barBoxH - qrTileSide) / 2);
 
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(qrBoxX, qrBoxY, qrTileSide, qrTileSide);
+    ctx.strokeStyle = palette.divider;
+    ctx.lineWidth = 0.8;
+    ctx.strokeRect(qrBoxX, qrBoxY, qrTileSide, qrTileSide);
+
+    const modPx = qrModSide / qr.size;
     ctx.fillStyle = palette.barcodeInk;
-    for (let i = 0; i < barcode.pattern.length; i += 1) {
-      if (barcode.pattern[i] === '1') {
-        const isGuard = i < 3 || (i >= 45 && i < 50) || i >= 92;
-        ctx.fillRect(barStartX + i * modW, barY, modW, isGuard ? guardH : barH);
+    for (let r = 0; r < qr.size; r += 1) {
+      for (let c = 0; c < qr.size; c += 1) {
+        if (qr.modules[r][c]) {
+          ctx.fillRect(qrBoxX + 9 + c * modPx, qrBoxY + 9 + r * modPx, modPx + 0.05, modPx + 0.05);
+        }
       }
     }
 
-    ctx.fillStyle = palette.barcodeInk;
-    ctx.font = '700 16px "Manrope", monospace';
-    fillTrackedText(
-      ctx,
-      `${barcode.digits[0]}  ${barcode.digits.slice(1, 7)}  ${barcode.digits.slice(7)}`,
-      Math.round(rX + rW / 2),
-      barBoxY + barBoxH - Math.round(16 * scaleY),
-      2.6,
-      'center'
-    );
+    const qrTextX = qrBoxX + qrTileSide + 18;
+    ctx.fillStyle = palette.olive;
+    ctx.font = '700 10px "Manrope", sans-serif';
+    fillTrackedText(ctx, 'SCAN FOR PRODUCT FOLIO', qrTextX, qrBoxY + 24, 1.5, 'left');
+
+    const qrHostText = formatQrHostLabel(qr.text);
+    const qrHostLines = qrHostText.length > 22
+      ? [qrHostText.slice(0, qrHostText.indexOf('/', 10) + 1 || 15), qrHostText.slice(qrHostText.indexOf('/', 10) + 1 || 15)]
+      : [qrHostText];
+    ctx.fillStyle = palette.ink;
+    ctx.textAlign = 'left';
+    ctx.font = '700 13.5px "Manrope", monospace';
+    qrHostLines.forEach((line, i) => {
+      ctx.fillText(line, qrTextX, qrBoxY + 48 + i * 17);
+    });
+
+    ctx.fillStyle = palette.muted;
+    ctx.font = '400 10.2px "Manrope", sans-serif';
+    ctx.fillText('13-herb formula · Care guide', qrTextX, qrBoxY + 94);
+    ctx.fillText(`Batch record · ${run.batchNo}`, qrTextX, qrBoxY + 110);
 
     if (includeBleed) {
       drawLine(bleed, 0, bleed, 14, '#888888', 0.9);
@@ -1240,6 +1754,9 @@
     PALETTES,
     BOTTLE_CALIBRATION,
     encodeEan13,
+    encodeQr,
+    buildStandaloneQrSvg,
+    renderStandaloneQrCanvas,
     computeMetrics,
     buildSvg,
     renderToCanvas,

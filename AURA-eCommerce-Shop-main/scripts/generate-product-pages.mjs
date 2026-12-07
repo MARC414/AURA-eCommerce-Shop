@@ -6,6 +6,7 @@ import { MODELS, validateProduct, productPath, renderDropshippingPage, renderAff
 import { generateBrandPreview } from './generate-brand-preview.mjs';
 import { renderNabatPackagingPage } from '../templates/nabat-packaging.mjs';
 import { getOpaarVectorAssets, renderOpaarRebrandPage } from '../templates/opaar-rebrand.mjs';
+import { getConfiguredOrigin, resolveCanonicalUrl } from '../templates/seo-service.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const products = JSON.parse(await readFile(join(projectRoot, 'data/pilot-products.json'), 'utf8'));
@@ -214,25 +215,30 @@ const catalogue = products.map(product => ({
 await writeFile(join(projectRoot, 'public/assets/catalogue.json'), `${JSON.stringify(catalogue, null, 2)}\n`, 'utf8');
 console.log(`Generated /assets/catalogue.json (${catalogue.length} entries)`);
 
-// Launch switch: pages are noindex until a domain and absolute URLs exist. When
-// the site goes live, replace this with an allow rule and absolute sitemap locs.
-await writeFile(
-  join(projectRoot, 'public/robots.txt'),
-  `# ${BRAND} — indexing is switched off until the launch domain is set\nUser-agent: *\nDisallow: /\n`,
-  'utf8'
-);
-console.log('Generated /robots.txt (launch switch: disallow all)');
+const configuredOrigin = getConfiguredOrigin();
+const liveIndexable = (process.env.SITE_INDEXABLE === 'true' || process.argv.includes('--live')) && Boolean(configuredOrigin);
+
+// Launch switch: pages stay noindex + disallowed until live go-live domain and compliance checks complete.
+const robotsTxt = liveIndexable
+  ? `# ${BRAND} — live storefront indexing enabled\nUser-agent: *\nAllow: /\nDisallow: /brand-preview/\nDisallow: /order/\nSitemap: ${configuredOrigin}/sitemap.xml\n`
+  : `# ${BRAND} — indexing is switched off until the launch domain is set\nUser-agent: *\nDisallow: /\n`;
+
+await writeFile(join(projectRoot, 'public/robots.txt'), robotsTxt, 'utf8');
+console.log(`Generated /robots.txt (${liveIndexable ? `live: ${configuredOrigin}` : 'launch switch: disallow all'})`);
 
 /* Every generated page is a real page, so every generated page is in the
    sitemap. A route that must exist but must not be advertised (the hand-authored
    /brand-preview/ is the only one) is not generated at all, so it cannot leak in
-   here; `npm run check:site` reports any page the sitemap does not list. */
+   here; \`npm run check:site\` reports any page the sitemap does not list. */
 const sitemapUrls = pages
-  .map(page => `  <url><loc>${page.path}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`)
+  .map(page => {
+    const loc = liveIndexable ? resolveCanonicalUrl(page.path, { origin: configuredOrigin }) : page.path;
+    return `  <url><loc>${loc}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`;
+  })
   .join('\n');
 await writeFile(
   join(projectRoot, 'public/sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Launch switch: pages are noindex until the domain is set. Make loc absolute at go-live. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${liveIndexable ? `Live sitemap for ${configuredOrigin}` : 'Launch switch: pages are noindex until the domain is set. Make loc absolute at go-live.'} -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`,
   'utf8'
 );
 console.log('Generated /sitemap.xml');
