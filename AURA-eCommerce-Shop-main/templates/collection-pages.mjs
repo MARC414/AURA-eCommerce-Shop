@@ -142,18 +142,18 @@ function shopSidebar(products, list) {
               <span class="filter-option__count">${list.length}</span>
             </label>
             <label class="filter-option">
-              <input type="radio" name="tier" value="under-20" data-label="Under £20">
-              <span class="filter-option__label">Under £20</span>
+              <input type="radio" name="tier" value="under-20" data-label="Under $20">
+              <span class="filter-option__label">Under $20</span>
               <span class="filter-option__count">${under20Count}</span>
             </label>
             <label class="filter-option">
-              <input type="radio" name="tier" value="20-45" data-label="£20 – £45">
-              <span class="filter-option__label">£20 – £45</span>
+              <input type="radio" name="tier" value="20-45" data-label="$20 – $45">
+              <span class="filter-option__label">$20 – $45</span>
               <span class="filter-option__count">${midCount}</span>
             </label>
             <label class="filter-option">
-              <input type="radio" name="tier" value="45-plus" data-label="Over £45">
-              <span class="filter-option__label">Over £45</span>
+              <input type="radio" name="tier" value="45-plus" data-label="Over $45">
+              <span class="filter-option__label">Over $45</span>
               <span class="filter-option__count">${upperCount}</span>
             </label>
             ${requestCount > 0 ? `<label class="filter-option">

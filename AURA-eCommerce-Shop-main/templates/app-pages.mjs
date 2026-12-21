@@ -11,6 +11,7 @@ import {
   arrow,
   external,
   documentPage,
+  whatsappBaseUrl,
   whatsappLink,
   whatsappDisclosure,
   medallionPictureMarkup,
@@ -118,7 +119,7 @@ export function validateJournalEntry(entry) {
 }
 
 function checkoutSection() {
-  const countries = ['United Kingdom', 'Ireland', 'France', 'Germany', 'Netherlands', 'Belgium', 'Spain', 'Italy', 'Portugal', 'Sweden', 'Denmark', 'Norway', 'Switzerland', 'United States', 'Canada', 'Australia', 'New Zealand', 'India', 'Bangladesh', 'Japan', 'Singapore', 'United Arab Emirates', 'Other'];
+  const countries = ['Bangladesh', 'United States', 'United Kingdom', 'Canada', 'Australia', 'United Arab Emirates', 'Singapore', 'Ireland', 'France', 'Germany', 'Netherlands', 'Belgium', 'Spain', 'Italy', 'Portugal', 'Sweden', 'Denmark', 'Norway', 'Switzerland', 'New Zealand', 'India', 'Japan', 'Other'];
   const waHref = whatsappLink(`Hello ${BRAND}, I have submitted an invoice request and would like to confirm details.`);
   return `
       <section class="checkout-block" aria-labelledby="checkout-heading">
@@ -140,23 +141,24 @@ function checkoutSection() {
                   <label class="field"><span>City</span><input name="city" autocomplete="address-level2" required></label>
                   <label class="field field-wide"><span>Address</span><input name="address" autocomplete="street-address" required></label>
                   <label class="field"><span>Postcode</span><input name="postcode" autocomplete="postal-code"></label>
-                  <label class="field"><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+                  <label class="field"><span>Phone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel"></label>
                 </div>
               </fieldset>
               <fieldset class="payment-preferences">
                 <legend>Payment preference</legend>
                 <p class="small-note">We will confirm payment with you after the request. No card number, PIN, OTP or instant payment is processed on this site.</p>
                 <div class="payment-groups">
+                  <div class="payment-group" role="group" aria-labelledby="pay-group-local">
+                    <span class="field-label" id="pay-group-local">Domestic Bangladesh options (BDT)</span>
+                    <label class="radio-field"><input type="radio" name="paymentMethod" value="Cash on Delivery (COD) in Bangladesh after WhatsApp confirmation" checked><span>Cash on Delivery (COD) after WhatsApp confirmation</span></label>
+                    <label class="radio-field"><input type="radio" name="paymentMethod" value="Regional mobile wallet on confirmation"><span>Regional mobile wallet on confirmation</span></label>
+                    <label class="radio-field"><input type="radio" name="paymentMethod" value="Domestic bank transfer after confirmation"><span>Domestic bank transfer after confirmation</span></label>
+                  </div>
                   <div class="payment-group" role="group" aria-labelledby="pay-group-intl">
-                    <span class="field-label" id="pay-group-intl">International options</span>
-                    <label class="radio-field"><input type="radio" name="paymentMethod" value="International invoice / hosted payment link after confirmation" checked><span>International invoice / hosted payment link sent after confirmation</span></label>
+                    <span class="field-label" id="pay-group-intl">International options (USD)</span>
+                    <label class="radio-field"><input type="radio" name="paymentMethod" value="International invoice / hosted payment link after confirmation"><span>International invoice / hosted payment link sent after confirmation</span></label>
                     <label class="radio-field"><input type="radio" name="paymentMethod" value="International payment wallet invoice after confirmation"><span>International payment wallet invoice after confirmation</span></label>
                     <label class="radio-field"><input type="radio" name="paymentMethod" value="International bank transfer after confirmation"><span>International bank transfer (details supplied on written invoice)</span></label>
-                  </div>
-                  <div class="payment-group" role="group" aria-labelledby="pay-group-local">
-                    <span class="field-label" id="pay-group-local">Domestic options</span>
-                    <label class="radio-field"><input type="radio" name="paymentMethod" value="Domestic bank transfer after confirmation"><span>Domestic bank transfer after confirmation</span></label>
-                    <label class="radio-field"><input type="radio" name="paymentMethod" value="Regional mobile wallet on confirmation"><span>Regional mobile wallet on confirmation</span></label>
                   </div>
                 </div>
               </fieldset>
@@ -190,7 +192,7 @@ function checkoutSection() {
               </div>
               <div class="content-links v2-proforma__links">
                 <a class="text-link" href="/order/" data-checkout-track-link>Track this request ${arrow}</a>
-                <a class="text-link" href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" data-checkout-whatsapp>Send reference via WhatsApp ${external}</a>
+                <a class="text-link" href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" data-checkout-whatsapp data-whatsapp-base="${escapeHtml(whatsappBaseUrl())}">Send order via WhatsApp ${external}</a>
                 <a class="text-link" href="/account/">View saved requests ${arrow}</a>
                 <a class="text-link" href="/shop/">Continue browsing ${arrow}</a>
               </div>
@@ -926,9 +928,20 @@ export function renderStaticPage(page, documentOptions = {}) {
         <ul class="commerce-list" data-cart-items></ul>
         <div class="commerce-summary" data-cart-summary hidden>
           <div class="commerce-total"><span class="eyebrow">Subtotal</span><strong data-cart-subtotal>—</strong></div>
-          <p class="commerce-price-note" data-cart-price-note hidden>Some pieces are priced on request, so the full amount is set on your invoice.</p>
-          <a class="button button-primary" href="/checkout/">Continue to Proforma Inquiry ${arrow}</a>
-          <p class="action-note">Nothing is charged on this site. Price, delivery and payment preference are confirmed in writing first.</p>
+          <p class="commerce-price-note" data-cart-price-note hidden>Some pieces are priced on request or span multiple currencies, so the final amount is confirmed with delivery on WhatsApp or your written invoice.</p>
+          <div class="cart-delivery-field">
+            <label class="field-label" for="cart-delivery-zone">Delivery region</label>
+            <select id="cart-delivery-zone" class="filter-sort-select" data-cart-delivery>
+              <option value="Inside Dhaka, Bangladesh (courier fee confirmed on WhatsApp)">Inside Dhaka, Bangladesh · BDT</option>
+              <option value="Outside Dhaka / Nationwide Bangladesh (courier fee confirmed on WhatsApp)">Outside Dhaka / Nationwide BD · BDT</option>
+              <option value="International courier (USD quote confirmed)">International courier · USD</option>
+            </select>
+          </div>
+          <div class="cart-actions-row">
+            <a class="button button-primary" href="${escapeHtml(whatsappLink(`Hello ${BRAND}, I would like to place an order from my cart.`))}" target="_blank" rel="noopener noreferrer" data-cart-whatsapp data-whatsapp-base="${escapeHtml(whatsappBaseUrl())}">Order via WhatsApp ${external}</a>
+            <a class="button button-secondary" href="/checkout/">Continue to Proforma Inquiry ${arrow}</a>
+          </div>
+          <p class="action-note">${escapeHtml(whatsappDisclosure())} Nothing is charged on this site.</p>
         </div>
         <noscript><p class="page-note">The cart needs JavaScript to read this browser’s storage. Nothing has been sent anywhere.</p></noscript>
       </section>` : '';

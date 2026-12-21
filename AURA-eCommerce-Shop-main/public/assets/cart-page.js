@@ -9,6 +9,8 @@
   var status = document.querySelector('[data-cart-status]');
   var subtotalOut = document.querySelector('[data-cart-subtotal]');
   var note = document.querySelector('[data-cart-price-note]');
+  var deliverySelect = document.querySelector('[data-cart-delivery]');
+  var whatsappButton = document.querySelector('[data-cart-whatsapp]');
   if (!list) return;
 
   if (!window.AuraStore) {
@@ -17,10 +19,19 @@
   }
 
   function money(value, currency) {
+    var code = String(currency || 'USD').toUpperCase();
+    var num = Number(value);
+    if (!Number.isFinite(num)) return '';
+    if (code === 'BDT') {
+      var formatted = Number.isInteger(num)
+        ? num.toLocaleString('en-US')
+        : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return '৳' + formatted;
+    }
     try {
-      return new Intl.NumberFormat('en-GB', { style: 'currency', currency: currency || 'GBP' }).format(value);
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).format(num);
     } catch (error) {
-      return value.toFixed(2) + ' ' + (currency || '');
+      return num.toFixed(2) + ' ' + code;
     }
   }
 
@@ -37,6 +48,57 @@
     if (value === null || value === undefined || value === '') return NaN;
     var number = Number(value);
     return Number.isFinite(number) ? number : NaN;
+  }
+
+  function currencyTotalsSummary(items) {
+    var buckets = Object.create(null);
+    items.forEach(function (item) {
+      var price = priceOf(item.product && item.product.price);
+      var priced = Number.isFinite(price);
+      if (!priced) return;
+      var code = String((item.product && item.product.currency) || 'USD').toUpperCase();
+      buckets[code] = (buckets[code] || 0) + price * item.quantity;
+    });
+    var keys = Object.keys(buckets).sort(function (a, b) {
+      if (a === 'BDT' && b !== 'BDT') return -1;
+      if (b === 'BDT' && a !== 'BDT') return 1;
+      if (a === 'USD' && b !== 'USD') return -1;
+      if (b === 'USD' && a !== 'USD') return 1;
+      return a.localeCompare(b);
+    });
+    return {
+      keys: keys,
+      text: keys.map(function (code) { return money(buckets[code], code); }).join(' + ')
+    };
+  }
+
+  function syncWhatsAppLink(items) {
+    if (!whatsappButton) return;
+    var baseWa = whatsappButton.dataset.whatsappBase || whatsappButton.href.split('?')[0];
+    if (!items || !items.length) {
+      whatsappButton.href = baseWa;
+      return;
+    }
+    var lines = items.map(function (item) {
+      var product = item.product || {};
+      var price = priceOf(product.price);
+      var priced = Number.isFinite(price);
+      var code = String(product.currency || 'USD').toUpperCase();
+      var variantPart = item.selectedVariant ? ' (' + item.selectedVariant + ')' : '';
+      var amountPart = priced ? money(price * item.quantity, code) + ' ' + code : 'Price on request';
+      return '- ' + item.quantity + ' × ' + (product.name || 'Item') + variantPart + ' — ' + amountPart;
+    });
+    var pending = window.AuraStore.hasPendingPrice();
+    var summary = currencyTotalsSummary(items);
+    var totalLabel = pending ? 'Confirmed on reply' : (summary.text || 'Confirmed on reply');
+    var zone = deliverySelect ? deliverySelect.value : 'Bangladesh';
+    var message = [
+      'Hello OPAAR, I would like to order from my bag:',
+      lines.join('\n'),
+      'Subtotal: ' + totalLabel,
+      'Delivery region: ' + zone
+    ].join('\n');
+    whatsappButton.href = baseWa + '?text=' + encodeURIComponent(message);
   }
 
   function control(label, text, attribute, index, disabled) {
@@ -57,6 +119,7 @@
       if (empty) empty.hidden = false;
       if (summary) summary.hidden = true;
       if (status) status.textContent = 'Your cart is empty.';
+      syncWhatsAppLink(items);
       return;
     }
 
@@ -143,12 +206,20 @@
     });
 
     var pending = window.AuraStore.hasPendingPrice();
+    var summaryTotals = currencyTotalsSummary(items);
     if (subtotalOut) {
-      subtotalOut.textContent = pending ? 'On invoice' : money(window.AuraStore.cartSubtotal(), items[0].product.currency);
+      subtotalOut.textContent = pending ? 'On invoice' : (summaryTotals.text || money(window.AuraStore.cartSubtotal(), items[0].product.currency));
     }
-    if (note) note.hidden = !pending;
+    if (note) note.hidden = !(pending || summaryTotals.keys.length > 1);
+    syncWhatsAppLink(items);
     var count = window.AuraStore.cartCount();
     if (status) status.textContent = count + (count === 1 ? ' item in the cart.' : ' items in the cart.');
+  }
+
+  if (deliverySelect) {
+    deliverySelect.addEventListener('change', function () {
+      syncWhatsAppLink(window.AuraStore.getCart());
+    });
   }
 
   list.addEventListener('click', function (event) {

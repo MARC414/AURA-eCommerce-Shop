@@ -12,6 +12,7 @@ import {
   external,
   icons,
   documentPage,
+  whatsappBaseUrl,
   whatsappLink,
   whatsappDisclosure,
   medallionPictureMarkup
@@ -238,7 +239,7 @@ export function productJsonLd(product, canonicalPath) {
   if (Number.isFinite(product.price)) {
     schema.offers = {
       '@type': 'Offer',
-      priceCurrency: product.currency || 'GBP',
+      priceCurrency: product.currency || 'USD',
       price: Number(product.price).toFixed(2),
       availability: product.isPlaceholder
         ? 'https://schema.org/PreOrder'
@@ -312,11 +313,20 @@ function gallery(product, { useSpecimenMount = true } = {}) {
     </div>`;
 }
 
-export function formatMoney(amount, currency) {
+export function formatMoney(amount, currency = 'USD') {
+  const code = String(currency || 'USD').toUpperCase();
+  const num = Number(amount);
+  if (!Number.isFinite(num)) return '';
+  if (code === 'BDT') {
+    const formatted = Number.isInteger(num)
+      ? num.toLocaleString('en-US')
+      : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `৳${formatted}`;
+  }
   try {
-    return new Intl.NumberFormat('en-GB', { style: 'currency', currency: currency || 'GBP' }).format(amount);
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).format(num);
   } catch {
-    return `${Number(amount).toFixed(2)} ${currency || ''}`.trim();
+    return `${num.toFixed(2)} ${code}`.trim();
   }
 }
 
@@ -345,7 +355,7 @@ function cartAttributes(product) {
     ['data-product-slug', product.slug],
     ['data-product-tagline', product.tagline],
     ['data-product-price', product.price === null || product.price === undefined ? '' : String(product.price)],
-    ['data-product-currency', product.currency || 'GBP'],
+    ['data-product-currency', product.currency || 'USD'],
     ['data-product-category', product.category],
     ['data-product-model', product.model],
     ['data-product-path', productPath(product)],
@@ -358,21 +368,60 @@ function primarySkuFor(product) {
   return firstVariantObj?.sku || product.sourceSku || product.sourceProductId || product.id;
 }
 
+function primaryVariantFor(product) {
+  const first = product.variants[0];
+  if (!first) return '';
+  return typeof first === 'object' && first !== null ? (first.label || '') : String(first);
+}
+
 function folioActionsCopyControl() {
   return `<button type="button" class="text-link v2-copy-folio" data-v2-copy-folio>Copy folio link</button><output class="small-note" data-v2-copy-folio-status aria-live="polite"></output>`;
 }
 
 function dropshippingActions(product) {
   const canPurchase = product.purchaseOwner === 'aura';
+  const isPreview = product.purchaseOwner === 'preview';
   const initialSku = primarySkuFor(product);
-  const waHref = whatsappLink(`Hello ${BRAND}, enquiry regarding ${product.name} (${initialSku}).`);
+  const initialVariant = primaryVariantFor(product);
+  const firstVariantObj = product.variants.find(v => typeof v === 'object' && v !== null) || null;
+  const initialPrice = Number.isFinite(firstVariantObj?.price) ? firstVariantObj.price : product.price;
+  const currency = product.currency || (isPreview ? 'BDT' : 'USD');
+  const mrpSpec = product.specifications?.find(s => /retail price|mrp/i.test(s.label))?.value || '';
+  const mrpMatch = /MRP\s*৳?\s*[\d,]+(?:\.\d+)?/i.exec(`${product.dispatchNote || ''} ${mrpSpec}`);
+  const mrpLabel = mrpMatch ? mrpMatch[0] : '';
+  const initialPriceSummary = Number.isFinite(initialPrice)
+    ? `${formatMoney(initialPrice, currency)} ${currency}`
+    : (mrpLabel || 'Price on request');
+  const variantSegment = initialVariant ? `${initialVariant} · ${initialSku}` : initialSku;
+  const waOrderHref = whatsappLink(
+    `Hello ${BRAND}, I would like to order: 1 × ${product.name} (${variantSegment}) — ${initialPriceSummary}.`
+  );
+  const waPreorderHref = whatsappLink(
+    `Hello ${BRAND}, I would like to submit a pre-order inquiry for: 1 × ${product.name} (${variantSegment})${mrpLabel ? ` — ${mrpLabel}` : ''}.`
+  );
+  const sharedWaAttrs = [
+    `data-whatsapp-base="${escapeHtml(whatsappBaseUrl())}"`,
+    `data-product-name="${escapeHtml(product.name)}"`,
+    `data-product-sku="${escapeHtml(initialSku)}"`,
+    `data-product-currency="${escapeHtml(currency)}"`,
+    `data-product-price="${initialPrice === null || initialPrice === undefined ? '' : escapeHtml(String(initialPrice))}"`,
+    mrpLabel ? `data-mrp-note="${escapeHtml(mrpLabel)}"` : ''
+  ].filter(Boolean).join(' ');
+
   const action = canPurchase
-    ? `<button type="button" class="button button-primary" data-add-to-cart ${cartAttributes(product)} aria-describedby="ordering-note">Add to bag ${arrow}</button>
-      <p class="action-note" id="ordering-note">Price, delivery and payment preference are confirmed on your written invoice before anything is paid.</p>`
+    ? `<div class="pdp-action-stack">
+        <button type="button" class="button button-primary" data-add-to-cart ${cartAttributes(product)} aria-describedby="ordering-note">Add to bag ${arrow}</button>
+        <a class="button button-secondary pdp-whatsapp-btn" href="${escapeHtml(waOrderHref)}" target="_blank" rel="noopener noreferrer" data-pdp-whatsapp-order data-whatsapp-mode="order" ${sharedWaAttrs}>Order via WhatsApp ${external}</a>
+      </div>
+      <p class="action-note" id="ordering-note">Order directly via WhatsApp or save to bag for a written invoice. Price, delivery and payment preference are confirmed before anything is paid.</p>`
+    : isPreview
+    ? `<div class="pdp-action-stack">
+        <a class="button button-primary pdp-whatsapp-btn" href="${escapeHtml(waPreorderHref)}" target="_blank" rel="noopener noreferrer" data-pdp-whatsapp-order data-whatsapp-mode="preorder" ${sharedWaAttrs} aria-describedby="ordering-note">WhatsApp pre-order inquiry ${external}</a>
+        <a class="button button-secondary" href="/contact/">Ask about this piece ${arrow}</a>
+      </div>
+      <p class="action-note" id="ordering-note">House preview · ${escapeHtml(currency)} inquiries and pre-orders open via WhatsApp; online bag checkout stays paused pending final batch &amp; compliance verification.</p>`
     : `<a class="button button-secondary" href="/contact/" aria-describedby="ordering-note">Ask about this piece ${arrow}</a>
-      <p class="action-note" id="ordering-note">${product.purchaseOwner === 'preview'
-        ? `House preview · ${escapeHtml(product.currency || 'BDT')} inquiries open now; online bag orders open after final batch verification.`
-        : `This piece is not sold through ${BRAND}’s cart. Contact the house for availability.`}</p>`;
+      <p class="action-note" id="ordering-note">This piece is not sold through ${BRAND}’s cart. Contact the house for availability.</p>`;
   const bagBridge = canPurchase
     ? `<div class="v2-bag-bridge" data-v2-bag-bridge hidden>
         <span class="v2-bag-bridge__note">Saved to inquiry bag</span>
@@ -382,8 +431,8 @@ function dropshippingActions(product) {
         </div>
       </div>`
     : '';
-  const priceNote = product.purchaseOwner === 'preview'
-    ? 'Factual preview · Label MRP fixed; online checkout opens after lab & compliance sign-off'
+  const priceNote = isPreview
+    ? 'Factual preview · Label MRP fixed; online checkout stays paused pending lab & compliance sign-off'
     : product.samplePricing
     ? 'Construction sample pricing · confirmed on invoice before settlement'
     : 'Confirmed on invoice · no payment on this page';
@@ -422,7 +471,7 @@ function dropshippingActions(product) {
       ${bagBridge}
       <div class="whatsapp-inquiry">
         <div class="v2-folio-actions">
-          <a class="text-link" href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer">Enquire via WhatsApp ${external}</a>
+          ${!canPurchase && !isPreview ? `<a class="text-link" href="${escapeHtml(waOrderHref)}" target="_blank" rel="noopener noreferrer">Enquire via WhatsApp ${external}</a>` : ''}
           ${folioActionsCopyControl()}
         </div>
         <p class="small-note">${escapeHtml(whatsappDisclosure())}</p>
@@ -522,7 +571,7 @@ function folioReferenceSection(product, complianceRecord) {
         <div><dt>SKU</dt><dd data-v2-folio-sku data-base-sku="${escapeHtml(initialSku)}">${escapeHtml(initialSku)}</dd></div>
         <div><dt>Format</dt><dd>${escapeHtml(product.format || '—')}</dd></div>
         <div><dt>Source</dt><dd>${escapeHtml(product.sourceName)}</dd></div>
-        <div><dt>Rate</dt><dd data-v2-folio-rate data-base-rate="${escapeHtml(initialRateText)}" data-currency="${escapeHtml(product.currency || 'GBP')}">${escapeHtml(initialRateText)}</dd></div>
+        <div><dt>Rate</dt><dd data-v2-folio-rate data-base-rate="${escapeHtml(initialRateText)}" data-currency="${escapeHtml(product.currency || 'USD')}">${escapeHtml(initialRateText)}</dd></div>
       </dl>
       <div class="v2-verify-meter" aria-label="Verification status summary">
         ${verificationRows.map(([lbl, st]) => `<div class="v2-verify-row"><span>${escapeHtml(lbl)}</span><span class="status-pill status-${escapeHtml(st === 'verified' ? 'verified' : st === 'pending' ? 'pending' : 'not-provided')}">${escapeHtml(st)}</span></div>`).join('')}

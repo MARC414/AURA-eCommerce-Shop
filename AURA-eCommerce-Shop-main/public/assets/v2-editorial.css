@@ -1944,6 +1944,54 @@ body.v2-doc .feature-card__mount[data-surface="moss"] {
   }
 }
 
+/* ── Direct WhatsApp ordering stacks (PDP & Cart) ─────────────────────────── */
+.pdp-action-stack {
+  display: grid;
+  gap: 10px;
+}
+.pdp-action-stack .button {
+  margin-top: 0;
+}
+.cart-delivery-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+  max-width: 440px;
+  margin-top: 6px;
+}
+.cart-delivery-field .filter-sort-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--opar-paper-line);
+  background: var(--opar-text);
+  color: var(--opar-ground);
+  font-size: 13px;
+}
+.cart-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+  margin-top: 6px;
+}
+.cart-actions-row .button {
+  flex: 1 1 200px;
+  width: auto;
+}
+@media (max-width: 760px) {
+  .cart-delivery-field {
+    align-items: flex-start;
+  }
+  .cart-actions-row {
+    justify-content: flex-start;
+  }
+}
+
 @media print {
   .site-header,
   .breadcrumbs,

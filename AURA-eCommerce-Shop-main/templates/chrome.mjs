@@ -44,8 +44,12 @@ export function escapeHtml(value = '') {
   }[character]));
 }
 
+export function whatsappBaseUrl() {
+  return site.contact?.whatsappUrl || 'https://wa.me/447700900412';
+}
+
 export function whatsappLink(message = '') {
-  const base = site.contact?.whatsappUrl || 'https://wa.me/447700900412';
+  const base = whatsappBaseUrl();
   const text = message || `Hello ${BRAND}, I would like to enquire about an item or invoice.`;
   return `${base}?text=${encodeURIComponent(text)}`;
 }

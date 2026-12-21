@@ -125,9 +125,20 @@
         <ul class="commerce-list" data-cart-items></ul>
         <div class="commerce-summary" data-cart-summary hidden>
           <div class="commerce-total"><span class="eyebrow">Subtotal</span><strong data-cart-subtotal>—</strong></div>
-          <p class="commerce-price-note" data-cart-price-note hidden>Some pieces are priced on request, so the full amount is set on your invoice.</p>
-          <a class="button button-primary" href="/checkout/">Continue to Proforma Inquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-          <p class="action-note">Nothing is charged on this site. Price, delivery and payment preference are confirmed in writing first.</p>
+          <p class="commerce-price-note" data-cart-price-note hidden>Some pieces are priced on request or span multiple currencies, so the final amount is confirmed with delivery on WhatsApp or your written invoice.</p>
+          <div class="cart-delivery-field">
+            <label class="field-label" for="cart-delivery-zone">Delivery region</label>
+            <select id="cart-delivery-zone" class="filter-sort-select" data-cart-delivery>
+              <option value="Inside Dhaka, Bangladesh (courier fee confirmed on WhatsApp)">Inside Dhaka, Bangladesh · BDT</option>
+              <option value="Outside Dhaka / Nationwide Bangladesh (courier fee confirmed on WhatsApp)">Outside Dhaka / Nationwide BD · BDT</option>
+              <option value="International courier (USD quote confirmed)">International courier · USD</option>
+            </select>
+          </div>
+          <div class="cart-actions-row">
+            <a class="button button-primary" href="https://wa.me/447700900412?text=Hello%20OPAAR%2C%20I%20would%20like%20to%20place%20an%20order%20from%20my%20cart." target="_blank" rel="noopener noreferrer" data-cart-whatsapp data-whatsapp-base="https://wa.me/447700900412">Order via WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 5h5v5m0-5L9 15M10 5H5v14h14v-5"/></svg></a>
+            <a class="button button-secondary" href="/checkout/">Continue to Proforma Inquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          </div>
+          <p class="action-note">Construction placeholder number — WhatsApp is a third-party messaging service (Meta); opening this link leaves OPAAR. Nothing is charged on this site.</p>
         </div>
         <noscript><p class="page-note">The cart needs JavaScript to read this browser’s storage. Nothing has been sent anywhere.</p></noscript>
       </section>

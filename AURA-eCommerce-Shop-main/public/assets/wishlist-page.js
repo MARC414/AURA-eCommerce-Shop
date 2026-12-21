@@ -20,10 +20,19 @@
   var failed = false;
 
   function money(value, currency) {
+    var code = String(currency || 'USD').toUpperCase();
+    var num = Number(value);
+    if (!Number.isFinite(num)) return '';
+    if (code === 'BDT') {
+      var formatted = Number.isInteger(num)
+        ? num.toLocaleString('en-US')
+        : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return '৳' + formatted;
+    }
     try {
-      return new Intl.NumberFormat('en-GB', { style: 'currency', currency: currency || 'GBP' }).format(value);
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).format(num);
     } catch (error) {
-      return value.toFixed(2) + ' ' + (currency || '');
+      return num.toFixed(2) + ' ' + code;
     }
   }
 

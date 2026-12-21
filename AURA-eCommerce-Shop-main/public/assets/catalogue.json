@@ -9,7 +9,7 @@
     "category": "Everyday Care",
     "tagline": "A small addition to the everyday.",
     "price": 9.5,
-    "currency": "GBP",
+    "currency": "USD",
     "samplePricing": true,
     "imageUrl": "/assets/products/aliexpress-turmeric-soap.jpg"
   },
@@ -23,7 +23,7 @@
     "category": "Everyday Care",
     "tagline": "A partner find, introduced plainly.",
     "price": null,
-    "currency": "GBP",
+    "currency": "USD",
     "samplePricing": false,
     "imageUrl": "/assets/products/photography-pending.svg"
   },
@@ -37,7 +37,7 @@
     "category": "Everyday Care",
     "tagline": "A plain bar, described plainly.",
     "price": 8.5,
-    "currency": "GBP",
+    "currency": "USD",
     "samplePricing": true,
     "imageUrl": "/assets/products/photography-pending.svg"
   },
@@ -51,7 +51,7 @@
     "category": "Herbal Botanicals",
     "tagline": "A 60-capsule pack with Ashwagandha root and black pepper.",
     "price": 18,
-    "currency": "GBP",
+    "currency": "USD",
     "samplePricing": true,
     "imageUrl": "/assets/products/photography-pending.svg"
   },
@@ -79,7 +79,7 @@
     "category": "Herbal Botanicals",
     "tagline": "Amber apothecary glass with loose botanical capsules.",
     "price": 24,
-    "currency": "GBP",
+    "currency": "USD",
     "samplePricing": true,
     "imageUrl": "/assets/products/studio-herbal-botanicals.jpg"
   },
@@ -93,7 +93,7 @@
     "category": "Everyday Care",
     "tagline": "Unwrapped neutral cold-process soap bar for daily sink use.",
     "price": 11,
-    "currency": "GBP",
+    "currency": "USD",
     "samplePricing": true,
     "imageUrl": "/assets/products/studio-everyday-care.jpg"
   },
@@ -107,7 +107,7 @@
     "category": "Showpieces",
     "tagline": "Carved hardwood accent bowl for quiet shelf and desk placement.",
     "price": 48,
-    "currency": "GBP",
+    "currency": "USD",
     "samplePricing": true,
     "imageUrl": "/assets/products/studio-showpieces.jpg"
   },
@@ -121,7 +121,7 @@
     "category": "Yoga & Practice",
     "tagline": "Dense practice mat paired with a bevelled cork alignment block.",
     "price": 54,
-    "currency": "GBP",
+    "currency": "USD",
     "samplePricing": true,
     "imageUrl": "/assets/products/studio-yoga-practice.jpg"
   },
@@ -135,7 +135,7 @@
     "category": "Art & Craft",
     "tagline": "Quiet unglazed rim ceramic bowl built for tactile daily use.",
     "price": 36,
-    "currency": "GBP",
+    "currency": "USD",
     "samplePricing": true,
     "imageUrl": "/assets/products/studio-art-craft.jpg"
   },
@@ -149,7 +149,7 @@
     "category": "Quiet Living",
     "tagline": "Unbleached woven linen runner anchored by a smooth river stone.",
     "price": 42,
-    "currency": "GBP",
+    "currency": "USD",
     "samplePricing": true,
     "imageUrl": "/assets/products/studio-quiet-living.jpg"
   }

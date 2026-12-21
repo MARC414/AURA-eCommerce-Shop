@@ -8,6 +8,7 @@ import {
   validateProduct,
   productPath,
   variantLabel,
+  formatMoney,
   renderDropshippingPage,
   renderAffiliatePage,
   renderCollection,
@@ -94,7 +95,7 @@ test('the aloe page keeps real supplier facts and clearly labels construction sa
   assert.match(aloePage, /36 months/);
   assert.match(aloePage, /12000043973353662-WK-aloe-vera-soapX1/);
   assert.match(aloePage, /Construction sample pricing/);
-  assert.doesNotMatch(aloePage, /£28\.30|£20\.73|save £/i);
+  assert.doesNotMatch(aloePage, /£28\.30|£20\.73|save [£$]/i);
 });
 
 test('variant labels format priced and unpriced variants honestly', () => {
@@ -117,7 +118,8 @@ test('the AURA cart button stores a browser-local item with construction sample 
   assert.doesNotMatch(button, /\bdisabled\b/);
   assert.match(button, /data-product-id="aliexpress-1005007532901889"/);
   assert.match(button, /data-product-price="9\.5"/);
-  assert.match(shopPage, /£9\.50/);
+  assert.match(shopPage, /\$9\.50/);
+  assert.match(shopPage, /data-pdp-whatsapp-order[^>]*data-whatsapp-mode="order"/);
   assert.doesNotMatch(withoutHeaderSearch(shopPage), /<form\b|paymentIntent|stripe|paypal/i);
   assert.doesNotMatch(shopPage, /data-product-model="affiliate"/);
 });
@@ -149,9 +151,9 @@ test('unpriced partner listings defer price to merchant and sample shop pieces n
 });
 
 test('the template renders a price and keeps invoice confirmation before payment', () => {
-  const product = { ...clone(shopProduct), price: 12.5, currency: 'GBP', samplePricing: false };
+  const product = { ...clone(shopProduct), price: 12.5, currency: 'USD', samplePricing: false };
   const page = renderDropshippingPage(product);
-  assert.match(page, /£12\.50/);
+  assert.match(page, /\$12\.50/);
   assert.match(page, /Confirmed on invoice/);
   assert.match(page, /data-product-price="12\.5"/);
 });
@@ -665,8 +667,8 @@ test('the browser store treats a null price as pending, never as zero', async ()
   const store = fakeWindow.AuraStore;
   assert.ok(store, 'cart.js must expose AuraStore');
 
-  const unpriced = { id: 'pending', name: 'Pending', slug: 'pending', price: null, currency: 'GBP', category: 'Test', imageUrl: '/assets/products/photography-pending.svg' };
-  const priced = { id: 'priced', name: 'Priced', slug: 'priced', price: 10, currency: 'GBP', category: 'Test', imageUrl: '/assets/products/photography-pending.svg' };
+  const unpriced = { id: 'pending', name: 'Pending', slug: 'pending', price: null, currency: 'USD', category: 'Test', imageUrl: '/assets/products/photography-pending.svg' };
+  const priced = { id: 'priced', name: 'Priced', slug: 'priced', price: 10, currency: 'USD', category: 'Test', imageUrl: '/assets/products/photography-pending.svg' };
 
   store.addToCart(unpriced, 2);
   assert.equal(store.cartCount(), 2);
@@ -1242,10 +1244,10 @@ test('Phase 6: checkout payment preferences are strictly neutral, WhatsApp discl
           reference: 'OPAAR-261121-XK92',
           createdAt: '2026-11-21T06:00:00.000Z',
           subtotal: 34,
-          currency: 'GBP',
+          currency: 'USD',
           paymentMethod: 'Domestic bank transfer after confirmation',
           items: [{ name: 'Turned Acacia Vessel', quantity: 1, selectedVariant: 'Standard (18 cm)' }],
-          customer: { email: 'buyer@example.com', country: 'United Kingdom' }
+          customer: { email: 'buyer@example.com', country: 'Bangladesh' }
         }])
       : null
   };
@@ -1441,7 +1443,7 @@ test('Promoted Herbarium & Apothecary site serves root URLs with Trust & Clarity
   assert.match(aloePage, /data-v2-folio-sku[^>]*>OPAAR-EC-02A</);
   assert.match(aloePage, /data-variant-sku="OPAAR-EC-02B"/);
   assert.match(aloePage, /0 of 9 checks verified/);
-  assert.match(aloePage, /data-v2-folio-rate[^>]*>£8\.50 GBP</);
+  assert.match(aloePage, /data-v2-folio-rate[^>]*>\$8\.50 USD</);
   assert.match(aloePage, /data-v2-copy-folio/);
   assert.match(aloePage, /data-v2-bag-bridge/);
   assert.match(aloePage, /Full verification file \(0 of 9 checks verified\)/);
@@ -2009,6 +2011,8 @@ test('NABAT 15 mL 3-panel Warm Ivory packaging studio sums 13 botanicals to 100%
   assert.equal((nabatPdpHtml.match(/<h1[\s>]/g) || []).length, 1);
   assert.match(nabatPdpHtml, /Price on request/);
   assert.match(nabatPdpHtml, /MRP ৳220/);
+  assert.match(nabatPdpHtml, /data-pdp-whatsapp-order[^>]*data-whatsapp-mode="preorder"/);
+  assert.match(nabatPdpHtml, /WhatsApp pre-order inquiry/);
   assert.match(nabatPdpHtml, /Ask about this piece/);
   assert.doesNotMatch(nabatPdpHtml, /data-add-to-cart/);
   assert.match(nabatPdpHtml, /Chittagong Unani Research Center/);
@@ -2108,6 +2112,33 @@ test('OPAAR gold identity specimen renders smooth Cormorant Garamond Bezier lock
   assert.ok(existsSync(new URL('../public/assets/brand/opaar/favicon/favicon.ico', import.meta.url)), 'Live transparent gold favicon.ico exists');
   assert.ok(existsSync(new URL('../public/assets/brand/opaar/favicon/favicon-180.png', import.meta.url)), 'Live transparent gold 180px icon exists');
 });
+
+test('Bangladesh launch readiness: direct WhatsApp ordering on cart & PDPs, Bangladesh COD checkout default, and USD/BDT formatting', async () => {
+  assert.equal(formatMoney(220, 'BDT'), '৳220');
+  assert.equal(formatMoney(9.5, 'USD'), '$9.50');
+
+  // Active PDPs include direct WhatsApp order CTA & dynamic pricing attributes; no GBP currency leakage
+  assert.match(shopPage, /Order via WhatsApp/);
+  assert.match(shopPage, /data-pdp-whatsapp-order[^>]*data-whatsapp-mode="order"/);
+  assert.doesNotMatch(shopPage, /GBP|£/);
+
+  // Cart page offers delivery zone selector + direct WhatsApp checkout action alongside Proforma Inquiry
+  assert.match(cartPage, /data-cart-delivery/);
+  assert.match(cartPage, /Inside Dhaka, Bangladesh/);
+  assert.match(cartPage, /data-cart-whatsapp/);
+  assert.match(cartPage, /Continue to Proforma Inquiry/);
+
+  const cartPageJs = await readFile(new URL('../public/assets/cart-page.js', import.meta.url), 'utf8');
+  assert.match(cartPageJs, /function currencyTotalsSummary/);
+  assert.match(cartPageJs, /function syncWhatsAppLink/);
+
+  // Checkout page prioritizes Bangladesh, COD default, and WhatsApp follow-up link
+  assert.match(checkoutPage, /<option>Bangladesh<\/option>/);
+  assert.match(checkoutPage, /Cash on Delivery \(COD\) in Bangladesh after WhatsApp confirmation" checked/);
+  assert.match(checkoutPage, /Regional mobile wallet on confirmation/);
+  assert.match(checkoutPage, /data-checkout-whatsapp[^>]*data-whatsapp-base=/);
+});
+
 
 
 

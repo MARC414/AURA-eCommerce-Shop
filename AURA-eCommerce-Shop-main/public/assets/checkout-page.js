@@ -30,10 +30,19 @@
   }
 
   function money(value, currency) {
+    var code = String(currency || 'USD').toUpperCase();
+    var num = Number(value);
+    if (!Number.isFinite(num)) return '';
+    if (code === 'BDT') {
+      var formatted = Number.isInteger(num)
+        ? num.toLocaleString('en-US')
+        : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return '৳' + formatted;
+    }
     try {
-      return new Intl.NumberFormat('en-GB', { style: 'currency', currency: currency || 'GBP' }).format(value);
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).format(num);
     } catch (error) {
-      return value.toFixed(2) + ' ' + (currency || '');
+      return num.toFixed(2) + ' ' + code;
     }
   }
 
@@ -42,6 +51,28 @@
     if (value === null || value === undefined || value === '') return NaN;
     var number = Number(value);
     return Number.isFinite(number) ? number : NaN;
+  }
+
+  function currencyTotalsSummary(items) {
+    var buckets = Object.create(null);
+    items.forEach(function (item) {
+      var price = priceOf(item.product && item.product.price);
+      var priced = Number.isFinite(price);
+      if (!priced) return;
+      var code = String((item.product && item.product.currency) || 'USD').toUpperCase();
+      buckets[code] = (buckets[code] || 0) + price * item.quantity;
+    });
+    var keys = Object.keys(buckets).sort(function (a, b) {
+      if (a === 'BDT' && b !== 'BDT') return -1;
+      if (b === 'BDT' && a !== 'BDT') return 1;
+      if (a === 'USD' && b !== 'USD') return -1;
+      if (b === 'USD' && a !== 'USD') return 1;
+      return a.localeCompare(b);
+    });
+    return {
+      keys: keys,
+      text: keys.map(function (code) { return money(buckets[code], code); }).join(' + ')
+    };
   }
 
   function productHref(product) {
@@ -130,12 +161,13 @@
     });
 
     var pending = window.AuraStore.hasPendingPrice();
+    var summaryTotals = currencyTotalsSummary(items);
     if (subtotalOut) {
       subtotalOut.textContent = pending
         ? 'On invoice'
-        : money(window.AuraStore.cartSubtotal(), items[0].product.currency);
+        : (summaryTotals.text || money(window.AuraStore.cartSubtotal(), items[0].product.currency));
     }
-    if (priceNote) priceNote.hidden = !pending;
+    if (priceNote) priceNote.hidden = !(pending || summaryTotals.keys.length > 1);
     var count = window.AuraStore.cartCount();
     setStatus(count + (count === 1 ? ' piece ready for your invoice request.' : ' pieces ready for your invoice request.'));
   }
@@ -163,7 +195,7 @@
         path: productHref(product),
         category: product.category,
         price: Number.isFinite(price) ? price : null,
-        currency: product.currency || 'GBP',
+        currency: product.currency || 'USD',
         imageUrl: product.imageUrl,
         quantity: item.quantity,
         selectedVariant: item.selectedVariant || null
@@ -190,12 +222,14 @@
       return String(data.get(key) || '').trim();
     };
     var referenceCode = reference();
-    var paymentMethod = value('paymentMethod') || 'International invoice / hosted payment link after confirmation';
+    var paymentMethod = value('paymentMethod') || 'Cash on Delivery (COD) in Bangladesh after WhatsApp confirmation';
+    var summaryTotals = currencyTotalsSummary(items);
     var order = {
       reference: referenceCode,
       createdAt: new Date().toISOString(),
       status: 'invoice-requested',
-      currency: items[0].product.currency || 'GBP',
+      currency: items[0].product.currency || 'USD',
+      subtotalText: summaryTotals.text || null,
       subtotal: window.AuraStore.hasPendingPrice() ? null : window.AuraStore.cartSubtotal(),
       priceOnRequest: window.AuraStore.hasPendingPrice(),
       paymentMethod: paymentMethod,
@@ -228,8 +262,24 @@
       trackLink.href = '/order/?ref=' + encodeURIComponent(referenceCode) + '&email=' + encodeURIComponent(order.customer.email);
     }
     if (whatsappLinkEl) {
-      var baseWa = whatsappLinkEl.href.split('?')[0];
-      var message = 'Hello OPAAR, I submitted invoice request ' + referenceCode + ' (' + paymentMethod + ').';
+      var baseWa = whatsappLinkEl.dataset.whatsappBase || whatsappLinkEl.href.split('?')[0];
+      var waLines = order.items.map(function (line) {
+        var variantPart = line.selectedVariant ? ' (' + line.selectedVariant + ')' : '';
+        var lineTotal = Number.isFinite(line.price)
+          ? money(line.price * line.quantity, line.currency) + ' ' + line.currency
+          : 'Price on request';
+        return '- ' + line.quantity + ' × ' + line.name + variantPart + ' — ' + lineTotal;
+      });
+      var destination = [order.customer.city, order.customer.country].filter(Boolean).join(', ');
+      var totalSummary = order.priceOnRequest ? 'Confirmed on invoice' : (order.subtotalText || 'Confirmed on invoice');
+      var message = [
+        'Hello OPAAR, I submitted invoice request ' + referenceCode + ':',
+        waLines.join('\n'),
+        'Subtotal: ' + totalSummary,
+        'Settlement: ' + paymentMethod,
+        destination ? 'Delivery: ' + destination : '',
+        order.customer.phone ? 'Phone: ' + order.customer.phone : ''
+      ].filter(Boolean).join('\n');
       whatsappLinkEl.href = baseWa + '?text=' + encodeURIComponent(message);
     }
     form.hidden = true;

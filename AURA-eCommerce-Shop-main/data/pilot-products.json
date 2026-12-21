@@ -49,7 +49,7 @@
     ],
     "price": 9.5,
     "samplePricing": true,
-    "currency": "GBP",
+    "currency": "USD",
     "variants": [
       {
         "label": "Single bar (100 g)",
@@ -73,7 +73,7 @@
       },
       {
         "label": "Sample unit price",
-        "value": "£9.50 (dummy construction rate)"
+        "value": "$9.50 (dummy construction rate)"
       },
       {
         "label": "Full ingredients",
@@ -112,8 +112,8 @@
     ],
     "faq": [
       {
-        "question": "Is £9.50 the final live selling price?",
-        "answer": "No. £9.50 is a construction-sample price used to test cart math and checkout invoices while final landed supplier costs and shipping margins are settled."
+        "question": "Is $9.50 the final live selling price?",
+        "answer": "No. $9.50 is a construction-sample price used to test cart math and checkout invoices while final landed supplier costs and shipping margins are settled."
       },
       {
         "question": "Does OPAAR claim this bar treats acne or lightens skin?",
@@ -173,7 +173,7 @@
       }
     ],
     "price": null,
-    "currency": "GBP",
+    "currency": "USD",
     "variants": [],
     "specifications": [
       {
@@ -276,9 +276,9 @@
     "supplierStore": "WK’JALY Official Store",
     "supplierRetail": {
       "amount": 7.57,
-      "currency": "GBP",
+      "currency": "USD",
       "vatIncluded": true,
-      "note": "Supplier retail price observed on 6 November 2026, including VAT. This is not OPAAR's cost and not OPAAR's selling price. A struck-through 'was' price appeared on the listing and is not reproduced."
+      "note": "Supplier retail price observed on 6 November 2026, converted/referenced in store currency only for internal tracking. This is not OPAAR's cost and not OPAAR's selling price. A struck-through 'was' price appeared on the listing and is not reproduced."
     },
     "images": [
       {
@@ -293,7 +293,7 @@
     ],
     "price": 8.5,
     "samplePricing": true,
-    "currency": "GBP",
+    "currency": "USD",
     "variants": [
       {
         "label": "Pack of 1 (100 g)",
@@ -440,7 +440,7 @@
     ],
     "price": 18,
     "samplePricing": true,
-    "currency": "GBP",
+    "currency": "USD",
     "variants": [
       {
         "label": "60 capsules (1 bottle sample)",
@@ -814,7 +814,7 @@
     ],
     "price": 24,
     "samplePricing": true,
-    "currency": "GBP",
+    "currency": "USD",
     "variants": [
       {
         "label": "60 capsules (Amber jar)",
@@ -838,7 +838,7 @@
       },
       {
         "label": "Sample unit price",
-        "value": "£24.00 (placeholder)"
+        "value": "$24.00 (placeholder)"
       },
       {
         "label": "Listing type",
@@ -944,7 +944,7 @@
     ],
     "price": 11,
     "samplePricing": true,
-    "currency": "GBP",
+    "currency": "USD",
     "variants": [
       {
         "label": "Single bar (110 g)",
@@ -968,7 +968,7 @@
       },
       {
         "label": "Sample unit price",
-        "value": "£11.00 (placeholder)"
+        "value": "$11.00 (placeholder)"
       },
       {
         "label": "Listing type",
@@ -1074,7 +1074,7 @@
     ],
     "price": 48,
     "samplePricing": true,
-    "currency": "GBP",
+    "currency": "USD",
     "variants": [
       {
         "label": "16 cm rim vessel",
@@ -1098,7 +1098,7 @@
       },
       {
         "label": "Sample unit price",
-        "value": "£48.00 (placeholder)"
+        "value": "$48.00 (placeholder)"
       },
       {
         "label": "Listing type",
@@ -1133,8 +1133,8 @@
         "answer": "Natural grain varies on carved wood; one-of-a-kind listings will note batch vs. single-piece status transparently on each product card."
       },
       {
-        "question": "Is £48.00 final?",
-        "answer": "No. £48.00 is a construction placeholder rate enabling cart subtotals and invoice flow inspection."
+        "question": "Is $48.00 final?",
+        "answer": "No. $48.00 is a construction placeholder rate enabling cart subtotals and invoice flow inspection."
       },
       {
         "question": "How is carved timber packed for export?",
@@ -1204,7 +1204,7 @@
     ],
     "price": 54,
     "samplePricing": true,
-    "currency": "GBP",
+    "currency": "USD",
     "variants": [
       {
         "label": "Mat + 1 cork block",
@@ -1228,7 +1228,7 @@
       },
       {
         "label": "Sample unit price",
-        "value": "£54.00 (placeholder)"
+        "value": "$54.00 (placeholder)"
       },
       {
         "label": "Listing type",
@@ -1334,7 +1334,7 @@
     ],
     "price": 36,
     "samplePricing": true,
-    "currency": "GBP",
+    "currency": "USD",
     "variants": [
       {
         "label": "Matte stone (16 cm)",
@@ -1358,7 +1358,7 @@
       },
       {
         "label": "Sample unit price",
-        "value": "£36.00 (placeholder)"
+        "value": "$36.00 (placeholder)"
       },
       {
         "label": "Listing type",
@@ -1464,7 +1464,7 @@
     ],
     "price": 42,
     "samplePricing": true,
-    "currency": "GBP",
+    "currency": "USD",
     "variants": [
       {
         "label": "140 cm table runner",
@@ -1488,7 +1488,7 @@
       },
       {
         "label": "Sample unit price",
-        "value": "£42.00 (placeholder)"
+        "value": "$42.00 (placeholder)"
       },
       {
         "label": "Listing type",
@@ -1524,7 +1524,7 @@
       },
       {
         "question": "Are the prices live retail amounts?",
-        "answer": "No. All construction-sample items carry placeholder GBP pricing strictly for storefront flow and subtotal verification."
+        "answer": "No. All construction-sample items carry placeholder USD pricing strictly for storefront flow and subtotal verification."
       },
       {
         "question": "How do I track a test checkout made with this item?",

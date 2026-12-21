@@ -206,7 +206,7 @@ const catalogue = products.map(product => ({
   category: product.category,
   tagline: product.tagline,
   price: product.price,
-  currency: product.currency || 'GBP',
+  currency: product.currency || 'USD',
   samplePricing: Boolean(product.samplePricing),
   imageUrl: product.images.find(image => !image.isEmptyMount && !image.isPlaceholder)?.src
     || product.images.find(image => !image.isEmptyMount)?.src

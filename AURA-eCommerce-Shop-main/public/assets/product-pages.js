@@ -102,7 +102,7 @@ function cartProduct(button) {
     tagline: button.dataset.productTagline,
     description: button.dataset.productTagline,
     price: Number.isFinite(price) ? price : null,
-    currency: button.dataset.productCurrency || 'GBP',
+    currency: button.dataset.productCurrency || 'USD',
     category: button.dataset.productCategory,
     model: button.dataset.productModel || 'dropshipping',
     path: button.dataset.productPath || '',
@@ -112,10 +112,19 @@ function cartProduct(button) {
 }
 
 function formatCurrency(amount, currency) {
+  const code = String(currency || 'USD').toUpperCase();
+  const num = Number(amount);
+  if (!Number.isFinite(num)) return '';
+  if (code === 'BDT') {
+    const formatted = Number.isInteger(num)
+      ? num.toLocaleString('en-US')
+      : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `৳${formatted}`;
+  }
   try {
-    return new Intl.NumberFormat('en-GB', { style: 'currency', currency: currency || 'GBP' }).format(amount);
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).format(num);
   } catch {
-    return `${Number(amount).toFixed(2)} ${currency || ''}`.trim();
+    return `${num.toFixed(2)} ${code}`.trim();
   }
 }
 
@@ -142,10 +151,15 @@ document.querySelectorAll('.product-layout[data-product-model="dropshipping"]').
   if (!quantityOutput || !status) return;
   const variant = product.querySelector('[data-variant]');
   const cartButton = product.querySelector('[data-add-to-cart]');
+  const waButton = product.querySelector('[data-pdp-whatsapp-order]');
   const priceOut = product.querySelector('[data-price-value]');
   const buttons = product.querySelectorAll('[data-quantity-change]');
-  const basePrice = cartButton ? cartButton.dataset.productPrice : '';
-  const currency = cartButton ? (cartButton.dataset.productCurrency || 'GBP') : 'GBP';
+  const basePrice = cartButton
+    ? cartButton.dataset.productPrice
+    : (waButton ? (waButton.dataset.productPrice || '') : '');
+  const currency = (cartButton && cartButton.dataset.productCurrency)
+    || (waButton && waButton.dataset.productCurrency)
+    || 'USD';
   let quantity = 1;
 
   const chosenVariant = () => (variant && !variant.disabled && variant.value ? variant.value : undefined);
@@ -156,19 +170,40 @@ document.querySelectorAll('.product-layout[data-product-model="dropshipping"]').
       : null;
     const variantPrice = selectedOption?.dataset.variantPrice;
     const rawPrice = variantPrice !== undefined && variantPrice !== '' ? variantPrice : basePrice;
+    const numericPrice = rawPrice !== '' && Number.isFinite(Number(rawPrice)) ? Number(rawPrice) : NaN;
     if (cartButton) cartButton.dataset.productPrice = rawPrice;
-    if (!priceOut) return;
-    if (rawPrice !== '' && Number.isFinite(Number(rawPrice))) {
-      priceOut.textContent = '';
-      priceOut.appendChild(document.createTextNode(`${formatCurrency(Number(rawPrice), currency)} `));
-      const code = document.createElement('span');
-      code.className = 'currency';
-      code.textContent = currency;
-      priceOut.appendChild(code);
-      priceOut.classList.remove('price-request');
-    } else {
-      priceOut.textContent = 'Price on request';
-      priceOut.classList.add('price-request');
+    if (priceOut) {
+      if (Number.isFinite(numericPrice)) {
+        priceOut.textContent = '';
+        priceOut.appendChild(document.createTextNode(`${formatCurrency(numericPrice, currency)} `));
+        const code = document.createElement('span');
+        code.className = 'currency';
+        code.textContent = currency;
+        priceOut.appendChild(code);
+        priceOut.classList.remove('price-request');
+      } else {
+        priceOut.textContent = 'Price on request';
+        priceOut.classList.add('price-request');
+      }
+    }
+    if (waButton) {
+      const baseWa = waButton.dataset.whatsappBase || waButton.href.split('?')[0];
+      const productName = waButton.dataset.productName || (cartButton && cartButton.dataset.productName) || 'Product';
+      const sku = (selectedOption && selectedOption.dataset.variantSku) || waButton.dataset.productSku || '';
+      const selectedLabel = chosenVariant();
+      const variantPart = [selectedLabel, sku].filter(Boolean).join(' · ');
+      const mrpNote = waButton.dataset.mrpNote || '';
+      const unitSummary = Number.isFinite(numericPrice)
+        ? `${formatCurrency(numericPrice, currency)} ${currency}`
+        : (mrpNote || 'Price on request');
+      const totalSummary = Number.isFinite(numericPrice)
+        ? `${formatCurrency(numericPrice * quantity, currency)} ${currency}`
+        : unitSummary;
+      const mode = waButton.dataset.whatsappMode || 'order';
+      const message = mode === 'preorder'
+        ? `Hello OPAAR, I would like to submit a pre-order inquiry for: ${quantity} × ${productName}${variantPart ? ` (${variantPart})` : ''} — ${unitSummary}.`
+        : `Hello OPAAR, I would like to order: ${quantity} × ${productName}${variantPart ? ` (${variantPart})` : ''} — ${totalSummary}.`;
+      waButton.href = `${baseWa}?text=${encodeURIComponent(message)}`;
     }
   };
 

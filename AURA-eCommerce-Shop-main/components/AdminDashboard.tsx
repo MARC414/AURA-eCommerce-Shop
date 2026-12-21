@@ -70,7 +70,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToShop }) => {
   const [teamMessage, setTeamMessage] = useState<string | null>(null);
 
   const register = complianceRegister as unknown as ComplianceRegister;
-  const symbol = settings.currency || '£';
+  const symbol = settings.currency || '$';
 
   const stats = useMemo(() => {
     // No payment provider is connected, so nothing here can be "awaiting

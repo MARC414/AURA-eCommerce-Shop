@@ -11,10 +11,19 @@
   var rateEl = document.querySelector('[data-v2-folio-rate]');
   if (variantSelect && (skuEl || rateEl)) {
     function formatRate(amount, currency) {
+      var code = String(currency || 'USD').toUpperCase();
+      var num = Number(amount);
+      if (!Number.isFinite(num)) return '';
+      if (code === 'BDT') {
+        var formatted = Number.isInteger(num)
+          ? num.toLocaleString('en-US')
+          : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return '৳' + formatted + ' BDT';
+      }
       try {
-        return new Intl.NumberFormat('en-GB', { style: 'currency', currency: currency || 'GBP' }).format(amount) + ' ' + (currency || 'GBP');
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).format(num) + ' ' + code;
       } catch (e) {
-        return Number(amount).toFixed(2) + ' ' + (currency || '');
+        return num.toFixed(2) + ' ' + code;
       }
     }
 
@@ -28,7 +37,7 @@
       }
       if (rateEl) {
         var variantPrice = opt && opt.dataset.variantPrice;
-        var currency = rateEl.dataset.currency || 'GBP';
+        var currency = rateEl.dataset.currency || 'USD';
         if (variantPrice !== undefined && variantPrice !== '' && Number.isFinite(Number(variantPrice))) {
           rateEl.textContent = formatRate(Number(variantPrice), currency);
         } else if (rateEl.dataset.baseRate) {
@@ -110,10 +119,19 @@
     var confirmation = document.querySelector('[data-checkout-confirmation]');
     if (proforma && confirmation) {
       function money(value, currency) {
+        var code = String(currency || 'USD').toUpperCase();
+        var num = Number(value);
+        if (!Number.isFinite(num)) return '';
+        if (code === 'BDT') {
+          var formatted = Number.isInteger(num)
+            ? num.toLocaleString('en-US')
+            : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          return '৳' + formatted;
+        }
         try {
-          return new Intl.NumberFormat('en-GB', { style: 'currency', currency: currency || 'GBP' }).format(value);
+          return new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).format(num);
         } catch (e) {
-          return Number(value).toFixed(2) + ' ' + (currency || '');
+          return num.toFixed(2) + ' ' + code;
         }
       }
 
@@ -151,7 +169,7 @@
         if (totalEl) {
           totalEl.textContent = latest.priceOnRequest
             ? 'Confirmed on invoice'
-            : (Number.isFinite(latest.subtotal) ? money(latest.subtotal, latest.currency) : 'Confirmed on invoice');
+            : (latest.subtotalText || (Number.isFinite(latest.subtotal) ? money(latest.subtotal, latest.currency) : 'Confirmed on invoice'));
         }
       }
 
