@@ -2187,44 +2187,227 @@
     }
   },
   {
-    "author": "OPAAR Editorial Desk",
-    "publishedDate": "2026-11-30",
-    "updatedDate": "2026-11-30",
-    "provenanceBasis": "Research Synthesis · EMA Monograph & Peer-Reviewed Evidence",
+    "slug": "eugenol-explained",
     "desk": "plants-and-practice",
     "deskLabel": "Plants & practice",
-    "deskHref": "/journal/plants-and-practice/",
-    "id": "jrn-08-eugenol-explained",
-    "slug": "eugenol-explained",
     "title": "Eugenol, Explained: The Compound Behind Clove's Power",
-    "kicker": "Plants & practice · Constituent Deep Dive",
-    "deck": "Eugenol is a natural phenolic compound accounting for 60–95% of distilled clove oil. It explains clove's sharp aroma, local gum numbing, and test-tube antioxidant readings — as well as its biphasic dose curve, flipping from low-dose antioxidant to pro-oxidant toxicity at concentrated exposures.",
+    "deck": "Eugenol is the main compound in clove oil, at roughly 85 to 92 percent by weight. It numbs the mouth, which is the one effect with formal regulatory assessment behind it. Everything else you read about it, from antioxidants to blood sugar, comes from laboratory work and has not been authorised as a health claim in any market OPAR sells into.",
+    "author": "OPAAR Editorial Desk",
+    "publishedDate": "2026-12-23",
+    "updatedDate": "2026-12-23",
     "readingMinutes": 6,
+    "featured": false,
     "showToc": true,
-    "editorialNotice": {
-      "eyebrow": "Phytochemistry Boundary · Mechanistic Review",
-      "body": "Eugenol has no established oral dietary supplement dose for disease prevention or treatment. Laboratory IC₅₀ numbers below summarize in-vitro chemistry and toxicology studies cited in the Tier 1–3 archive."
-    },
     "quickAnswer": {
       "eyebrow": "At a Glance · AEO Direct Summary",
       "heading": "What is eugenol, and what does it do?",
-      "summary": "Eugenol is the primary phenolic constituent of clove oil (60–95%), driving its scent, local numbing effect, and lab-measured antioxidant readings. Crucially, its behaviour is biphasic: low concentrations show antioxidant activity while high concentrations become pro-oxidant and damaging to normal cells in lab assays.",
-      "points": [
+      "summary": "Eugenol is the main compound in clove oil, at roughly 85 to 92 percent by weight. It numbs the mouth, and that mouth use is the one the European Medicines Agency has formally assessed. Its antioxidant, antimicrobial and anti-inflammatory findings all come from laboratory and animal studies, which do not establish a human benefit. There is no established health dose."
+    },
+    "editorialNotice": {
+      "eyebrow": "Editorial Scope · Educational Research Synthesis",
+      "body": "Regulatory boundaries, dilution ranges, and mechanism summaries below reflect official monographs (EMA, WHO) and peer-reviewed studies in the Source Archive. OPAAR holds no clove inventory or batch laboratory COA yet and makes no disease treatment claims."
+    },
+    "sections": [
+      {
+        "id": "sec-what-it-is",
+        "tocLabel": "What eugenol is",
+        "heading": "What eugenol is",
+        "paragraphs": [
+          "Eugenol is the main compound in clove oil. It is a pale yellow liquid with a strong, warm, almost medicinal smell, and it is what most people are actually tasting when they say something tastes like clove.",
+          "Chemically it is a phenolic compound: C10H12O2, 2-methoxy-4-prop-2-enylphenol, molecular weight 164.20. A phenol is an aromatic ring carrying an -OH group, and that ring is why eugenol behaves the way it does in the mouth and on the skin."
+        ]
+      },
+      {
+        "id": "sec-how-much",
+        "tocLabel": "How much is in clove oil",
+        "heading": "How much is in clove oil",
+        "paragraphs": [
+          "Between 85% and 92% of clove oil by weight, according to the Syzygium aromaticum review this cluster cites. A 2025 GC-MS study measured 90.67% in one clove essential oil sample.",
+          "Two figures get quoted around the internet that this article does not use. The first is 60 to 95%, which is too wide at the bottom: clove bud oil sits well above 60% in most published profiles. The second is 46.8%, which appears in some older literature and reflects a different material, usually a leaf or stem oil rather than bud oil. Clove bud, leaf and stem oil are three distinct commercial products with different eugenol fractions, and US food regulation lists them as three separate items. If a number looks low, check which part of the plant it came from."
+        ]
+      },
+      {
+        "id": "sec-mouth",
+        "tocLabel": "What it does in the mouth",
+        "heading": "What it does in the mouth",
+        "paragraphs": [
+          "Eugenol numbs. This is the one effect with regulatory recognition behind it, and it is why clove oil has been used on sore gums and aching teeth for a very long time.",
+          "The European Medicines Agency publishes a monograph for clove flower oil, Caryophylli floris aetheroleum, filed under the therapeutic area \"Mouth and throat disorders\" (EMA/HMPC/534924/2010, effective 13 September 2011). That monograph exists for a medicinal product, not for a food supplement, and OPAR does not sell medicines. The reason it matters here is that it tells you which use has been formally assessed, and that use is topical, on the mouth.",
+          "Dental research uses eugenol heavily. There are 247 PubMed records on eugenol and pulpotomy alone, the procedure where a dentist seals a tooth's pulp. Most compare one pulp-treatment technique against another rather than testing clove oil against a placebo, so read the dental literature as evidence that eugenol is a serious material in dentistry, not as proof that clove oil on a toothache works the way a dentist's treatment works."
+        ]
+      },
+      {
+        "id": "sec-lab",
+        "tocLabel": "What the lab studies show",
+        "heading": "What the lab studies show, and what they do not",
+        "paragraphs": [
+          "Several things get reported for eugenol. Each one is a finding about a test system, not a promise about your body.",
+          "There is a real research programme behind eugenol. The 2021 review Eugenol: A Comprehensive Review is a reasonable starting point if you want the full picture. What the programme has not produced is an authorised health claim for any of these effects in a food supplement, in the EU or the UK."
+        ],
+        "tables": [
+          {
+            "caption": "Eugenol findings by study type",
+            "headers": [
+              "Finding",
+              "Study type",
+              "What it actually shows"
+            ],
+            "rows": [
+              [
+                "Antioxidant activity",
+                "In-vitro assays",
+                "Eugenol reacts with certain free radicals in a test tube. Chemistry, not a measured health outcome."
+              ],
+              [
+                "Antimicrobial activity",
+                "In-vitro, plus animal models",
+                "A 2024 review of Syzygium aromaticum oil reports activity against various organisms in culture. Concentrations in a dish and concentrations in a person are different problems."
+              ],
+              [
+                "Anti-inflammatory effects",
+                "In-vitro, plus animal models",
+                "Laboratory markers move. This has not been shown to mean less pain or inflammation in people taking clove."
+              ],
+              [
+                "Enzyme inhibition related to blood sugar",
+                "In-vitro",
+                "Eugenol inhibits certain enzymes in a dish. Relevant to pharmacology, not to a dosing recommendation."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-dose",
+        "tocLabel": "The dose question",
+        "heading": "The dose question",
+        "paragraphs": [
+          "Eugenol is not a substance where more does more. Its behaviour changes with concentration, and the change is not in one direction.",
+          "At the low concentrations found in food, clove and eugenol are recognised as safe flavouring materials in the United States. 21 CFR 184.1257 lists clove bud oil, clove leaf oil, clove stem oil and eugenol as generally recognised as safe, used as flavouring agents at levels not exceeding good manufacturing practice.",
+          "Read that clause carefully, because it is easy to over-read. GRAS status here covers use as a flavouring, in food, at flavouring amounts. It is not a finding that concentrated clove oil is safe to swallow, and it is not a health claim. A bottle of essential oil is not a food.",
+          "At high concentrations in laboratory systems, eugenol can turn pro-oxidant, meaning it can promote the kind of oxidative damage it neutralises at lower doses. That is a genuine reason to treat concentrated preparations with care, and it is the technical basis for the rule that follows.",
+          "There is no established health dose for eugenol. Nobody has published a figure for how much eugenol to take for a benefit, because no such benefit has been authorised. Anyone quoting one is extrapolating."
+        ]
+      },
+      {
+        "id": "sec-using",
+        "tocLabel": "How to use it sensibly",
+        "heading": "How to use it sensibly",
+        "paragraphs": [
+          "For cooking, use clove the way the recipe says. Whole cloves, a pinch of ground clove, clove in a curry or a pickle. This is the safest and by far the most common use, and the amounts are self-limiting because clove is strong.",
+          "For a mouth, dilute it. Essential oil straight from the bottle will burn gum tissue, and clove burns are a common self-inflicted injury. The toothache article in this cluster covers dilution properly.",
+          "Do not swallow essential oil. Do not take clove oil capsules for a condition. If you are on medication, particularly for diabetes or with a blood-thinning effect, talk to a pharmacist before using clove regularly at anything above cooking amounts. The safety article covers who should ask first."
+        ],
+        "productBridge": {
+          "eyebrow": "Continue the clove reading",
+          "primaryLink": {
+            "label": "Clove oil for toothache",
+            "href": "/journal/plants-and-practice/clove-oil-toothache/"
+          },
+          "secondaryLink": {
+            "label": "Using clove safely",
+            "href": "/journal/plants-and-practice/using-clove-safely/"
+          }
+        },
+        "lists": [
+          {
+            "title": "Three rules that cover most of it",
+            "style": "steps",
+            "items": [
+              {
+                "label": "In food, follow the recipe.",
+                "detail": "Whole cloves, a pinch of ground clove, clove in a curry or a pickle. The amounts are self-limiting because clove is strong."
+              },
+              {
+                "label": "On a mouth, dilute it.",
+                "detail": "Essential oil straight from the bottle will burn gum tissue. The toothache article covers dilution properly."
+              },
+              {
+                "label": "Do not swallow essential oil, and do not take clove oil capsules for a condition.",
+                "detail": "If you take medication, especially for diabetes or with a blood-thinning effect, ask a pharmacist before using clove regularly above cooking amounts."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Is eugenol the same as clove?",
+        "answer": "Clove contains eugenol plus smaller amounts of other compounds, chiefly eugenyl acetate and caryophyllene. Clove oil is roughly nine-tenths eugenol, so the two overlap heavily without being identical."
+      },
+      {
+        "question": "Why does clove oil numb?",
+        "answer": "Eugenol acts on the same nerve pathways that carry pain signals from the mouth. It is a genuine local effect, which is why it is recognised for mouth and throat use. It does not treat what is causing the pain."
+      },
+      {
+        "question": "Can eugenol help with a toothache?",
+        "answer": "It can make a toothache hurt less for a while. It will not fix a cavity, an infection or an abscess, and using it instead of seeing a dentist is how small dental problems become large ones. The toothache article covers the provisional use and its limits."
+      },
+      {
+        "question": "Is eugenol safe in food?",
+        "answer": "Yes, at flavouring amounts. Clove is a normal culinary spice and 21 CFR 184.1257 recognises it and eugenol as safe flavouring materials. That recognition does not extend to concentrated oils or supplements."
+      },
+      {
+        "question": "Does eugenol interact with medication?",
+        "answer": "Laboratory work suggests eugenol affects enzymes involved in drug metabolism and blood sugar handling. Whether that matters at culinary amounts is not established. At supplement or essential-oil amounts, it is a real question for a pharmacist."
+      }
+    ],
+    "claims": {
+      "permitted": [
         {
-          "label": "Identity",
-          "value": "Natural phenolic compound; 60–95% of clove essential oil"
+          "tier": "composition",
+          "text": "Eugenol is C10H12O2, molecular weight 164.20, 2-methoxy-4-prop-2-enylphenol.",
+          "source": "PubChem CID 3314",
+          "sourceStatus": "verified"
         },
         {
-          "label": "Key effects",
-          "value": "Topical anaesthesia (regulator-recognised); antioxidant (lab); pro-oxidant at high dose (lab)"
+          "tier": "composition",
+          "text": "Clove oil contains roughly 85 to 92 percent eugenol by weight; a 2025 GC-MS study measured 90.67 percent in one sample.",
+          "source": "PMC7072209; PMID 40733061",
+          "sourceStatus": "verified"
         },
         {
-          "label": "Dose caveat",
-          "value": "Low concentration: antioxidant/anti-inflammatory; High concentration: pro-oxidant cell damage"
+          "tier": "culinary",
+          "text": "Clove is a common culinary spice, strong enough that recipe amounts are self-limiting."
         },
         {
-          "label": "Interactions",
-          "value": "Possible blood-sugar lowering (animal); caution with diabetes meds & blood thinners"
+          "tier": "traditional",
+          "text": "Clove oil has long been applied to sore gums and aching teeth, and that mouth use is the one the European Medicines Agency has formally assessed.",
+          "source": "EMA monograph Caryophylli floris aetheroleum, EMA/HMPC/534924/2010",
+          "sourceStatus": "verified"
+        },
+        {
+          "tier": "research",
+          "text": "A 2024 review reports antimicrobial activity for clove essential oil against various organisms in culture.",
+          "studyType": "in-vitro",
+          "source": "PMID 38474510",
+          "sourceStatus": "verified"
+        },
+        {
+          "tier": "research",
+          "text": "In laboratory assays, eugenol shows antioxidant activity and can act as a pro-oxidant at higher concentrations.",
+          "studyType": "in-vitro",
+          "source": "PMC8357497",
+          "sourceStatus": "verified"
+        }
+      ],
+      "assessedNotPermitted": [
+        {
+          "topic": "eugenol health dose",
+          "note": "No published figure exists for a benefit dose, because no benefit has been authorised. Do not quote one."
+        },
+        {
+          "topic": "seizures and coma from overdose",
+          "note": "Removed from the earlier draft. No human case report was found; the supporting study was in mice. Do not reinstate without a human source."
+        },
+        {
+          "topic": "blood sugar or diabetes benefit",
+          "note": "Enzyme inhibition in vitro only. No authorised claim in any target market."
+        },
+        {
+          "topic": "antioxidant benefit in humans",
+          "note": "Assay chemistry, not a measured human outcome."
         }
       ]
     },
@@ -2233,236 +2416,72 @@
       "label": "Clove Sourcing Queued · Stage 2",
       "note": "OPAAR documents active constituent ranges transparently before listing botanical oils. Clove product vetting and GC-MS verification belong to Stage 2 sourcing."
     },
-    "sections": [
-      {
-        "id": "sec-where-from",
-        "tocLabel": "Where eugenol comes from",
-        "heading": "Where Eugenol Comes From",
-        "paragraphs": [
-          "Eugenol is not unique to Syzygium aromaticum, though clove bud oil is its richest everyday source (~60–95% of total oil, with one 2026 GC-MS bud oil analysis measuring ~46.8% free eugenol alongside 26.7% eugenol acetate and 21.8% caryophyllene). When scientific papers test \"clove oil,\" eugenol accounts for most of the measured biological activity."
-        ],
-        "lists": [
-          {
-            "title": "Common Culinary & Botanical Sources of Eugenol",
-            "style": "bullets",
-            "items": [
-              {
-                "label": "Clove (Syzygium aromaticum)",
-                "result": "Primary concentrated source (60–95% of essential oil)"
-              },
-              {
-                "label": "Culinary spices & herbs",
-                "result": "Smaller natural fractions occur in cinnamon leaf/bark, nutmeg, and bay leaf (laurel)"
-              },
-              {
-                "label": "Beverages & traditional herbs",
-                "result": "Trace dietary amounts appear in certain black and oolong teas and comfrey"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sec-evidence-tier",
-        "tocLabel": "What eugenol does by evidence tier",
-        "heading": "What Eugenol Does, by Evidence Tier",
-        "paragraphs": [
-          "Because eugenol appears in dental clinics, food regulation, and cell-culture journals simultaneously, separating each effect by study tier prevents confusing real dental anaesthesia with unproven oral supplement claims."
-        ],
-        "tables": [
-          {
-            "caption": "Eugenol actions mapped by regulatory status, mechanism, and human evidence gap",
-            "headers": [
-              "Measured Action",
-              "Evidence Tier",
-              "Key Quantitative Finding",
-              "Real-World Implication"
-            ],
-            "rows": [
-              [
-                "Topical numbing (local anaesthesia)",
-                "Regulator-recognised",
-                "1–5% oromucosal use (EMA); 100+ years in ZOE dental cement",
-                "Valid basis for provisional adult toothache comfort"
-              ],
-              [
-                "Radical scavenging (antioxidant)",
-                "In-vitro chemistry",
-                "Clove bud oil ABTS IC₅₀ 5.00 µL/mL; DPPH IC₅₀ 12.30 µL/mL",
-                "Bench chemistry marker — not proven systemic human benefit"
-              ],
-              [
-                "Anti-inflammatory mediation (low dose)",
-                "Cell / lab studies",
-                "Inhibits nitric oxide & myeloperoxidase markers in vitro",
-                "Early mechanistic signal requiring clinical study"
-              ],
-              [
-                "Pro-oxidant cellular stress (high dose)",
-                "Toxicology / lab",
-                "DNA damage in normal cells at high assay concentrations",
-                "Refutes 'more oil equals better health' assumptions"
-              ],
-              [
-                "α-Glucosidase & AGE inhibition",
-                "In-vitro & animal",
-                "α-Glucosidase IC₅₀ ≈ 5 µL/mL (4.99 µL/mL reported)",
-                "Not a human treatment; watch additive hypoglycaemia with diabetes meds"
-              ],
-              [
-                "Antimicrobial vs MDR strains",
-                "In-vitro screening",
-                "2024 review vs E. coli, P. aeruginosa & S. aureus plates",
-                "Laboratory hygiene interest only — not personal infection treatment"
-              ]
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sec-dose-curve",
-        "tocLabel": "Why more is not more benefit",
-        "heading": "Why \"More Clove\" Is Not \"More Benefit\"",
-        "paragraphs": [
-          "Eugenol follows a classic biphasic curve rather than a straight line upward: trace dietary quantities and 1–5% diluted topical applications stay within established safety margins, whereas concentrated or repeated oral exposure crosses rapidly into organ toxicity.",
-          "There is no approved \"eugenol daily health dose.\" Keep therapeutic expectations strictly inside EMA's narrow temporary mouth and dental boundaries."
-        ],
-        "lists": [
-          {
-            "title": "Dose-Response Gradient Across Exposures",
-            "style": "bullets",
-            "items": [
-              {
-                "label": "Culinary & low-dose topical (1–2%)",
-                "detail": "GRAS food baseline in cooking; gentle temporary mucosal numbing when diluted in carrier oil."
-              },
-              {
-                "label": "Undiluted topical contact",
-                "detail": "Local chemical burn, gum tissue irritation, and contact sensitivity — especially in people allergic to cinnamon or Peru balsam."
-              },
-              {
-                "label": "High oral / swallowed oil dose",
-                "detail": "Gastric irritation in animal models and documented liver injury, kidney injury, seizures, and coma in human poisoning case reports."
-              }
-            ]
-          }
-        ],
-        "productBridge": {
-          "eyebrow": "Explore Related Cluster Guides",
-          "title": "See practical dilution limits and the full clove evidence dossier",
-          "body": "Move from eugenol chemistry directly to safe home dilution math or read our complete 4-tier evidence breakdown.",
-          "primaryLink": {
-            "label": "How to Use Clove Safely",
-            "href": "/journal/plants-and-practice/using-clove-safely/"
-          },
-          "secondaryLink": {
-            "label": "Clove Research Evidence",
-            "href": "/journal/plants-and-practice/clove-research-evidence/"
-          }
-        }
-      }
-    ],
-    "faqHeading": "Frequently Asked Questions",
-    "faq": [
-      {
-        "question": "Is eugenol safe?",
-        "answer": "In culinary spice quantities and properly diluted topical use (1–5%), generally yes — clove bud and oil carry US GRAS food-additive status. Risk comes from concentrated, swallowed, or repeated high-dose exposure."
-      },
-      {
-        "question": "What are common eugenol side effects?",
-        "answer": "Gum or skin irritation, contact allergic reactions in individuals sensitive to clove, cinnamon, or eucalyptus, and stomach upset if taken orally in significant amounts."
-      },
-      {
-        "question": "Can eugenol interact with medications?",
-        "answer": "The main documented caution is with diabetes medications (additive low blood sugar risk) and cautiously with blood thinners. Consult a physician before taking regular clove or eugenol supplements."
-      },
-      {
-        "question": "Is eugenol the same as clove?",
-        "answer": "No. Whole clove buds contain eugenol alongside eugenol acetate, beta-caryophyllene, tannins, and structural plant matter; distilled clove essential oil is typically 60–95% eugenol."
-      }
-    ],
-    "provenance": {
-      "verifiedFact": "Eugenol is a phenolic compound comprising 60–95% of clove oil. GC-MS profiles show ~46.8% eugenol, 26.7% eugenol acetate, 21.8% caryophyllene in clove bud oil. Regulator-recognised topical anaesthesia (EMA, German Commission E). Lab assays show antioxidant activity (ABTS IC₅₀ 5.00 µL/mL, DPPH IC₅₀ 12.30 µL/mL), α-glucosidase inhibition (IC₅₀ ≈ 5 µL/mL), pro-oxidant DNA damage at high concentrations, and antimicrobial activity vs MDR organisms in vitro.",
-      "attributedTradition": "Eugenol-containing plants (clove, cinnamon, bay leaf, nutmeg) used traditionally for toothache, digestive comfort, and oral care.",
-      "withheldOutcome": "No approved \"eugenol health dose\" exists. Antioxidant, anti-inflammatory, blood-sugar, and antimicrobial findings are from lab/animal studies only and do not establish human treatment efficacy. High-dose pro-oxidant effects in lab systems caution against \"more is better\" assumptions."
-    },
-    "sourceArchive": [
-      {
-        "tier": "Tier 1 — Regulatory",
-        "note": "Official recognitions of eugenol's anaesthetic use.",
-        "items": [
-          {
-            "citation": "EMA Final Assessment Report on Syzygium aromaticum (clove oil topical anaesthesia).",
-            "url": "https://ema.europa.eu/en/documents/herbal-report/final-assessment-report-syzygium-aromaticum-l-merill-et-l-m-perry-flos-and-syzygium-aromaticum-l-merill-et-l-m-perry-floris-aetheroleum_en.pdf"
-          },
-          {
-            "citation": "German Commission E Monograph: Clove oil (topical anaesthesia in dentistry).",
-            "url": "https://www.bfr.bund.de/cm/349/"
-          }
-        ]
-      },
-      {
-        "tier": "Tier 2 — Laboratory & Mechanistic Studies",
-        "note": "Mechanistic findings from test-tube and animal studies.",
-        "items": [
-          {
-            "citation": "2026 integrative study of clove bud oil — GC-MS profile and antioxidant assays (Springer).",
-            "url": "https://link.springer.com/article/10.1007/s44187-026-01006-8"
-          },
-          {
-            "citation": "PMC8357497 — Pharmacological properties of eugenol comprehensive review.",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8357497"
-          },
-          {
-            "citation": "PMC7072209 — Syzygium aromaticum review (eugenol content, dental use).",
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072209"
-          },
-          {
-            "citation": "Antimicrobial activity of clove essential oil vs MDR organisms (2024, PMID 38474510).",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/38474510/"
-          }
-        ]
-      },
-      {
-        "tier": "Tier 3 — Safety & Toxicology",
-        "note": "High-dose toxicity and interaction data.",
-        "items": [
-          {
-            "citation": "NCBI Bookshelf — Eugenol (Clove Oil) high-dose toxicity.",
-            "url": "https://ncbi.nlm.nih.gov/books/NBK551727"
-          },
-          {
-            "citation": "Cleveland Clinic — Do Cloves Have Any Health Benefits? (diabetes interaction).",
-            "url": "https://health.clevelandclinic.org/benefits-of-cloves"
-          },
-          {
-            "citation": "ScienceDirect — Clove bud extract safety assessment (GRAS status).",
-            "url": "https://sciencedirect.com/science/article/pii/S2214750016300324"
-          }
-        ]
-      }
-    ],
-    "citations": [
-      "NCBI Bookshelf — Eugenol (Clove Oil).",
-      "PMC8357497 — Pharmacological properties of eugenol review.",
-      "PMC7072209 — Syzygium aromaticum review.",
-      "Cleveland Clinic — Do Cloves Have Any Health Benefits? (diabetes interaction).",
-      "ScienceDirect — Clove bud extract safety assessment (GRAS).",
-      "2026 clove bud oil GC-MS and assays (Springer).",
-      "2024 antimicrobial review of clove oil (PMID 38474510)."
-    ],
     "seo": {
-      "title": "Eugenol Explained: Mechanisms, Dose Curve & Safety",
-      "description": "What eugenol is, natural food sources, its lab findings (antioxidant, α-glucosidase, antimicrobial), pro-oxidant dose caveats, and safety boundaries.",
+      "title": "Eugenol Explained: What Clove Oil Actually Does",
+      "description": "Eugenol is about 85 to 92 percent of clove oil. What it does in the mouth, what the lab studies show, what is not established, and how to use clove sensibly.",
       "keywords": [
         "eugenol",
-        "eugenol mechanism",
+        "what is eugenol",
+        "eugenol clove oil percentage",
         "eugenol safety",
-        "eugenol dose response",
-        "clove oil constituent",
-        "eugenol pro-oxidant"
+        "clove oil numbing",
+        "eugenol health claims"
       ]
-    }
+    },
+    "citations": [
+      "PubChem, Eugenol, CID 3314 (molecular formula and weight).",
+      "Nisar MF et al., Eugenol: A Comprehensive Review, 2021 (PMC8357497).",
+      "Syzygium aromaticum review (PMC7072209), eugenol at 85 to 92 percent of clove oil.",
+      "Comparative beta-cyclodextrin study, GC-MS eugenol at 90.67 percent, 2025 (PMID 40733061).",
+      "Antimicrobial Activity of Syzygium aromaticum Essential Oil in Human Health Treatment, 2024 (PMID 38474510).",
+      "EMA, Caryophylli floris aetheroleum, EMA/HMPC/534924/2010, effective 13 September 2011.",
+      "21 CFR 184.1257, Clove and its derivatives (flavouring GRAS)."
+    ],
+    "sourceArchive": [
+      {
+        "label": "Identity and composition",
+        "items": [
+          {
+            "label": "PubChem CID 3314",
+            "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3314"
+          },
+          {
+            "label": "PMC7072209",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072209/"
+          },
+          {
+            "label": "PMID 40733061",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40733061/"
+          }
+        ]
+      },
+      {
+        "label": "Regulatory and research",
+        "items": [
+          {
+            "label": "EMA monograph, Caryophylli floris aetheroleum",
+            "url": "https://www.ema.europa.eu/en/medicines/herbal/caryophylli-floris-aetheroleum"
+          },
+          {
+            "label": "21 CFR 184.1257",
+            "url": "https://www.govinfo.gov/content/pkg/CFR-2023-title21-vol3/xml/CFR-2023-title21-vol3-sec184-1257.xml"
+          },
+          {
+            "label": "PMID 38474510",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/38474510/"
+          },
+          {
+            "label": "PMC8357497",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8357497/"
+          }
+        ]
+      }
+    ],
+    "provenanceBasis": "Tiered claims register · EMA monograph, PubChem, and peer-reviewed evidence",
+    "deskHref": "/journal/plants-and-practice/",
+    "id": "jrn-08-eugenol-explained",
+    "kicker": "Plants & practice · Constituent Deep Dive",
+    "faqHeading": "Frequently Asked Questions"
   },
   {
     "author": "OPAAR Editorial Desk",

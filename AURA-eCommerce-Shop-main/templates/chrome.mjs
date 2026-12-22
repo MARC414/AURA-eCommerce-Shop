@@ -12,6 +12,7 @@
 
 import { readFileSync } from 'node:fs';
 import { resolveDocumentSeo, renderSeoHeadTags } from './seo-service.mjs';
+import { launch, launchRobots } from './launch.mjs';
 
 export const site = JSON.parse(readFileSync(new URL('../data/site.json', import.meta.url), 'utf8'));
 export const collections = JSON.parse(readFileSync(new URL('../data/collections.json', import.meta.url), 'utf8'));
@@ -33,10 +34,11 @@ export function medallionPictureMarkup(variant = 'paper', { className = '', alt 
 
 /**
  * Launch switch: generated pages are noindex until a real domain and absolute
- * canonical URLs exist. This is technical, not editorial. Flip it at go-live.
+ * canonical URLs exist. It now follows the origin (`SITE_URL`), so a build with
+ * the domain set produces absolute canonicals and an indexing build at once.
+ * See templates/launch.mjs for the per-page gates that still apply.
  */
-const INDEXABLE = (process.env.SITE_INDEXABLE === 'true' || process.argv.includes('--live'))
-  && Boolean(process.env.SITE_URL || process.env.APP_URL);
+const INDEXABLE = launch.indexing;
 
 export function escapeHtml(value = '') {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -240,11 +242,14 @@ function footer(emblem = brand.logo.assetPathOnDark, includeSplitBand = true, lo
     </footer>`;
 }
 
-export function documentPage({ title, description, active = null, content, canonical = null, route = null, jsonLd = null, keywords = null, image = null, theme = null, scripts = [], preload = [], robots = null, identity = null, stylesheets = [], bodyClass = '', previewLabel = '', seo = null }) {
+export function documentPage({ title, description, active = null, content, canonical = null, route = null, jsonLd = null, keywords = null, image = null, theme = null, scripts = [], preload = [], robots = null, identity = null, stylesheets = [], bodyClass = '', previewLabel = '', seo = null, product = null }) {
   const preloadTags = preload.map(item =>
     `<link rel="preload" as="${escapeHtml(item.as)}" href="${escapeHtml(item.href)}"${item.type ? ` type="${escapeHtml(item.type)}"` : ''}${item.fetchpriority ? ` fetchpriority="${escapeHtml(item.fetchpriority)}"` : ''}>\n  `
   ).join('');
   const isSpecimen = Boolean(previewLabel || identity);
+  // The launch gate applies to every generated page, so a held-back page is
+  // noindex by construction rather than by a later pass over the HTML.
+  const gate = launchRobots({ product, robots });
   const resolvedSeo = resolveDocumentSeo({
     title,
     description,
@@ -253,8 +258,9 @@ export function documentPage({ title, description, active = null, content, canon
     brandName: BRAND,
     keywords,
     image,
-    robots,
+    robots: gate ? gate.robots : robots,
     indexable: INDEXABLE,
+    origin: launch.origin,
     jsonLd,
     previewLabel,
     seo

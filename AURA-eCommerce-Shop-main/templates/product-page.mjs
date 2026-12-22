@@ -843,6 +843,9 @@ function productDocument(product, products, actions, documentOptions = {}) {
       context: productContext
     },
     ...shellOptions,
+    // The launch gate reads the compliance register through this. It is set
+    // after shellOptions so no layout option can detach a page from its record.
+    product,
     content: `
       <div class="page-shell${referenceLayout ? ' reference-product-shell' : ''}">
         ${productBreadcrumbs(product)}
