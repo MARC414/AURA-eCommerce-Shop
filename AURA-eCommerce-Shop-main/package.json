@@ -6,7 +6,8 @@
   "scripts": {
     "test:templates": "node --test tests/product-pages.test.mjs",
     "preview:templates": "node scripts/preview-products.mjs",
-    "build": "node scripts/generate-product-pages.mjs && vite build"
+    "check:site": "node scripts/check-site.mjs",
+    "build": "node scripts/generate-product-pages.mjs && vite build && node scripts/check-site.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",

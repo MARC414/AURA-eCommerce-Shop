@@ -250,7 +250,7 @@ Following D-025 P1b, the owner approved removing preview/compliance presentation
 
 **Disclosures retained:**
 
-- Pages are `noindex, follow` until a real domain and absolute canonical URLs exist (launch switch `INDEXABLE = false` in template). Disclose at go-live.
+- Pages are `noindex, follow` until a real domain and absolute canonical URLs exist. Since D-054 the launch switch follows `SITE_URL` (see `templates/launch.mjs`) instead of a hardcoded flag, with per-page gates for unverified products and the placeholder contact number. Disclose at go-live.
 - `robots.txt` disallows all as a launch switch; sitemap uses relative URLs.
 - No card fields, no payment collection, no order submission at any stage.
 - Price null = "Price on request" across all pages; no fabricated amounts.
@@ -861,3 +861,22 @@ Authorised: commit and push the preview checkpoint to `main`, not applying refer
 Authorised: preserve both the preview checkpoint and remote `22a4a0f` history, restore the `550d6a0` homepage and its effective shared styling/identity, reconcile non-homepage remote work with opt-in previews, verify and push normally to `main`. No force-push, deployment, package installation, agents or reference-layout rollout. Do not discard unrelated local files. Verification must cover the reconciled tree, not only the earlier 82-test checkpoint.
 
 **Implementation:** local preview checkpoint `3f70cb4`; reconcile `22a4a0f` with a two-parent merge and explicit homepage restoration. Freeze the original homepage source, rendered HTML, stylesheet and legacy identity; retain remote non-homepage branding/favicons/theme choices and reference showcase. Isolate its CSS refinements in `non-home-branding.css`, absent from the homepage. Update only the non-homepage baseline snapshot and tests that wrongly required the removed homepage band; homepage guards stay at their original hashes. Reconciled working-tree tests 83/83, build/TypeScript/site checks and 18 browser cases passed. Clean-index verification and normal push follow; no deployment.
+
+## D-054 — The launch switch follows the domain, and per-page gates hold unverified pages back
+**2026-12-23 — OWNER: "so do it, and create PR, and merge." (turn indexing on).**
+
+The domain is still undecided: `.agents/product-marketing.md:14` records "Owner reports a free `.co.uk` domain. Final domain/hosting setup is undecided", and no domain string exists anywhere in the repo. A hardcoded `INDEXABLE = true` would therefore have published relative canonicals and relative sitemap `<loc>` values, which search engines reject. So the switch is now derived from one value rather than flipped by hand.
+
+**Implemented:**
+- `templates/launch.mjs` (new): `launch.indexing` is true only when `SITE_URL` (or `APP_URL`) is set. `documentPage()` passes the origin through, so canonicals, JSON-LD URLs, `og:url` and sitemap `<loc>` become absolute in the same build that turns indexing on.
+- Two per-page gates, each checkable by the build, so the site is not all-or-nothing:
+  - **Compliance gate:** a product page is `noindex, follow` until every item in its `compliance.json` record is `verified`. As of this decision: 0 of 31 items verified (24 `not-provided`, 6 `pending`, 1 `not-applicable`), and six construction samples have no record at all. No product page indexes today.
+  - **Contact gate:** every page is `noindex, follow` while `site.contact.whatsappPlaceholder` is true, because the placeholder number sits in the shared footer.
+  - A gate never overrides a stricter directive the page already sets (the 404 keeps `noindex, nofollow`).
+- `robots.txt` and `sitemap.xml` follow the switch: allow-all plus a `Sitemap:` line when indexing, disallow-all otherwise.
+- `check:site` is now an npm script and runs inside `npm run build`. It accepts absolute sitemap locs and, in a launch build, fails if a listed page is not `index, follow`.
+- Five stale orphan directories (`public/journal/<slug>/` duplicating `/journal/plants-and-practice/<slug>/`, self-canonical, linked from nowhere) removed.
+
+**Verified:** preview mode 91/91 tests, `check:site` clean, 57 sitemap entries. Launch mode 91/91 tests. A throwaway build with the register fully verified and the contact cleared listed 51 of 57 pages, held the six unrecorded samples back, and wrote absolute canonicals and a live `robots.txt`. The real data files were not modified.
+
+**What the owner must do to go live:** set the domain in `SITE_URL`, put the real WhatsApp number in `data/site.json` and clear `whatsappPlaceholder`, and verify the compliance register for each product. No code change is needed after that. Note that merging this PR does not publish anything: with no `SITE_URL` the deployed build stays `noindex` and `robots.txt` stays disallow-all.

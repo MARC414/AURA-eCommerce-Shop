@@ -47,8 +47,33 @@ export function validateJournalEntry(entry) {
   if (!Array.isArray(entry.sections) || !entry.sections.length) {
     throw new Error(`Journal entry ${entry.slug} needs at least one reading section.`);
   }
-  if (!entry.provenance?.verifiedFact || !entry.provenance?.attributedTradition || !entry.provenance?.withheldOutcome) {
-    throw new Error(`Journal entry ${entry.slug} requires provenance triplet (verifiedFact, attributedTradition, withheldOutcome).`);
+  // Two provenance shapes are valid. The legacy triplet is still accepted, and
+  // the tiered claims register is the preferred form: each permitted claim names
+  // its evidence tier and, except for culinary statements, the source behind it.
+  const hasLegacyTriplet = Boolean(
+    entry.provenance?.verifiedFact && entry.provenance?.attributedTradition && entry.provenance?.withheldOutcome
+  );
+  const permittedClaims = entry.claims?.permitted;
+  const hasClaimsRegister = Array.isArray(permittedClaims) && permittedClaims.length > 0;
+  if (!hasLegacyTriplet && !hasClaimsRegister) {
+    throw new Error(
+      `Journal entry ${entry.slug} requires either the provenance triplet (verifiedFact, attributedTradition, withheldOutcome) or a claims register with at least one permitted claim.`
+    );
+  }
+  if (hasClaimsRegister) {
+    const CLAIM_TIERS = ['composition', 'culinary', 'traditional', 'research', 'nutrient'];
+    for (const claim of permittedClaims) {
+      if (!CLAIM_TIERS.includes(claim.tier)) {
+        throw new Error(`Journal entry ${entry.slug} has an unknown claim tier: ${claim.tier}`);
+      }
+      if (!claim.text) throw new Error(`Journal entry ${entry.slug} claim needs text.`);
+      if (claim.tier !== 'culinary' && !claim.source) {
+        throw new Error(`Journal entry ${entry.slug} ${claim.tier} claim needs a source.`);
+      }
+      if (claim.tier === 'research' && !claim.studyType) {
+        throw new Error(`Journal entry ${entry.slug} research claim needs a studyType (in-vitro, animal, or human).`);
+      }
+    }
   }
   if (Array.isArray(entry.sourceArchive)) {
     for (const group of entry.sourceArchive) {
@@ -692,6 +717,32 @@ export function renderJournalEntryPage(entry, allEntries = journal, shellOptions
       <ol>${entry.citations.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ol>
     </div>` : '';
 
+  const TIER_LABELS = {
+    composition: 'Composition',
+    culinary: 'Culinary',
+    traditional: 'Traditional use',
+    research: 'Study finding',
+    nutrient: 'Nutrient content'
+  };
+  const permitted = entry.claims?.permitted;
+  const provenanceLedgerHtml = Array.isArray(permitted) && permitted.length ? `
+        <aside class="v2-provenance-ledger" aria-labelledby="provenance-ledger-heading">
+          <span class="eyebrow">Writing Charter · Claim Basis</span>
+          <h2 id="provenance-ledger-heading">What This Article States, and On What Basis</h2>
+          <dl class="v2-provenance-list">
+            ${permitted.map(claim => `<div class="v2-provenance-row"><dt>${escapeHtml(TIER_LABELS[claim.tier] || claim.tier)}</dt><dd>${escapeHtml(claim.text)}${claim.source ? ` <span class="small-note">Source: ${escapeHtml(claim.source)}</span>` : ''}</dd></div>`).join('')}
+          </dl>
+        </aside>` : `
+        <aside class="v2-provenance-ledger" aria-labelledby="provenance-ledger-heading">
+          <span class="eyebrow">Writing Charter · Provenance Split</span>
+          <h2 id="provenance-ledger-heading">Observed Fact, Tradition, and Withheld Outcomes</h2>
+          <dl class="v2-provenance-list">
+            <div class="v2-provenance-row"><dt>Observed &amp; Verified Fact</dt><dd>${escapeHtml(entry.provenance.verifiedFact)}</dd></div>
+            <div class="v2-provenance-row"><dt>Attributed Tradition</dt><dd>${escapeHtml(entry.provenance.attributedTradition)}</dd></div>
+            <div class="v2-provenance-row"><dt>Withheld Claims</dt><dd>${escapeHtml(entry.provenance.withheldOutcome)}</dd></div>
+          </dl>
+        </aside>`;
+
   const continueLinks = siblings.length
     ? siblings.map(item => `<a class="text-link" href="${escapeHtml(journalEntryPath(item))}">${escapeHtml(item.title)} ${arrow}</a>`).join('')
     : `<a class="text-link" href="${escapeHtml(entry.deskHref)}">More in ${escapeHtml(entry.deskLabel)} ${arrow}</a><a class="text-link" href="/journal/">All Journal notes ${arrow}</a>`;
@@ -726,15 +777,7 @@ export function renderJournalEntryPage(entry, allEntries = journal, shellOptions
         ${tocHtml}
         ${sectionsHtml}
         ${faqHtml}
-        <aside class="v2-provenance-ledger" aria-labelledby="provenance-ledger-heading">
-          <span class="eyebrow">Writing Charter · Provenance Split</span>
-          <h2 id="provenance-ledger-heading">Observed Fact, Tradition, and Withheld Outcomes</h2>
-          <dl class="v2-provenance-list">
-            <div class="v2-provenance-row"><dt>Observed &amp; Verified Fact</dt><dd>${escapeHtml(entry.provenance.verifiedFact)}</dd></div>
-            <div class="v2-provenance-row"><dt>Attributed Tradition</dt><dd>${escapeHtml(entry.provenance.attributedTradition)}</dd></div>
-            <div class="v2-provenance-row"><dt>Withheld Claims</dt><dd>${escapeHtml(entry.provenance.withheldOutcome)}</dd></div>
-          </dl>
-        </aside>
+        ${provenanceLedgerHtml}
         ${relationHtml}
         ${sourceArchiveHtml}
         ${citationsHtml}

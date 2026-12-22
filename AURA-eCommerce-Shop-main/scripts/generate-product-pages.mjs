@@ -7,6 +7,7 @@ import { generateBrandPreview } from './generate-brand-preview.mjs';
 import { renderNabatPackagingPage } from '../templates/nabat-packaging.mjs';
 import { getOpaarVectorAssets, renderOpaarRebrandPage } from '../templates/opaar-rebrand.mjs';
 import { getConfiguredOrigin, resolveCanonicalUrl } from '../templates/seo-service.mjs';
+import { launch, launchRobots } from '../templates/launch.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const products = JSON.parse(await readFile(join(projectRoot, 'data/pilot-products.json'), 'utf8'));
@@ -91,6 +92,23 @@ for (const page of [...pages, { path: '/404.html', html: notFoundHtml }]) {
   }
 }
 if (broken.size) throw new Error(`Broken internal links:\n${[...broken].join('\n')}`);
+
+// The renderers decide robots, so the sitemap is built from what they wrote.
+// A page is held back only when the launch gate marked it noindex; in preview
+// mode every page is noindex but the sitemap is still the complete map, which
+// is what check-site and the tests read.
+const productByPath = new Map(products.map(product => [productPath(product), product]));
+const gateFor = page => launchRobots({ product: productByPath.get(page.path) || null });
+const sitemapPages = pages.filter(page => !gateFor(page));
+const noindexGates = pages
+  .filter(page => gateFor(page))
+  .map(page => `${page.path} (${gateFor(page).reason})`);
+if (launch.indexing) {
+  console.log(`Launch mode: indexing at ${launch.origin}. ${sitemapPages.length} of ${pages.length} pages in the sitemap.`);
+  for (const gate of noindexGates) console.log(`  noindex: ${gate}`);
+} else {
+  console.log(`Preview mode: SITE_URL is not set, so no page is indexable and the sitemap stays relative.`);
+}
 
 for (const page of pages) {
   const destination = join(projectRoot, 'public', page.path.slice(1), 'index.html');
@@ -216,29 +234,38 @@ await writeFile(join(projectRoot, 'public/assets/catalogue.json'), `${JSON.strin
 console.log(`Generated /assets/catalogue.json (${catalogue.length} entries)`);
 
 const configuredOrigin = getConfiguredOrigin();
-const liveIndexable = (process.env.SITE_INDEXABLE === 'true' || process.argv.includes('--live')) && Boolean(configuredOrigin);
 
-// Launch switch: pages stay noindex + disallowed until live go-live domain and compliance checks complete.
-const robotsTxt = liveIndexable
-  ? `# ${BRAND} — live storefront indexing enabled\nUser-agent: *\nAllow: /\nDisallow: /brand-preview/\nDisallow: /order/\nSitemap: ${configuredOrigin}/sitemap.xml\n`
-  : `# ${BRAND} — indexing is switched off until the launch domain is set\nUser-agent: *\nDisallow: /\n`;
+// Launch switch: pages stay noindex + disallowed until the go-live domain is
+// set AND the owner opts in with SITE_INDEXABLE=true or --live. The per-page
+// gates above keep unverified products and placeholder contact pages out of
+// the sitemap even when the switch is on.
+// Allowing crawling is only meaningful when at least one page cleared its
+// gates. An allow-all robots.txt with an empty sitemap tells search engines to
+// crawl a site that says every page is noindex, so the switch follows the
+// sitemap, not the flag alone.
+const liveCrawl = launch.indexing && sitemapPages.length > 0;
+const robotsTxt = liveCrawl
+  ? `# ${BRAND} — live storefront indexing enabled\nUser-agent: *\nAllow: /\nDisallow: /brand-preview/\nDisallow: /order/\nSitemap: ${resolveCanonicalUrl('/sitemap.xml', { origin: configuredOrigin })}\n`
+  : launch.indexing
+    ? `# ${BRAND} — indexing is switched on, but every page is still held back by a launch gate\nUser-agent: *\nDisallow: /\n`
+    : `# ${BRAND} — indexing is switched off until the launch domain is set\nUser-agent: *\nDisallow: /\n`;
 
 await writeFile(join(projectRoot, 'public/robots.txt'), robotsTxt, 'utf8');
-console.log(`Generated /robots.txt (${liveIndexable ? `live: ${configuredOrigin}` : 'launch switch: disallow all'})`);
+console.log(`Generated /robots.txt (${liveCrawl ? `live: ${configuredOrigin}` : launch.indexing ? `held back: ${noindexGates.length} pages gated` : 'launch switch: disallow all'})`);
 
-/* Every generated page is a real page, so every generated page is in the
-   sitemap. A route that must exist but must not be advertised (the hand-authored
-   /brand-preview/ is the only one) is not generated at all, so it cannot leak in
-   here; \`npm run check:site\` reports any page the sitemap does not list. */
-const sitemapUrls = pages
+/* Every generated page that passed its gates is in the sitemap. A route that
+   must exist but must not be advertised (the hand-authored /brand-preview/) is
+   not generated at all, so it cannot leak in here; `npm run check:site` reports
+   any page the sitemap does not list. */
+const sitemapUrls = sitemapPages
   .map(page => {
-    const loc = liveIndexable ? resolveCanonicalUrl(page.path, { origin: configuredOrigin }) : page.path;
+    const loc = launch.indexing ? resolveCanonicalUrl(page.path, { origin: configuredOrigin }) : page.path;
     return `  <url><loc>${loc}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`;
   })
   .join('\n');
 await writeFile(
   join(projectRoot, 'public/sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${liveIndexable ? `Live sitemap for ${configuredOrigin}` : 'Launch switch: pages are noindex until the domain is set. Make loc absolute at go-live.'} -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${launch.indexing ? `Live sitemap for ${configuredOrigin}` : 'Launch switch: pages are noindex until the domain is set. Make loc absolute at go-live.'} -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`,
   'utf8'
 );
 console.log('Generated /sitemap.xml');

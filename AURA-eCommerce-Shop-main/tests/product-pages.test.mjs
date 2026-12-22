@@ -964,14 +964,28 @@ test('the homepage is `/`, generated, and listed once', async () => {
   for (const marker of ['class="home-hero"', 'id="featured"', 'id="rooms"']) {
     assert.ok(html.includes(marker), `${marker} is not in the generated file`);
   }
-  // The launch switch still holds: noindex until a domain and absolute URLs exist.
-  assert.match(html, /<meta name="robots" content="noindex, follow">/);
+  // The launch switch follows the origin: noindex without one, and never a
+  // canonical that a search engine cannot resolve.
+  const canonical = html.match(/<link rel="canonical" href="([^"]*)">/)?.[1];
+  const { launch, hasPlaceholderContact } = await import('../templates/launch.mjs');
+  if (launch.indexing) {
+    assert.ok(canonical?.startsWith('https://'), `canonical must be absolute in launch mode, got ${canonical}`);
+    const expected = hasPlaceholderContact() ? 'noindex, follow' : 'index, follow';
+    assert.ok(html.includes(`<meta name="robots" content="${expected}">`), `launch mode should render ${expected}`);
+  } else {
+    assert.equal(canonical, '/');
+    assert.match(html, /<meta name="robots" content="noindex, follow">/);
+  }
   // And it is a generated document, not the React shell it replaced.
   assert.doesNotMatch(html, /id="root"|assets\/index-[A-Za-z0-9_-]+\.js/);
 
   const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
-  assert.equal((sitemap.match(/<loc>\/<\/loc>/g) || []).length, 1, 'the homepage is in the sitemap exactly once');
-  assert.ok(sitemap.indexOf('<loc>/</loc>') < sitemap.indexOf('<loc>/shop/'), 'the homepage opens the sitemap');
+  const loc = path => (launch.indexing ? `${launch.origin}${path}` : path);
+  const escapeRe = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (!launch.indexing || !hasPlaceholderContact()) {
+    assert.equal((sitemap.match(new RegExp(`<loc>${escapeRe(loc('/'))}</loc>`, 'g')) || []).length, 1, 'the homepage is in the sitemap exactly once');
+    assert.ok(sitemap.indexOf(`<loc>${loc('/')}</loc>`) < sitemap.indexOf(`<loc>${loc('/shop/')}</loc>`), 'the homepage opens the sitemap');
+  }
   assert.doesNotMatch(sitemap, /home-preview/, 'the T3 trial route is gone');
 
   const searchIndex = await readFile(new URL('../public/assets/search-index.json', import.meta.url), 'utf8');
@@ -1539,11 +1553,20 @@ test('Room Clarity Drawer, AVIF/WebP asset speed pass, and Moss Nocturne Journal
     assert.match(entryHtml, /"@type":"BreadcrumbList"/);
     assert.match(entryHtml, /class="v2-dropcap"/);
     assert.match(entryHtml, /class="v2-provenance-ledger"/);
-    assert.match(entryHtml, /Observed &amp; Verified Fact/);
-    assert.match(entryHtml, /Attributed Tradition/);
-    assert.match(entryHtml, /Withheld Claims/);
+    // Two provenance shapes are supported. A tiered claims register renders the
+    // claim basis; a legacy entry renders the provenance split.
+    if (Array.isArray(entry.claims?.permitted) && entry.claims.permitted.length) {
+      assert.match(entryHtml, /What This Article States, and On What Basis/);
+      for (const claim of entry.claims.permitted) {
+        assert.ok(entryHtml.includes(escapeHtml(claim.text)), `Missing claim text on ${entry.slug}`);
+      }
+    } else {
+      assert.match(entryHtml, /Observed &amp; Verified Fact/);
+      assert.match(entryHtml, /Attributed Tradition/);
+      assert.match(entryHtml, /Withheld Claims/);
+      assert.ok(entryHtml.includes(escapeHtml(entry.provenance.verifiedFact)));
+    }
     assert.match(entryHtml, /class="v2-journal-citations"/);
-    assert.ok(entryHtml.includes(escapeHtml(entry.provenance.verifiedFact)));
     assert.ok(existsSync(new URL(`../public${entryRoute}index.html`, import.meta.url)), `Generated journal route missing: ${entryRoute}`);
   }
 
@@ -1556,9 +1579,16 @@ test('Room Clarity Drawer, AVIF/WebP asset speed pass, and Moss Nocturne Journal
   // Sitemap & Search index include Journal essays
   const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
   const searchIndex = await readFile(new URL('../public/assets/search-index.json', import.meta.url), 'utf8');
+  // A launch-mode sitemap lists absolute URLs; a preview sitemap lists paths.
+  const { launch, hasPlaceholderContact } = await import('../templates/launch.mjs');
+  const sitemapHas = route => sitemap.includes(`<loc>${route}</loc>`)
+    || new RegExp(`<loc>https?://[^<]*${route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>`).test(sitemap);
+  // In launch mode a placeholder contact number holds every page back, so the
+  // journal is expected in the sitemap only when that gate is clear.
+  const journalListed = !launch.indexing || !hasPlaceholderContact();
   for (const entry of journalEntries) {
     const entryRoute = journalEntryPath(entry);
-    assert.ok(sitemap.includes(`<loc>${entryRoute}</loc>`), `Sitemap missing ${entryRoute}`);
+    if (journalListed) assert.ok(sitemapHas(entryRoute), `Sitemap missing ${entryRoute}`);
     assert.ok(searchIndex.includes(entryRoute), `Search index missing ${entryRoute}`);
   }
 });
@@ -1857,6 +1887,51 @@ test('Clove botanical cluster removes orphan flat URLs, enforces unlinked sourci
     'eugenol-explained',
     'using-clove-safely'
   ];
+
+/* The launch switch needs an origin and the owner's opt-in, and the per-page
+   gates hold back unverified products and the placeholder contact number.
+   These checks hold in whichever mode the suite runs, so a build cannot
+   advertise a page it has decided to keep out of the index. */
+test('Launch switch follows the configured origin and opt-in, and never indexes a held-back page', async () => {
+  const { launch, complianceGate, launchRobots, siteOrigin, siteIndexableOptIn } = await import('../templates/launch.mjs');
+  const register = JSON.parse(await readFile(new URL('../data/compliance.json', import.meta.url), 'utf8'));
+  const siteData = JSON.parse(await readFile(new URL('../data/site.json', import.meta.url), 'utf8'));
+
+  // Indexing needs both an origin and the owner's opt-in, so the switch can
+  // never run without absolute URLs behind it.
+  assert.equal(launch.indexing, Boolean(siteOrigin) && siteIndexableOptIn);
+
+  // The compliance gate reads the register, and reports it honestly.
+  for (const product of products) {
+    const gate = complianceGate(product);
+    const record = register.records.find(r => r.id === product.complianceId || r.productId === product.id);
+    assert.equal(gate.total, (record?.items || []).length);
+    assert.equal(gate.passes, gate.total > 0 && gate.verified === gate.total);
+  }
+
+  // A gate only ever removes a page from the index.
+  const homepage = launchRobots();
+  const productGate = launchRobots({ product: products.find(p => p.model !== 'affiliate') });
+  for (const gate of [homepage, productGate]) {
+    if (gate) assert.match(gate.robots, /^noindex/);
+  }
+
+  // In preview mode nothing is gated, because nothing is indexed at all.
+  if (!launch.indexing) {
+    assert.equal(homepage, null);
+    assert.equal(productGate, null);
+    return;
+  }
+
+  // In launch mode the shared footer is the first gate: a placeholder number on
+  // every page would go live everywhere at once.
+  if (siteData.contact?.whatsappPlaceholder) {
+    assert.ok(homepage, 'a placeholder contact number must hold back the shared footer pages');
+  }
+  const unverified = products.find(p => !complianceGate(p).passes);
+  if (unverified) assert.ok(productGate, 'an unverified product must be held back');
+});
+
 
   const featuredPlantsEntries = journalEntries.filter(
     e => e.desk === 'plants-and-practice' && e.featured === true

@@ -238,7 +238,12 @@ const normalizeSitemapPath = loc => {
 try {
   const sitemap = readFileSync(join(distDir, 'sitemap.xml'), 'utf8');
   sitemapRoutes = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match => match[1]);
-  if (!sitemapRoutes.length) problem('dist/sitemap.xml contains no <loc> entries');
+  // An empty sitemap is only wrong when the site invites crawling. When every
+  // page is held back by a launch gate, robots.txt disallows all and the
+  // generator names each gated page, so an empty sitemap is the correct state.
+  if (!sitemapRoutes.length && !/^Disallow: \/$/m.test(readFileSync(join(distDir, 'robots.txt'), 'utf8'))) {
+    problem('dist/sitemap.xml contains no <loc> entries while robots.txt allows crawling');
+  }
   const seen = new Set();
   for (const loc of sitemapRoutes) {
     const routePath = normalizeSitemapPath(loc);
@@ -253,6 +258,24 @@ try {
 
 const normalizedSitemapSet = new Set(sitemapRoutes.map(normalizeSitemapPath));
 const unlisted = generatedRoutes.filter(route => !normalizedSitemapSet.has(route));
+
+// A launch build lists only pages it means to index, so a listed page that
+// says noindex is a contradiction: search engines would fetch it, find the
+// tag, and drop it. In preview mode every page is noindex by design and the
+// sitemap is a complete map, so this check applies to launch builds only.
+if (/<loc>https?:\/\//.test(readFileSync(join(distDir, 'sitemap.xml'), 'utf8'))) {
+  for (const loc of sitemapRoutes) {
+    const target = targetFor(normalizeSitemapPath(loc));
+    if (!target) continue;
+    try {
+      if (!/<meta name="robots" content="index, follow">/.test(readFileSync(join(distDir, target), 'utf8'))) {
+        problem(`dist/sitemap.xml lists ${loc}, but that page is not indexable`);
+      }
+    } catch {
+      // A missing file is already reported by the sitemap check above.
+    }
+  }
+}
 for (const route of unlisted) notes.push(`${route} is a page but is not in the sitemap`);
 
 /* ── 6. No catch-all rewrite may swallow a missing page ──────────────────── */
