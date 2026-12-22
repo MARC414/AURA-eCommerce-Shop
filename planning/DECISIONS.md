@@ -250,7 +250,7 @@ Following D-025 P1b, the owner approved removing preview/compliance presentation
 
 **Disclosures retained:**
 
-- Pages are `noindex, follow` until a real domain and absolute canonical URLs exist. Since D-054 the launch switch follows `SITE_URL` (see `templates/launch.mjs`) instead of a hardcoded flag, with per-page gates for unverified products and the placeholder contact number. Disclose at go-live.
+- Pages are `noindex, follow` until a real domain and absolute canonical URLs exist. Since D-054 indexing needs an origin (`SITE_URL`/`APP_URL`) and an opt-in (`SITE_INDEXABLE=true` or `--live`), and even then per-page gates hold back unverified products and the placeholder contact number (see `templates/launch.mjs`). Disclose at go-live.
 - `robots.txt` disallows all as a launch switch; sitemap uses relative URLs.
 - No card fields, no payment collection, no order submission at any stage.
 - Price null = "Price on request" across all pages; no fabricated amounts.
@@ -862,21 +862,22 @@ Authorised: preserve both the preview checkpoint and remote `22a4a0f` history, r
 
 **Implementation:** local preview checkpoint `3f70cb4`; reconcile `22a4a0f` with a two-parent merge and explicit homepage restoration. Freeze the original homepage source, rendered HTML, stylesheet and legacy identity; retain remote non-homepage branding/favicons/theme choices and reference showcase. Isolate its CSS refinements in `non-home-branding.css`, absent from the homepage. Update only the non-homepage baseline snapshot and tests that wrongly required the removed homepage band; homepage guards stay at their original hashes. Reconciled working-tree tests 83/83, build/TypeScript/site checks and 18 browser cases passed. Clean-index verification and normal push follow; no deployment.
 
-## D-054 — The launch switch follows the domain, and per-page gates hold unverified pages back
+## D-054 — Indexing is opt-in per page, so unverified products cannot go live
 **2026-12-23 — OWNER: "so do it, and create PR, and merge." (turn indexing on).**
 
-The domain is still undecided: `.agents/product-marketing.md:14` records "Owner reports a free `.co.uk` domain. Final domain/hosting setup is undecided", and no domain string exists anywhere in the repo. A hardcoded `INDEXABLE = true` would therefore have published relative canonicals and relative sitemap `<loc>` values, which search engines reject. So the switch is now derived from one value rather than flipped by hand.
+The domain is still undecided: `.agents/product-marketing.md:14` records "Owner reports a free `.co.uk` domain. Final domain/hosting setup is undecided", and no domain string exists in the repo. Upstream `main` had meanwhile added its own origin switch (`SITE_INDEXABLE` / `--live`), so this work was rebased onto it rather than kept as a second implementation.
 
 **Implemented:**
-- `templates/launch.mjs` (new): `launch.indexing` is true only when `SITE_URL` (or `APP_URL`) is set. `documentPage()` passes the origin through, so canonicals, JSON-LD URLs, `og:url` and sitemap `<loc>` become absolute in the same build that turns indexing on.
-- Two per-page gates, each checkable by the build, so the site is not all-or-nothing:
-  - **Compliance gate:** a product page is `noindex, follow` until every item in its `compliance.json` record is `verified`. As of this decision: 0 of 31 items verified (24 `not-provided`, 6 `pending`, 1 `not-applicable`), and six construction samples have no record at all. No product page indexes today.
+- `templates/launch.mjs` (new): `launch.indexing` is true only when an origin is set (`SITE_URL`/`APP_URL`) **and** the owner opts in (`SITE_INDEXABLE=true` or `--live`). The origin is passed through `documentPage()`, so canonicals, JSON-LD URLs, `og:url` and sitemap `<loc>` become absolute in the same build. Upstream's switch never passed the origin, so its absolute canonicals were never actually applied; this fixes that.
+- Two per-page gates, evaluated in the renderers so a page cannot be advertised while telling search engines to drop it:
+  - **Compliance gate:** a product page is `noindex, follow` until every item in its `compliance.json` record is `verified`. Today 0 of 31 items are verified (24 `not-provided`, 6 `pending`, 1 `not-applicable`), and six construction samples have no record at all.
   - **Contact gate:** every page is `noindex, follow` while `site.contact.whatsappPlaceholder` is true, because the placeholder number sits in the shared footer.
-  - A gate never overrides a stricter directive the page already sets (the 404 keeps `noindex, nofollow`).
-- `robots.txt` and `sitemap.xml` follow the switch: allow-all plus a `Sitemap:` line when indexing, disallow-all otherwise.
+  - A gate never overrides a stricter directive a page already sets (the 404 keeps `noindex, nofollow`).
+- `robots.txt` allows crawling only when at least one page cleared its gates; otherwise it disallows all, including when indexing is switched on but everything is held back.
 - `check:site` is now an npm script and runs inside `npm run build`. It accepts absolute sitemap locs and, in a launch build, fails if a listed page is not `index, follow`.
-- Five stale orphan directories (`public/journal/<slug>/` duplicating `/journal/plants-and-practice/<slug>/`, self-canonical, linked from nowhere) removed.
+- Five stale orphan directories (`public/journal/<slug>/`, duplicating `/journal/plants-and-practice/<slug>/`, self-canonical, linked from nowhere) removed.
+- The eugenol rewrite on the claims register is kept, and adopts upstream's now-required `editorialNotice`, `showToc`, `updatedDate`, Stage 2 `relatedProduct` and a list section.
 
-**Verified:** preview mode 91/91 tests, `check:site` clean, 57 sitemap entries. Launch mode 91/91 tests. A throwaway build with the register fully verified and the contact cleared listed 51 of 57 pages, held the six unrecorded samples back, and wrote absolute canonicals and a live `robots.txt`. The real data files were not modified.
+**Verified:** preview mode 96/96 tests, `check:site` clean, 58 sitemap entries. Gated launch mode 96/96 tests. A throwaway build with the register fully verified and the contact cleared listed 52 of 58 pages, held the six unrecorded samples back, and wrote absolute canonicals and a live `robots.txt`. The real data files were not modified.
 
-**What the owner must do to go live:** set the domain in `SITE_URL`, put the real WhatsApp number in `data/site.json` and clear `whatsappPlaceholder`, and verify the compliance register for each product. No code change is needed after that. Note that merging this PR does not publish anything: with no `SITE_URL` the deployed build stays `noindex` and `robots.txt` stays disallow-all.
+**What the owner must do to go live:** set `SITE_URL` to the real domain, build with `SITE_INDEXABLE=true`, put the real WhatsApp number in `data/site.json` and clear `whatsappPlaceholder`, and verify the compliance register for each product. No code change is needed after that. Merging this PR publishes nothing: without `SITE_URL` and the opt-in, the deployed build stays `noindex` and `robots.txt` stays disallow-all.
