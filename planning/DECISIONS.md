@@ -870,7 +870,7 @@ The domain is still undecided: `.agents/product-marketing.md:14` records "Owner 
 **Implemented:**
 - `templates/launch.mjs` (new): `launch.indexing` is true only when an origin is set (`SITE_URL`/`APP_URL`) **and** the owner opts in (`SITE_INDEXABLE=true` or `--live`). The origin is passed through `documentPage()`, so canonicals, JSON-LD URLs, `og:url` and sitemap `<loc>` become absolute in the same build. Upstream's switch never passed the origin, so its absolute canonicals were never actually applied; this fixes that.
 - Two per-page gates, evaluated in the renderers so a page cannot be advertised while telling search engines to drop it:
-  - **Compliance gate:** a product page is `noindex, follow` until every item in its `compliance.json` record is `verified`. Today 0 of 31 items are verified (24 `not-provided`, 6 `pending`, 1 `not-applicable`), and six construction samples have no record at all.
+  - **Compliance gate:** a product page is `noindex, follow` until every item in its `compliance.json` record is *settled*: `verified`, or `not-applicable` with its reason recorded (D-055 corrects the original "every item `verified`" rule). Today 0 of 31 items are verified (24 `not-provided`, 6 `pending`, 1 `not-applicable`), and six construction samples have no record at all.
   - **Contact gate:** every page is `noindex, follow` while `site.contact.whatsappPlaceholder` is true, because the placeholder number sits in the shared footer.
   - A gate never overrides a stricter directive a page already sets (the 404 keeps `noindex, nofollow`).
 - `robots.txt` allows crawling only when at least one page cleared its gates; otherwise it disallows all, including when indexing is switched on but everything is held back.
@@ -881,3 +881,24 @@ The domain is still undecided: `.agents/product-marketing.md:14` records "Owner 
 **Verified:** preview mode 96/96 tests, `check:site` clean, 58 sitemap entries. Gated launch mode 96/96 tests. A throwaway build with the register fully verified and the contact cleared listed 52 of 58 pages, held the six unrecorded samples back, and wrote absolute canonicals and a live `robots.txt`. The real data files were not modified.
 
 **What the owner must do to go live:** set `SITE_URL` to the real domain, build with `SITE_INDEXABLE=true`, put the real WhatsApp number in `data/site.json` and clear `whatsappPlaceholder`, and verify the compliance register for each product. No code change is needed after that. Merging this PR publishes nothing: without `SITE_URL` and the opt-in, the deployed build stays `noindex` and `robots.txt` stays disallow-all.
+
+---
+
+## D-055 — A reasoned `not-applicable` settles a compliance control, and launch builds stop touching tracked files
+**2026-12-23 — OWNER: "Fix both" (the two medium findings in `planning/CODE-REVIEW-2026-12-23.md`).**
+
+Both changes come from that review, which was verified by building in every mode rather than read.
+
+**1. `not-applicable` now settles a control, but only with its reason recorded.**
+`compliance.json` defines `not-applicable` as "This control does not apply to this product, with the reason recorded", which is a legitimate pass. The gate required `verified === total`, so a record containing one could never pass, no matter how much evidence was gathered. `cmp-cleansing-pads` already has one (`cp-claims`), so that product could never be indexed.
+
+`templates/launch.mjs` now counts an item as settled when it is `verified`, or `not-applicable` with a non-blank `reason` or `note`. The reason is required on purpose: without it, changing one status word would wave a control through. `pending` and `not-provided` are never settled, whatever they carry.
+
+**2. A launch build no longer writes mode-dependent content into tracked files.**
+`public/robots.txt` and `public/sitemap.xml` are tracked, and their content depends on the build mode. A launch build overwrote them (measured `1/1` and `2/59` line diffs against HEAD), leaving a publish signal in the working tree for anyone to commit by accident.
+
+Now only a preview build writes to `public/`. A launch build parks its two files in a temp directory, and the new `scripts/apply-launch-output.mjs` moves them into `dist/` after vite has copied the preview versions across. The repo therefore always holds the preview versions, whatever was last built. `check-site.mjs` still requires every other file to be a byte copy of `public/`, and in a launch build now fails if `dist/robots.txt` is still the preview version, so the override cannot hide a broken copy step.
+
+**Correction to the review.** That review also claimed a launch build makes the tests fail. It does not: four of the five sitemap reads are absence checks, which hold either way. The real problems were the tracked-file overwrite and those checks going vacuous. The four absence checks now share `readPublicSitemap()`, which says in one place why reading the file is mode-safe.
+
+**Verified:** preview build 58 sitemap entries and `check:site` clean, launch build `check:site` clean with the override applied, 97/97 tests in both modes, and `public/robots.txt` and `public/sitemap.xml` byte-identical before and after a launch build.

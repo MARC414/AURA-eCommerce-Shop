@@ -13,8 +13,9 @@
  * launch, each for a reason the build can check:
  *
  *   - A product page stays noindex until every compliance item for it is
- *     `verified`. A crawlable page offering a price is a public offer, and
- *     compliance.json exists precisely to stop an unverified offer going out.
+ *     settled: `verified`, or `not-applicable` with its reason recorded. A
+ *     crawlable page offering a price is a public offer, and compliance.json
+ *     exists precisely to stop an unverified offer going out.
  *   - A page whose copy still carries a placeholder contact number stays
  *     noindex until the owner supplies the real one.
  *
@@ -57,15 +58,31 @@ export function complianceRecordFor(product) {
   ) || null;
 }
 
+/**
+ * An item is settled when it can no longer be a source of an unverified claim:
+ * either the evidence was checked, or the register says the control does not
+ * apply. `not-applicable` only counts with the reason the register requires
+ * recorded on the item, so it cannot be used to wave a control through by
+ * changing one word. `note` and `reason` are both accepted because the register
+ * uses `note` for the recorded reason today.
+ */
+export function isSettled(item) {
+  if (item.status === 'verified') return true;
+  if (item.status !== 'not-applicable') return false;
+  return Boolean(String(item.reason ?? item.note ?? '').trim());
+}
+
 export function complianceGate(product) {
   const record = complianceRecordFor(product);
   const items = record?.items || [];
   const verified = items.filter(item => item.status === 'verified').length;
+  const settled = items.filter(isSettled).length;
   return {
     record,
     verified,
+    settled,
     total: items.length,
-    passes: items.length > 0 && verified === items.length
+    passes: items.length > 0 && settled === items.length
   };
 }
 

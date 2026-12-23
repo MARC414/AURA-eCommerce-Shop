@@ -25,6 +25,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { launch } from '../templates/launch.mjs';
 
 /* vite.config.ts sets outDir to `../dist`, so the built tree sits beside the app
    folder, next to the config and package.json, not inside the app folder. An
@@ -72,14 +73,37 @@ const publicFiles = listing(publicDir);
 
 /* ── 1. The build carried public/ over, byte for byte ────────────────────── */
 
+/* Two files are deliberately different in a launch build. robots.txt and
+   sitemap.xml are mode-dependent, so the generator keeps their launch versions
+   out of the tracked copies under public/ and `apply-launch-output.mjs` swaps
+   them into dist/ after vite has copied the preview versions across. Those two
+   are checked in section 5 against the launch rules instead; every other file
+   must still match public/ exactly, so a broken copy step is still caught. */
+const launchOverrides = new Set(['robots.txt', 'sitemap.xml']);
+
 for (const file of publicFiles) {
   if (!distFiles.has(file)) {
     problem(`dist/${file} is missing: the build did not copy it from public/`);
     continue;
   }
+  if (launch.indexing && launchOverrides.has(file)) continue;
   const source = readFileSync(join(publicDir, file));
   const built = readFileSync(join(distDir, file));
   if (!source.equals(built)) problem(`dist/${file} differs from public/${file}`);
+}
+
+/* In a launch build the override files must actually have been swapped, so a
+   launch build can never quietly ship the preview robots.txt that disallows
+   everything. */
+if (launch.indexing) {
+  const previewRobots = readFileSync(join(publicDir, 'robots.txt'), 'utf8');
+  const launchRobotsTxt = readFileSync(join(distDir, 'robots.txt'), 'utf8');
+  if (launchRobotsTxt === previewRobots) {
+    problem('dist/robots.txt is still the preview version in a launch build; apply-launch-output.mjs did not run');
+  }
+  if (!/switched on|live storefront indexing enabled/.test(launchRobotsTxt)) {
+    problem('dist/robots.txt does not describe a launch build');
+  }
 }
 
 /* ── 2. Route inventory ──────────────────────────────────────────────────── */
