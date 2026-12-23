@@ -1,6 +1,7 @@
 import { readFile, mkdir, writeFile, rm, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { MODELS, validateProduct, productPath, renderDropshippingPage, renderAffiliatePage, renderCollection, renderCategoryPage, renderStaticPage, renderHomePage, renderNotFoundPage, journalEntryPath, validateJournalEntry, renderJournalEntryPage, auditRenderedPages } from '../templates/product-pages.mjs';
 import { generateBrandPreview } from './generate-brand-preview.mjs';
@@ -250,7 +251,18 @@ const robotsTxt = liveCrawl
     ? `# ${BRAND} — indexing is switched on, but every page is still held back by a launch gate\nUser-agent: *\nDisallow: /\n`
     : `# ${BRAND} — indexing is switched off until the launch domain is set\nUser-agent: *\nDisallow: /\n`;
 
-await writeFile(join(projectRoot, 'public/robots.txt'), robotsTxt, 'utf8');
+/* robots.txt and sitemap.xml are tracked in public/, and their content depends
+   on the build mode: relative paths and disallow-all in preview, absolute URLs
+   and allow-all at launch. Writing launch output over the tracked files would
+   leave a publish signal in the working tree for anyone to commit by accident,
+   so only a preview build writes to public/. A launch build parks its output in
+   a temp directory and `apply-launch-output.mjs` moves it into dist/ after vite
+   has copied the preview files across. The repo therefore always holds the
+   preview versions, whatever mode was last built. */
+const launchOutputDir = join(tmpdir(), 'opaar-launch-output');
+const robotsPath = launch.indexing ? join(launchOutputDir, 'robots.txt') : join(projectRoot, 'public/robots.txt');
+if (launch.indexing) await mkdir(launchOutputDir, { recursive: true });
+await writeFile(robotsPath, robotsTxt, 'utf8');
 console.log(`Generated /robots.txt (${liveCrawl ? `live: ${configuredOrigin}` : launch.indexing ? `held back: ${noindexGates.length} pages gated` : 'launch switch: disallow all'})`);
 
 /* Every generated page that passed its gates is in the sitemap. A route that
@@ -263,8 +275,9 @@ const sitemapUrls = sitemapPages
     return `  <url><loc>${loc}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`;
   })
   .join('\n');
+const sitemapPath = launch.indexing ? join(launchOutputDir, 'sitemap.xml') : join(projectRoot, 'public/sitemap.xml');
 await writeFile(
-  join(projectRoot, 'public/sitemap.xml'),
+  sitemapPath,
   `<?xml version="1.0" encoding="UTF-8"?>\n<!-- ${launch.indexing ? `Live sitemap for ${configuredOrigin}` : 'Launch switch: pages are noindex until the domain is set. Make loc absolute at go-live.'} -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`,
   'utf8'
 );

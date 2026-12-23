@@ -295,6 +295,8 @@ test('preview generation is deterministic and preserves source masters and exist
     for (const [file, original] of originals) assert.deepEqual(await readFile(join(kit, file)), original);
     for (const [file, original] of referenceOriginals) assert.deepEqual(await readFile(file), original);
     assert.equal((await readdir(join(root, 'public', 'assets', 'brand', 'web'))).filter(file => file.endsWith('.svg')).length, 5);
+    // Specimens are noindex in every mode, so this is an absence check: it
+    // holds whether the sitemap was last written by a preview or launch build.
     const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
     const search = readFileSync(new URL('../public/assets/search-index.json', import.meta.url), 'utf8');
     assert.doesNotMatch(sitemap + search, /shop-paper\.html|perennis-moss\.html/);

@@ -3,6 +3,15 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import './brand-preview.test.mjs';
+
+/* public/sitemap.xml holds whatever the last build wrote: every route in
+   preview mode, only the routes that cleared their launch gates at launch.
+   Assertions that something must NOT appear are valid in both modes, because a
+   route that was removed from the sitemap is also a route that is not in it.
+   Assertions that something MUST appear have to say which mode they assume.
+   Callers that only check absence use this rather than a bare readFile, so the
+   mode dependence is deliberate and visible. */
+const readPublicSitemap = () => readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 import {
   escapeHtml,
   validateProduct,
@@ -1285,7 +1294,7 @@ test('F1: static 404 recovery document builds without sitemap or search-index le
   assert.match(html404, /href="\/shop\/"/);
   assert.match(html404, /href="\/order\/"/);
   assert.equal(existsSync(new URL('../public/404.html', import.meta.url)), true);
-  const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  const sitemap = await readPublicSitemap();
   const searchIndex = await readFile(new URL('../public/assets/search-index.json', import.meta.url), 'utf8');
   assert.doesNotMatch(sitemap, /404/);
   assert.doesNotMatch(searchIndex, /404/);
@@ -1484,7 +1493,7 @@ test('Promoted Herbarium & Apothecary site serves root URLs with Trust & Clarity
 
   // Retired /v2/ directory and links do not exist in generated site
   assert.equal(existsSync(new URL('../public/v2', import.meta.url)), false);
-  const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  const sitemap = await readPublicSitemap();
   const searchIndex = await readFile(new URL('../public/assets/search-index.json', import.meta.url), 'utf8');
   assert.doesNotMatch(sitemap + searchIndex, /\/v2\//);
 });
@@ -1577,7 +1586,7 @@ test('Room Clarity Drawer, AVIF/WebP asset speed pass, and Moss Nocturne Journal
   }), /prohibited claim wording/);
 
   // Sitemap & Search index include Journal essays
-  const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  const sitemap = await readPublicSitemap();
   const searchIndex = await readFile(new URL('../public/assets/search-index.json', import.meta.url), 'utf8');
   // A launch-mode sitemap lists absolute URLs; a preview sitemap lists paths.
   const { launch, hasPlaceholderContact } = await import('../templates/launch.mjs');
@@ -1902,11 +1911,16 @@ test('Launch switch follows the configured origin and opt-in, and never indexes 
   assert.equal(launch.indexing, Boolean(siteOrigin) && siteIndexableOptIn);
 
   // The compliance gate reads the register, and reports it honestly.
+  const settledCount = items => items.filter(item => item.status === 'verified'
+    || (item.status === 'not-applicable' && String(item.reason ?? item.note ?? '').trim())).length;
   for (const product of products) {
     const gate = complianceGate(product);
     const record = register.records.find(r => r.id === product.complianceId || r.productId === product.id);
-    assert.equal(gate.total, (record?.items || []).length);
-    assert.equal(gate.passes, gate.total > 0 && gate.verified === gate.total);
+    const items = record?.items || [];
+    assert.equal(gate.total, items.length);
+    assert.equal(gate.verified, items.filter(item => item.status === 'verified').length);
+    assert.equal(gate.settled, settledCount(items));
+    assert.equal(gate.passes, gate.total > 0 && gate.settled === gate.total);
   }
 
   // A gate only ever removes a page from the index.
@@ -1930,6 +1944,46 @@ test('Launch switch follows the configured origin and opt-in, and never indexes 
   }
   const unverified = products.find(p => !complianceGate(p).passes);
   if (unverified) assert.ok(productGate, 'an unverified product must be held back');
+});
+
+test('A control marked not-applicable settles only when its reason is recorded', async () => {
+  const { complianceGate, isSettled } = await import('../templates/launch.mjs');
+  const register = JSON.parse(await readFile(new URL('../data/compliance.json', import.meta.url), 'utf8'));
+
+  // Only these two states can be settled. pending and not-provided never are,
+  // whatever else the item carries, so a note cannot turn missing evidence
+  // into a pass.
+  assert.equal(isSettled({ status: 'verified' }), true);
+  assert.equal(isSettled({ status: 'pending', note: 'waiting' }), false);
+  assert.equal(isSettled({ status: 'not-provided', note: 'asked twice' }), false);
+  assert.equal(isSettled({ status: 'not-applicable', note: 'not sold here' }), true);
+  assert.equal(isSettled({ status: 'not-applicable', reason: 'partner product' }), true);
+  assert.equal(isSettled({ status: 'not-applicable', note: '   ' }), false, 'a blank reason is no reason');
+  assert.equal(isSettled({ status: 'not-applicable' }), false, 'not-applicable without a reason is still open');
+
+  // The register's own definition of not-applicable is "with the reason
+  // recorded", so every such item on disk must actually carry one.
+  for (const record of register.records) {
+    for (const item of record.items) {
+      if (item.status !== 'not-applicable') continue;
+      assert.ok(String(item.reason ?? item.note ?? '').trim(), `${record.id}/${item.id} is not-applicable but records no reason`);
+    }
+  }
+
+  // And on real data the settled count includes those items, so a record with
+  // one can reach passes once everything else is verified. This is the case
+  // that could never pass before the rule changed.
+  const reasoned = products.find(p => complianceGate(p).record?.items.some(
+    item => item.status === 'not-applicable' && String(item.reason ?? item.note ?? '').trim()
+  ));
+  assert.ok(reasoned, 'a product with a reasoned not-applicable item must exist');
+  const gate = complianceGate(reasoned);
+  const verified = gate.record.items.filter(item => item.status === 'verified').length;
+  const notApplicable = gate.record.items.filter(item => item.status === 'not-applicable').length;
+  assert.equal(gate.settled, verified + notApplicable);
+  assert.ok(gate.settled > gate.verified, 'a reasoned not-applicable lifts settled above verified');
+  // Everything else in that record is still open, so the page stays held back.
+  assert.equal(gate.passes, gate.settled === gate.total);
 });
 
 
